@@ -1,6 +1,6 @@
 # Audit index
 
-Where to find the methodology, approach, execution and results for every piece of work in this project, and how to check each one. Status as of 2026-11-30.
+Where to find the methodology, approach, execution and results for every piece of work in this project, and how to check each one. Status as of 2026-12-01.
 
 ---
 
@@ -9,10 +9,10 @@ Where to find the methodology, approach, execution and results for every piece o
 | Part | Status | Holdout (2021 onward) used? |
 |---|---|---|
 | Registered study, stages 1–4 (development period 2008–2020) | Complete | No |
-| Registered study, stage 5 (holdout go/no-go) | Not started | Not yet opened |
-| Exploratory analyses (§3) | Complete | No |
+| Registered study, stage 5 (holdout go/no-go) | Complete: **0 of 10 approved, do not trade** | Yes, once, opened 2026-12-01 00:09:51 SGT |
+| Exploratory analyses (§3) | Complete, all run before the holdout was opened | No |
 
-All analysis code lives in the `mastudy` package and is covered by 67 tests (`.venv/bin/python -m pytest`).
+All analysis code lives in the `mastudy` package and is covered by 73 tests (`.venv/bin/python -m pytest`). The state before the holdout was opened is tagged `pre-holdout` in git.
 
 ---
 
@@ -62,7 +62,20 @@ Stages 1–4 run from one script: [scripts/run_development.py](scripts/run_devel
 
 Headline: no event-level signal (0 of 390 tests after correction); no variant beats the best-of-grid null; walk-forward selection fails (PBO 0.54); both candidates pass the development screen on all five assets, but drawdown figures are inflated by starting flat during the 2008 crash.
 
-### 2.5 Decisions and departures since registration
+### 2.5 Stage 5: holdout
+
+| What | Where |
+|---|---|
+| Criteria, matched random-timing benchmark, one-time access lock | [src/mastudy/holdout.py](src/mastudy/holdout.py), tested in [tests/test_holdout.py](tests/test_holdout.py) |
+| Guarded full-data loader | `load_full_panel` in [src/mastudy/study.py](src/mastudy/study.py) |
+| Script: `--dry-run` rehearsal on 2018–2020, `--open` for the one real run (checks registration, data hashes, clean commit and `pre-holdout` ancestry first) | [scripts/run_holdout.py](scripts/run_holdout.py) |
+| Rehearsal output (stand-in window, not results) | [reports/holdout_dry_run/](reports/holdout_dry_run/) |
+| Access record, written before any holdout data was read | [reports/holdout/ACCESS.json](reports/holdout/ACCESS.json): 2026-12-01 00:09:51 SGT, commit `ae2e8729dc` |
+| Results | [reports/holdout_results.md](reports/holdout_results.md), [reports/holdout/results.json](reports/holdout/results.json), [reports/holdout/growth.png](reports/holdout/growth.png) |
+
+Headline: 0 of 10 combinations met all four criteria, so the registered decision is **do not trade**. No combination met criterion 1. Criterion 4 (full-sample drawdown ≤ 25%) could be met only by the SPY and TLT ensembles; this was known from development data before the run.
+
+### 2.6 Decisions and departures since registration
 
 No change has been made to the registered rules or thresholds, so the deviation log in `PREREGISTRATION.md` is empty. Judgement calls made within the protocol:
 
@@ -73,7 +86,7 @@ No change has been made to the registered rules or thresholds, so the deviation 
 | Start-date artifact (flat through 2008) | Reported; affects development figures only, not the holdout | [reports/development_results.md](reports/development_results.md) |
 | Power analysis | Run with next-close fills before the next-open engine existed; difference judged immaterial | This file |
 | Weekly-frequency robustness | Not yet run | [reports/development_results.md](reports/development_results.md) |
-| Matched random strategy for criterion 1(b) | To be built at stage 5 | [reports/development_results.md](reports/development_results.md) |
+| Matched random strategy for criterion 1(b) | Built at stage 5 by shuffling each rule's in- and out-of-market spells; for the ensemble, each member separately | [src/mastudy/holdout.py](src/mastudy/holdout.py) |
 
 ---
 
@@ -111,6 +124,7 @@ From the project root, with the virtual environment set up (`python3 -m venv .ve
 .venv/bin/python scripts/growth_trend.py
 .venv/bin/python scripts/growth_trend_intl.py
 .venv/bin/python scripts/combined_model.py
+.venv/bin/python scripts/run_holdout.py --dry-run  # stage 5 rehearsal; the --open run is one-time and already done
 ```
 
 All random elements use fixed seeds, so outputs are reproducible.
@@ -123,4 +137,4 @@ cmp PREREGISTRATION.md registration/2026-11-30/PREREGISTRATION.md
 cd data/raw && shasum -a 256 -c SHA256SUMS                      # data snapshot unchanged
 ```
 
-All three passed on 2026-11-30, after all analyses in this file were run.
+All three passed on 2026-11-30, and again automatically inside the stage-5 run on 2026-12-01 before the holdout was opened.
