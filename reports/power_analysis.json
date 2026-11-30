@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "seed": 20261130,
+    "holdout_days": 1512,
+    "paths": 500,
+    "boot": 1000,
+    "ci_block": 20,
+    "null_block": 10,
+    "cost_bps": 5,
+    "pool": "S&P 500 index daily returns 1960-2005 with ^IRX"
+  },
+  "results": {
+    "Ensemble": {
+      "mean_corr_with_bh": 0.8204188811927142,
+      "baseline_sharpe_diff": -0.12825393665557136,
+      "sd_of_estimate": 0.2460246771380635,
+      "rows": [
+        {
+          "edge": 0.0,
+          "mean_realised": -7.105427357601002e-18,
+          "Bonferroni, 10 tests (registered)": 0.0,
+          "Unadjusted 90% interval": 0.028
+        },
+        {
+          "edge": 0.2,
+          "mean_realised": 0.19999999999999998,
+          "Bonferroni, 10 tests (registered)": 0.036,
+          "Unadjusted 90% interval": 0.196
+        },
+        {
+          "edge": 0.4,
+          "mean_realised": 0.4,
+          "Bonferroni, 10 tests (registered)": 0.216,
+          "Unadjusted 90% interval": 0.526
+        },
+        {
+          "edge": 0.6,
+          "mean_realised": 0.6,
+          "Bonferroni, 10 tests (registered)": 0.548,
+          "Unadjusted 90% interval": 0.81
+        }
+      ]
+    },
+    "Single variant": {
+      "mean_corr_with_bh": 0.7422994918164982,
+      "baseline_sharpe_diff": -0.07858718541501591,
+      "sd_of_estimate": 0.2764359663727949,
+      "rows": [
+        {
+          "edge": 0.0,
+          "mean_realised": -8.881784197001253e-18,
+          "Bonferroni, 10 tests (registered)": 0.002,
+          "Unadjusted 90% interval": 0.038
+        },
+        {
+          "edge": 0.2,
+          "mean_realised": 0.2,
+          "Bonferroni, 10 tests (registered)": 0.044,
+          "Unadjusted 90% interval": 0.168
+        },
+        {
+          "edge": 0.4,
+          "mean_realised": 0.4,
+          "Bonferroni, 10 tests (registered)": 0.14,
+          "Unadjusted 90% interval": 0.444
+        },
+        {
+          "edge": 0.6,
+          "mean_realised": 0.6,
+          "Bonferroni, 10 tests (registered)": 0.37,
+          "Unadjusted 90% interval": 0.714
+        }
+      ]
+    }
+  }
+}

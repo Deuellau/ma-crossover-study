@@ -1,0 +1,853 @@
+<title>S&amp;P 500 Crossover Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: a quant workbench. Controls rail on top, two linked time charts, then the grid and the luck test side by side. */
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #161a20;
+  --ink-2: #5d6675;
+  --grid: #e5e8ee;
+  --axis: #c0c6d0;
+  --ring: rgba(16, 24, 40, 0.10);
+  --accent: #257de0;
+  --short: #f47230;
+  --long: #257de0;
+  --price: #3b4350;
+  --bh: #8b94a3;
+  --inmkt: rgba(37, 125, 224, 0.09);
+  --pos: #1757ac;
+  --neg: #c9302f;
+  --mid: #eceef2;
+  --good: #006c10;
+  --warn: #9a5b00;
+  --c1: #257de0;
+  --c2: #f47230;
+  --c3: #00b894;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116; --surface: #171b21; --ink: #e9edf2; --ink-2: #98a1ae; --grid: #262c35; --axis: #3d4552;
+    --ring: rgba(255, 255, 255, 0.09); --accent: #338ced; --short: #e76624; --long: #338ced; --price: #c3cad4;
+    --bh: #7d8696; --inmkt: rgba(51, 140, 237, 0.13); --pos: #519ced; --neg: #eb6263; --mid: #2a3039;
+    --good: #53c556; --warn: #e0a640; --c1: #338ced; --c2: #e76624; --c3: #00a888; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --surface: #171b21; --ink: #e9edf2; --ink-2: #98a1ae; --grid: #262c35; --axis: #3d4552;
+  --ring: rgba(255, 255, 255, 0.09); --accent: #338ced; --short: #e76624; --long: #338ced; --price: #c3cad4;
+  --bh: #7d8696; --inmkt: rgba(51, 140, 237, 0.13); --pos: #519ced; --neg: #eb6263; --mid: #2a3039;
+  --good: #53c556; --warn: #e0a640; --c1: #338ced; --c2: #e76624; --c3: #00a888; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 20px; }
+h1, h2 { font-family: var(--font-display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.05rem; }
+p { margin: 0; }
+.lede { color: var(--ink-2); max-width: 72ch; }
+.lede strong { color: var(--ink); font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.sub { color: var(--ink-2); font-size: 0.85rem; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); font-weight: 500; }
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.ctl { display: grid; gap: 6px; min-width: 0; }
+.seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; background: var(--bg); flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 0.85rem; border: 0; background: transparent; color: var(--ink-2); padding: 6px 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.seg button:hover { color: var(--ink); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slider { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: center; width: min(260px, 100%); }
+.slider output { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 500; min-width: 3ch; }
+.slider input { width: 100%; accent-color: var(--accent); }
+.ticks { grid-column: 2; display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.62rem; color: var(--ink-2); }
+.swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+
+/* stats */
+.stats { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 20px; align-items: start; }
+.hero-num { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; line-height: 1.1; }
+.hero-num.pos { color: var(--pos); } .hero-num.neg { color: var(--neg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.78rem; border: 1px solid var(--ring); border-radius: 999px; padding: 2px 10px; background: var(--bg); }
+.chip b { font-weight: 600; }
+.chip.ok::before { content: "✓ "; color: var(--good); font-weight: 700; }
+.chip.no::before { content: "✕ "; color: var(--neg); font-weight: 700; }
+.tbl-wrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 500; color: var(--ink-2); font-size: 0.78rem; }
+td { font-family: var(--font-mono); font-size: 0.85rem; }
+td:first-child { font-family: var(--font-body); color: var(--ink-2); }
+td.win { font-weight: 600; color: var(--ink); }
+
+/* charts */
+.chart { position: relative; width: 100%; min-width: 0; }
+.chart canvas { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.8rem; color: var(--ink-2); }
+.legend .box { display: inline-block; width: 12px; height: 10px; border-radius: 2px; background: var(--inmkt); border: 1px solid var(--ring); vertical-align: middle; margin-right: 6px; }
+.zoombar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { font: inherit; font-size: 0.8rem; border: 1px solid var(--ring); background: var(--bg); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.btn:hover { border-color: var(--axis); }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--ring); box-shadow: 0 4px 14px rgba(0,0,0,0.12); border-radius: 8px; padding: 8px 10px; font-size: 0.78rem; line-height: 1.45; z-index: 5; min-width: 150px; }
+.tip .row { display: flex; justify-content: space-between; gap: 14px; }
+.tip .row span:last-child { font-family: var(--font-mono); }
+.tip .d { font-weight: 600; margin-bottom: 2px; }
+
+.two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+.heatpair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.heat svg, .hist svg { width: 100%; height: auto; display: block; overflow: visible; }
+.heat rect.cell { cursor: pointer; }
+.verdict { border-left: 3px solid var(--axis); padding: 4px 0 4px 12px; }
+.notes { color: var(--ink-2); font-size: 0.85rem; display: grid; gap: 6px; max-width: 90ch; }
+.notes ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.wfgrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.picks { display: flex; flex-wrap: wrap; gap: 4px; }
+.pick { font-family: var(--font-mono); font-size: 0.7rem; border: 1px solid var(--ring); border-radius: 5px; padding: 2px 6px; background: var(--bg); display: inline-flex; gap: 6px; align-items: center; cursor: default; }
+.pick i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.pick b { font-weight: 500; color: var(--ink-2); }
+.pbo-num { font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.1; }
+.dash { display: inline-block; width: 14px; height: 0; border-top: 2px dashed var(--bh); vertical-align: middle; margin-right: 6px; }
+@media (max-width: 900px) { .wfgrid { grid-template-columns: 1fr; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+@media (max-width: 900px) {
+  .two, .stats { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .heatpair { grid-template-columns: 1fr; }
+  .hero-num { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .seg button, .btn { transition: background-color .12s, color .12s; }
+}
+</style>
+
+<div class="wrap">
+  <header style="display:grid; gap:8px">
+    <h1>S&amp;P 500 Crossover Explorer</h1>
+    <p class="lede">Choose a short and a long moving average and see when the rule would have held the market, how it compares with buy and hold, and whether the best pair in the grid beats what luck alone produces. All data ends <strong>31 Dec 2005</strong>, before the study sample begins, so nothing here informs the registered study.</p>
+  </header>
+
+  <section class="panel" aria-label="Settings">
+    <div class="controls">
+      <div class="ctl"><span class="label">Data</span>
+        <div class="seg" id="ds">
+          <button type="button" data-v="gspc" aria-pressed="true">S&amp;P 500 index · 1960–2005</button>
+          <button type="button" data-v="spy" aria-pressed="false">SPY total return · 1996–2005</button>
+        </div>
+      </div>
+      <div class="ctl"><span class="label">MA type</span>
+        <div class="seg" id="type">
+          <button type="button" data-v="SMA" aria-pressed="true">SMA</button>
+          <button type="button" data-v="EMA" aria-pressed="false">EMA</button>
+        </div>
+      </div>
+      <div class="ctl"><span class="label"><span class="swatch" style="background:var(--short)"></span>Short window</span>
+        <div class="slider"><output id="sOut">50</output><input id="sIn" type="range" min="0" max="9" step="1" aria-label="Short window"><div class="ticks" id="sTicks"></div></div>
+      </div>
+      <div class="ctl"><span class="label"><span class="swatch" style="background:var(--long)"></span>Long window</span>
+        <div class="slider"><output id="lOut">200</output><input id="lIn" type="range" min="0" max="10" step="1" aria-label="Long window"><div class="ticks" id="lTicks"></div></div>
+      </div>
+      <div class="ctl"><span class="label">Cost per side</span>
+        <div class="seg" id="cost">
+          <button type="button" data-v="0" aria-pressed="false">0 bps</button>
+          <button type="button" data-v="5" aria-pressed="true">5</button>
+          <button type="button" data-v="10" aria-pressed="false">10</button>
+          <button type="button" data-v="20" aria-pressed="false">20</button>
+        </div>
+      </div>
+      <div class="ctl"><span class="label">When flat, earn</span>
+        <div class="seg" id="cash">
+          <button type="button" data-v="1" aria-pressed="true">T-bill rate</button>
+          <button type="button" data-v="0" aria-pressed="false">Nothing</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel stats" aria-label="Selected rule">
+    <div style="display:grid; gap:8px">
+      <span class="label">Sharpe vs buy and hold</span>
+      <div class="hero-num" id="heroNum">–</div>
+      <p class="sub" id="heroSub"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="tbl-wrap">
+      <table id="statTbl" aria-label="Rule vs buy and hold">
+        <thead><tr><th scope="col">Full period</th><th scope="col" id="ruleHead">Rule</th><th scope="col">Buy and hold</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Price and moving averages">
+    <div class="panel-head">
+      <div style="display:grid; gap:2px"><h2>Price, averages and position</h2><p class="sub">Log scale. Shaded spans are days in the market. Drag across a chart to zoom.</p></div>
+      <div class="zoombar" id="zoombar"></div>
+    </div>
+    <div class="legend" id="priceLegend"></div>
+    <div class="chart" id="priceChart"><canvas></canvas><div class="tip" hidden></div></div>
+    <div class="legend" id="eqLegend" style="margin-top:6px"></div>
+    <div class="chart" id="eqChart"><canvas></canvas><div class="tip" hidden></div></div>
+    <div class="chart" id="ddChart"><canvas></canvas><div class="tip" hidden></div></div>
+  </section>
+
+  <div class="two">
+    <section class="panel" aria-label="Pair grid">
+      <div class="panel-head">
+        <div style="display:grid; gap:2px"><h2>Every pair at these settings</h2><p class="sub">Sharpe difference vs buy and hold. Click a cell to load it. Outlined cells are the 13 pairs in the registered study grid.</p></div>
+      </div>
+      <div class="heatpair"><div class="heat" id="heatSMA"></div><div class="heat" id="heatEMA"></div></div>
+      <div id="heatLegend"></div>
+      <p class="sub" id="heatSummary"></p>
+      <div class="tip" id="heatTip" hidden style="position:fixed"></div>
+    </section>
+
+    <section class="panel" aria-label="Luck test">
+      <div class="panel-head">
+        <div style="display:grid; gap:2px"><h2>Is the best pair better than luck?</h2><p class="sub" id="nullSub"></p></div>
+        <div class="seg" id="nullScope">
+          <button type="button" data-v="full" aria-pressed="true">Full grid</button>
+          <button type="button" data-v="study" aria-pressed="false">Study 13 pairs</button>
+        </div>
+      </div>
+      <div class="hist" id="hist"></div>
+      <p class="verdict" id="verdict"></p>
+      <div class="tip" id="histTip" hidden style="position:fixed"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Walk-forward test">
+    <div class="panel-head">
+      <div style="display:grid; gap:2px"><h2>Does re-picking the best pair work on unseen years?</h2>
+        <p class="sub" id="wfSub"></p></div>
+      <div class="seg" id="wfScope">
+        <button type="button" data-v="study" aria-pressed="true">Pick from study 13 pairs</button>
+        <button type="button" data-v="full" aria-pressed="false">Pick from full grid</button>
+      </div>
+    </div>
+    <div class="wfgrid">
+      <div style="display:grid; gap:10px; min-width:0">
+        <div class="legend" id="wfLegend"></div>
+        <div class="chart" id="wfChart"><canvas></canvas><div class="tip" hidden></div></div>
+        <div class="tbl-wrap"><table id="wfTbl" aria-label="Out-of-sample results"><thead><tr><th scope="col">Out of sample</th><th scope="col">Sharpe vs B&amp;H</th><th scope="col">CAGR</th><th scope="col">Max drawdown</th><th scope="col">Avg invested</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <div style="display:grid; gap:14px; min-width:0">
+        <div style="display:grid; gap:6px">
+          <span class="label">Pick for each year</span>
+          <div class="picks" id="picks"></div>
+          <p class="sub" id="picksSummary"></p>
+        </div>
+        <div style="display:grid; gap:6px">
+          <span class="label">Probability of backtest overfitting</span>
+          <div class="pbo-num" id="pboNum">–</div>
+          <p class="sub" id="pboText"></p>
+          <div class="hist" id="pboHist"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tip" id="pickTip" hidden style="position:fixed"></div>
+  </section>
+
+  <section class="panel notes" aria-label="Method">
+    <h2 style="color:var(--ink)">How the numbers are made</h2>
+    <ul>
+      <li>Signal on the close; the trade fills at the next day's close. Long or flat, never short. The rule starts flat and waits for a fresh crossover.</li>
+      <li>Sharpe ratios use returns above the 13-week T-bill rate. "Sharpe vs buy and hold" is the rule's Sharpe minus buy and hold's.</li>
+      <li>The S&amp;P 500 index excludes dividends, which were 3–5% a year for much of 1960–2005. That penalises buy and hold more than the rule, which sits in T-bills part of the time, so index results flatter the rule. SPY includes dividends but covers only ten years.</li>
+      <li>The luck test resamples the real daily returns in random blocks (mean length 10 days, 500 histories), which keeps volatility clustering but breaks up trends. It runs every pair in the chosen grid on each history and keeps the best. It always uses 5 bps per side with T-bill interest.</li>
+      <li>Walk-forward: each calendar year, the pair with the best Sharpe vs buy and hold over the previous 10 years (5 for SPY) is traded for that year. The ensemble holds the average position of all 26 study variants, so nothing is picked. Fixed SMA 50/200 is shown for reference but was chosen with hindsight.</li>
+      <li>PBO splits the scored period into 10 blocks and tries all 252 ways of using half for picking and half for testing. It is the share of splits in which the picked variant ranks in the bottom half on the other half. 0.5 means picking is no better than chance.</li>
+      <li>A single pair's p-value ignores the search. The best-of-grid percentile is the honest test when the pair was chosen by looking at the grid.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(() => {
+"use strict";
+const state = { ds: "gspc", type: "SMA", s: 50, l: 200, cost: 5, cash: 1, scope: "full", wfScope: "study", zoom: null };
+let GRID, NULL, WF, SER = {}, cur = null;
+
+const $ = (s, r = document) => r.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const fmtPct = (x, d = 1) => (x * 100).toFixed(d) + "%";
+const fmtSigned = (x, d = 2) => (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d);
+const vIndex = (t, s, l) => GRID.variants.findIndex(v => v[0] === t && v[1] === s && v[2] === l);
+
+// ---------- engine (mirrors explore.py) ----------
+function ma(close, type, w) {
+  const n = close.length, out = new Float64Array(n).fill(NaN);
+  if (type === "SMA") {
+    for (let i = w - 1; i < n; i++) { let sum = 0; for (let k = i - w + 1; k <= i; k++) sum += close[k]; out[i] = sum / w; }
+  } else {
+    const a = 2 / (w + 1); out[0] = close[0];
+    for (let i = 1; i < n; i++) out[i] = a * close[i] + (1 - a) * out[i - 1];
+  }
+  return out;
+}
+function run(ser, type, s, l, cost, cash) {
+  const c = ser.close, rf = ser.rf, n = c.length, s0 = ser.s0;
+  const ms = ma(c, type, s), ml = ma(c, type, l);
+  const st = new Uint8Array(n), pos = new Uint8Array(n);
+  let started = false, prevAbove = 0;
+  for (let i = 0; i < n; i++) {
+    const above = i >= s0 && ms[i] - ml[i] > 1e-10 * Math.abs(ml[i]) ? 1 : 0;
+    if (i > s0 && above !== prevAbove) started = true;
+    st[i] = started ? above : 0; prevAbove = above;
+  }
+  for (let i = 2; i < n; i++) pos[i] = st[i - 2];
+  const ret = new Float64Array(n), r = new Float64Array(n);
+  const k = cost / 1e4;
+  for (let i = 1; i < n; i++) {
+    r[i] = c[i] / c[i - 1] - 1;
+    ret[i] = pos[i] * r[i] + (1 - pos[i]) * rf[i] * cash - k * Math.abs(pos[i] - pos[i - 1]);
+  }
+  const signals = [];
+  for (let i = s0 + 1; i < n; i++) if (st[i] !== st[i - 1]) signals.push({ i, up: st[i] === 1 });
+  return { ms, ml, pos, ret, r, signals };
+}
+
+// ---------- canvas helpers ----------
+function setupCanvas(el, h) {
+  const cv = $("canvas", el), dpr = window.devicePixelRatio || 1, w = el.clientWidth;
+  cv.style.height = h + "px"; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h, cv };
+}
+const PAD = { l: 58, r: 14, t: 10, b: 24 };
+function xScale(w, i0, i1) { const a = PAD.l, b = w - PAD.r; return i => a + (i - i0) / Math.max(1, i1 - i0) * (b - a); }
+function niceLogTicks(lo, hi) {
+  const out = [], e0 = Math.floor(Math.log10(lo)), e1 = Math.ceil(Math.log10(hi));
+  for (let e = e0; e <= e1; e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (v >= lo && v <= hi) out.push(v); }
+  return out.length >= 2 ? out : [lo, hi];
+}
+function niceTicks(lo, hi, n = 4) {
+  const span = hi - lo || 1, step0 = span / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-12; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+function yearTicks(dates, i0, i1, w) {
+  const y0 = +dates[i0].slice(0, 4), y1 = +dates[i1].slice(0, 4), span = y1 - y0 + 1;
+  const px = w - PAD.l - PAD.r, maxN = Math.max(2, Math.floor(px / 60));
+  const step = [1, 2, 5, 10, 20].find(s => span / s <= maxN) || 20;
+  const out = [];
+  for (let i = i0 + 1; i <= i1; i++) {
+    const y = +dates[i].slice(0, 4);
+    if (dates[i].slice(0, 4) !== dates[i - 1].slice(0, 4) && y % step === 0) out.push({ i, y });
+  }
+  return out;
+}
+function drawXAxis(ctx, w, h, x, dates, i0, i1) {
+  ctx.fillStyle = css("--ink-2"); ctx.font = "11px " + css("--font-mono"); ctx.textAlign = "center"; ctx.textBaseline = "top";
+  for (const t of yearTicks(dates, i0, i1, w)) {
+    ctx.strokeStyle = css("--grid"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x(t.i), PAD.t); ctx.lineTo(x(t.i), h - PAD.b); ctx.stroke();
+    ctx.fillText(String(t.y), x(t.i), h - PAD.b + 6);
+  }
+  ctx.strokeStyle = css("--axis"); ctx.beginPath(); ctx.moveTo(PAD.l, h - PAD.b + 0.5); ctx.lineTo(w - PAD.r, h - PAD.b + 0.5); ctx.stroke();
+}
+function drawYGrid(ctx, w, y, ticks, fmt) {
+  ctx.font = "11px " + css("--font-mono"); ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (const v of ticks) {
+    const yy = Math.round(y(v)) + 0.5;
+    ctx.strokeStyle = css("--grid"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(PAD.l, yy); ctx.lineTo(w - PAD.r, yy); ctx.stroke();
+    ctx.fillStyle = css("--ink-2"); ctx.fillText(fmt(v), PAD.l - 8, yy);
+  }
+}
+function line(ctx, x, y, arr, i0, i1, color, width = 2) {
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineJoin = "round"; ctx.beginPath();
+  let on = false;
+  for (let i = i0; i <= i1; i++) {
+    const v = arr[i]; if (!isFinite(v)) { on = false; continue; }
+    const X = x(i), Y = y(v); if (on) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); on = true; }
+  }
+  ctx.stroke();
+}
+function shadePositions(ctx, x, h, pos, i0, i1) {
+  ctx.fillStyle = css("--inmkt");
+  let start = -1;
+  for (let i = i0; i <= i1 + 1; i++) {
+    const on = i <= i1 && pos[i] === 1;
+    if (on && start < 0) start = i;
+    if (!on && start >= 0) { ctx.fillRect(x(start - 1), PAD.t, Math.max(1, x(i - 1) - x(start - 1)), h - PAD.t - PAD.b); start = -1; }
+  }
+}
+
+// ---------- time charts ----------
+const charts = {};
+function domain() {
+  const ser = SER[state.ds], n = ser.close.length;
+  return state.zoom || [ser.s0, n - 1];
+}
+function drawPrice(hover) {
+  const el = $("#priceChart"), ser = SER[state.ds], [i0, i1] = domain();
+  const { ctx, w, h } = setupCanvas(el, el.clientWidth < 560 ? 240 : 320);
+  ctx.clearRect(0, 0, w, h);
+  let lo = Infinity, hi = -Infinity;
+  for (let i = i0; i <= i1; i++) for (const a of [ser.close, cur.ms, cur.ml]) { const v = a[i]; if (isFinite(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+  lo *= 0.97; hi *= 1.03;
+  const x = xScale(w, i0, i1), L0 = Math.log(lo), L1 = Math.log(hi);
+  const y = v => PAD.t + (1 - (Math.log(v) - L0) / (L1 - L0)) * (h - PAD.t - PAD.b);
+  shadePositions(ctx, x, h, cur.pos, i0, i1);
+  drawYGrid(ctx, w, y, niceLogTicks(lo, hi), v => v >= 1000 ? (v / 1000) + "k" : String(v));
+  drawXAxis(ctx, w, h, x, ser.dates, i0, i1);
+  line(ctx, x, y, ser.close, i0, i1, css("--price"), 1.25);
+  line(ctx, x, y, cur.ms, i0, i1, css("--short"), 2);
+  line(ctx, x, y, cur.ml, i0, i1, css("--long"), 2);
+  const visibleSignals = cur.signals.filter(s => s.i >= i0 && s.i <= i1);
+  if (visibleSignals.length <= 120) {
+    for (const s of visibleSignals) {
+      const X = x(s.i), Y = y(cur.ml[s.i]);
+      ctx.beginPath();
+      if (s.up) { ctx.moveTo(X, Y + 3); ctx.lineTo(X - 5, Y + 12); ctx.lineTo(X + 5, Y + 12); }
+      else { ctx.moveTo(X, Y - 3); ctx.lineTo(X - 5, Y - 12); ctx.lineTo(X + 5, Y - 12); }
+      ctx.closePath(); ctx.fillStyle = s.up ? css("--pos") : css("--neg"); ctx.fill();
+      ctx.strokeStyle = css("--surface"); ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  }
+  charts.price = { x, i0, i1, w, h };
+  overlay(ctx, charts.price, hover);
+}
+function windowEquity(i0, i1) {
+  const ser = SER[state.ds], a = Math.max(i0, ser.s0 + 1);
+  const eq = new Float64Array(ser.close.length).fill(NaN), bh = new Float64Array(ser.close.length).fill(NaN);
+  const dd = new Float64Array(ser.close.length).fill(NaN), ddb = new Float64Array(ser.close.length).fill(NaN);
+  eq[a] = bh[a] = 1; dd[a] = ddb[a] = 0; let pk = 1, pkb = 1;
+  for (let i = a + 1; i <= i1; i++) {
+    eq[i] = eq[i - 1] * (1 + cur.ret[i]); bh[i] = bh[i - 1] * (1 + cur.r[i]);
+    pk = Math.max(pk, eq[i]); pkb = Math.max(pkb, bh[i]); dd[i] = eq[i] / pk - 1; ddb[i] = bh[i] / pkb - 1;
+  }
+  return { a, eq, bh, dd, ddb };
+}
+function drawEquity(hover) {
+  const el = $("#eqChart"), ser = SER[state.ds], [i0, i1] = domain();
+  const { ctx, w, h } = setupCanvas(el, el.clientWidth < 560 ? 180 : 220);
+  ctx.clearRect(0, 0, w, h);
+  const E = cur.E = windowEquity(i0, i1);
+  let lo = Infinity, hi = -Infinity;
+  for (let i = E.a; i <= i1; i++) for (const v of [E.eq[i], E.bh[i]]) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  lo *= 0.95; hi *= 1.05;
+  const x = xScale(w, i0, i1), L0 = Math.log(lo), L1 = Math.log(hi);
+  const y = v => PAD.t + (1 - (Math.log(v) - L0) / (L1 - L0)) * (h - PAD.t - PAD.b);
+  shadePositions(ctx, x, h, cur.pos, i0, i1);
+  drawYGrid(ctx, w, y, niceLogTicks(lo, hi), v => "$" + (v >= 10 ? v.toFixed(0) : v < 1 ? v.toFixed(1) : String(v)));
+  drawXAxis(ctx, w, h, x, ser.dates, i0, i1);
+  line(ctx, x, y, E.bh, E.a, i1, css("--bh"), 2);
+  line(ctx, x, y, E.eq, E.a, i1, css("--long"), 2);
+  // direct labels at the right end
+  ctx.font = "600 11px " + css("--font-body"); ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+  const yr = y(E.eq[i1]), yb = y(E.bh[i1]), gap = Math.abs(yr - yb) < 14 ? 8 : 0;
+  ctx.fillStyle = css("--ink"); ctx.fillText("Rule $" + E.eq[i1].toFixed(2), w - PAD.r - 2, (yr < yb ? yr - gap : yr + gap + 14) - 4);
+  ctx.fillStyle = css("--ink-2"); ctx.fillText("Buy and hold $" + E.bh[i1].toFixed(2), w - PAD.r - 2, (yb <= yr ? yb - gap : yb + gap + 14) - 4);
+  charts.eq = { x, i0, i1, w, h };
+  overlay(ctx, charts.eq, hover);
+}
+function drawDD(hover) {
+  const el = $("#ddChart"), ser = SER[state.ds], [i0, i1] = domain();
+  const { ctx, w, h } = setupCanvas(el, 120);
+  ctx.clearRect(0, 0, w, h);
+  const E = cur.E; let lo = 0;
+  for (let i = E.a; i <= i1; i++) lo = Math.min(lo, E.dd[i], E.ddb[i]);
+  lo = Math.min(-0.05, lo * 1.08);
+  const x = xScale(w, i0, i1), y = v => PAD.t + (v / lo) * (h - PAD.t - PAD.b);
+  drawYGrid(ctx, w, y, niceTicks(lo, 0, 3).filter(v => v <= 0), v => (v * 100).toFixed(0) + "%");
+  drawXAxis(ctx, w, h, x, ser.dates, i0, i1);
+  line(ctx, x, y, E.ddb, E.a, i1, css("--bh"), 1.5);
+  line(ctx, x, y, E.dd, E.a, i1, css("--long"), 1.5);
+  ctx.font = "11px " + css("--font-body"); ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillStyle = css("--ink-2");
+  ctx.fillText("Drawdown from peak", PAD.l + 6, PAD.t + 2);
+  charts.dd = { x, i0, i1, w, h };
+  overlay(ctx, charts.dd, hover);
+}
+function overlay(ctx, c, hover) {
+  if (hover == null) return;
+  if (hover.sel) {
+    const a = Math.min(hover.sel[0], hover.sel[1]), b = Math.max(hover.sel[0], hover.sel[1]);
+    ctx.fillStyle = css("--inmkt"); ctx.fillRect(a, PAD.t, b - a, c.h - PAD.t - PAD.b);
+    ctx.strokeStyle = css("--accent"); ctx.lineWidth = 1; ctx.strokeRect(a + 0.5, PAD.t + 0.5, b - a, c.h - PAD.t - PAD.b);
+  }
+  if (hover.i != null) {
+    const X = Math.round(c.x(hover.i)) + 0.5;
+    ctx.strokeStyle = css("--axis"); ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+    ctx.beginPath(); ctx.moveTo(X, PAD.t); ctx.lineTo(X, c.h - PAD.b); ctx.stroke(); ctx.setLineDash([]);
+  }
+}
+function drawTime(hover) { drawPrice(hover); drawEquity(hover); drawDD(hover); }
+
+function tipRows(i) {
+  const ser = SER[state.ds], E = cur.E, f = v => isFinite(v) ? v.toFixed(2) : "–";
+  const inm = cur.pos[i] === 1 ? "In market" : "In T-bills";
+  return `<div class="d">${ser.dates[i]}</div>
+    <div class="row"><span>Price</span><span>${f(ser.close[i])}</span></div>
+    <div class="row"><span>Short ${state.type} ${state.s}</span><span>${f(cur.ms[i])}</span></div>
+    <div class="row"><span>Long ${state.type} ${state.l}</span><span>${f(cur.ml[i])}</span></div>
+    <div class="row"><span>Position</span><span>${state.cash ? inm : inm.replace("In T-bills", "Flat")}</span></div>
+    <div class="row"><span>Rule $1 →</span><span>${f(E.eq[i])}</span></div>
+    <div class="row"><span>Buy and hold $1 →</span><span>${f(E.bh[i])}</span></div>`;
+}
+function bindTime(id, key) {
+  const el = $(id), cv = $("canvas", el), tip = $(".tip", el);
+  let drag = null;
+  const idxAt = px => { const c = charts[key]; const t = (px - PAD.l) / (c.w - PAD.l - PAD.r); return Math.max(c.i0, Math.min(c.i1, Math.round(c.i0 + t * (c.i1 - c.i0)))); };
+  const pxOf = e => e.clientX - cv.getBoundingClientRect().left;
+  cv.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") { drag = [pxOf(e), pxOf(e)]; cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener("pointermove", e => {
+    const px = pxOf(e), i = idxAt(px);
+    if (drag) drag[1] = px;
+    drawTime({ i, sel: drag });
+    tip.hidden = false; tip.innerHTML = tipRows(i);
+    const c = charts[key], left = c.x(i) + 14, tw = tip.offsetWidth;
+    tip.style.left = (left + tw > c.w ? c.x(i) - tw - 14 : left) + "px"; tip.style.top = "8px";
+    for (const other of ["#priceChart", "#eqChart", "#ddChart"]) if (other !== id) $(".tip", $(other)).hidden = true;
+  });
+  cv.addEventListener("pointerup", () => {
+    if (drag && Math.abs(drag[1] - drag[0]) > 6) {
+      const a = idxAt(Math.min(...drag)), b = idxAt(Math.max(...drag));
+      if (b - a > 20) { state.zoom = [a, b]; renderZoombar(); }
+    }
+    drag = null; drawTime(null);
+  });
+  cv.addEventListener("pointerleave", () => { if (!drag) { tip.hidden = true; drawTime(null); } });
+  cv.addEventListener("dblclick", () => { state.zoom = null; renderZoombar(); drawTime(null); });
+}
+
+const PRESETS = {
+  gspc: [["1973–74 bear", "1972-06-01", "1975-12-31"], ["1987 crash", "1987-01-01", "1988-12-31"], ["1990s bull", "1994-01-01", "1999-12-31"], ["Dot-com bust", "1999-06-01", "2003-12-31"]],
+  spy: [["1990s bull", "1996-01-01", "1999-12-31"], ["Dot-com bust", "1999-06-01", "2003-12-31"], ["2004–05 chop", "2004-01-01", "2005-12-30"]],
+};
+function renderZoombar() {
+  const bar = $("#zoombar"), ser = SER[state.ds];
+  const find = d => { let lo = 0, hi = ser.dates.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (ser.dates[m] < d) lo = m + 1; else hi = m; } return lo; };
+  bar.innerHTML = "";
+  for (const [label, a, b] of PRESETS[state.ds]) {
+    const btn = document.createElement("button"); btn.className = "btn"; btn.type = "button"; btn.textContent = label;
+    const r = [find(a), find(b)];
+    if (state.zoom && state.zoom[0] === r[0] && state.zoom[1] === r[1]) btn.style.borderColor = "var(--accent)";
+    btn.onclick = () => { state.zoom = r; renderZoombar(); drawTime(null); };
+    bar.appendChild(btn);
+  }
+  const reset = document.createElement("button"); reset.className = "btn"; reset.type = "button";
+  reset.textContent = state.zoom ? "Show full period" : "Full period"; reset.disabled = !state.zoom;
+  reset.style.opacity = state.zoom ? 1 : 0.55;
+  reset.onclick = () => { state.zoom = null; renderZoombar(); drawTime(null); };
+  bar.appendChild(reset);
+}
+
+// ---------- stats ----------
+function renderStats() {
+  const d = GRID.datasets[state.ds], combo = d.combos[`${state.cost}_${state.cash}`];
+  const j = vIndex(state.type, state.s, state.l), v = combo.variants[j], bh = combo.bh;
+  const hero = $("#heroNum"); hero.textContent = fmtSigned(v.sharpe_diff);
+  hero.className = "hero-num " + (v.sharpe_diff >= 0 ? "pos" : "neg");
+  $("#heroSub").textContent = `${state.type} ${state.s}/${state.l} · ${d.score_start.slice(0, 4)}–${d.score_end.slice(0, 4)} · ${state.cost} bps · flat earns ${state.cash ? "T-bills" : "nothing"}`;
+  $("#ruleHead").textContent = `${state.type} ${state.s}/${state.l}`;
+  const rows = [
+    ["Sharpe (excess)", v.sharpe.toFixed(2), bh.sharpe.toFixed(2), v.sharpe > bh.sharpe],
+    ["CAGR", fmtPct(v.cagr), fmtPct(bh.cagr), v.cagr > bh.cagr],
+    ["Max drawdown", fmtPct(v.maxdd), fmtPct(bh.maxdd), v.maxdd > bh.maxdd],
+    ["Entries", String(v.trades), "1", null],
+    ["Time in market", fmtPct(v.inmkt, 0), "100%", null],
+  ];
+  $("#statTbl tbody").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="${r[3] === true ? "win" : ""}">${r[1]}</td><td class="${r[3] === false ? "win" : ""}">${r[2]}</td></tr>`).join("");
+  const chips = [];
+  const ddCut = 1 - v.maxdd / bh.maxdd;
+  chips.push(`<span class="chip">Drawdown ${ddCut >= 0 ? "cut by" : "worse by"} <b>${fmtPct(Math.abs(ddCut), 0)}</b></span>`);
+  chips.push(`<span class="chip">CAGR ${v.cagr >= bh.cagr ? "gain" : "give-up"} <b>${Math.abs((v.cagr - bh.cagr) * 100).toFixed(1)} pts/yr</b></span>`);
+  if (state.cost === 5 && state.cash === 1) {
+    const p = NULL.datasets[state.ds].variant_p[j];
+    chips.push(`<span class="chip ${p < 0.05 ? "ok" : "no"}">Single-pair p = <b>${p.toFixed(3)}</b></span>`);
+  } else chips.push(`<span class="chip">p-value shown at 5 bps with T-bills</span>`);
+  $("#chips").innerHTML = chips.join("");
+}
+
+// ---------- heatmap ----------
+function mix(a, b, t) {
+  const pa = hex(a), pb = hex(b);
+  return `rgb(${pa.map((v, k) => Math.round(v + (pb[k] - v) * t)).join(",")})`;
+}
+function hex(c) {
+  if (c.startsWith("#")) { const h = c.slice(1); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); }
+  return c.match(/\d+/g).slice(0, 3).map(Number);
+}
+const LIM = 0.3;
+function divColor(v) {
+  const t = Math.max(-1, Math.min(1, v / LIM)), mid = css("--mid");
+  return t >= 0 ? mix(mid, css("--pos"), Math.pow(t, 0.8)) : mix(mid, css("--neg"), Math.pow(-t, 0.8));
+}
+function renderHeat() {
+  const combo = GRID.datasets[state.ds].combos[`${state.cost}_${state.cash}`];
+  const S = GRID.shorts, Lg = GRID.longs, st = GRID.study;
+  const cw = 30, ch = 24, ml = 34, mt = 34, W = ml + Lg.length * cw + 4, H = mt + S.length * ch + 4;
+  let beat = 0, total = 0;
+  for (const type of GRID.types) {
+    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${type} Sharpe difference grid">`;
+    svg += `<text x="${ml}" y="11" font-size="11" font-weight="600" fill="${css("--ink")}" font-family="${css("--font-body")}">${type}</text>`;
+    svg += `<text x="${ml + Lg.length * cw / 2}" y="11" font-size="9.5" text-anchor="middle" fill="${css("--ink-2")}" font-family="${css("--font-body")}" dx="40">long window →</text>`;
+    Lg.forEach((l, c) => svg += `<text x="${ml + c * cw + cw / 2}" y="${mt - 6}" font-size="9.5" text-anchor="middle" fill="${css("--ink-2")}" font-family="${css("--font-mono")}">${l}</text>`);
+    S.forEach((s, r) => svg += `<text x="${ml - 6}" y="${mt + r * ch + ch / 2 + 3}" font-size="9.5" text-anchor="end" fill="${css("--ink-2")}" font-family="${css("--font-mono")}">${s}</text>`);
+    S.forEach((s, r) => Lg.forEach((l, c) => {
+      if (s >= l) return;
+      const j = vIndex(type, s, l), v = combo.variants[j].sharpe_diff;
+      total++; if (v > 0) beat++;
+      const x = ml + c * cw, y = mt + r * ch, studyCell = st.shorts.includes(s) && st.longs.includes(l);
+      const sel = type === state.type && s === state.s && l === state.l;
+      svg += `<rect class="cell" data-t="${type}" data-s="${s}" data-l="${l}" x="${x + 1}" y="${y + 1}" width="${cw - 2}" height="${ch - 2}" rx="3" fill="${divColor(v)}"${studyCell ? ` stroke="${css("--ink-2")}" stroke-width="1.2"` : ""}/>`;
+      if (sel) svg += `<rect x="${x - 0.5}" y="${y - 0.5}" width="${cw + 1}" height="${ch + 1}" rx="4" fill="none" stroke="${css("--ink")}" stroke-width="2.2" pointer-events="none"/>`;
+      if (sel) svg += `<text x="${x + cw / 2}" y="${y + ch / 2 + 3.5}" font-size="9" text-anchor="middle" font-weight="600" fill="${Math.abs(v) > LIM * 0.55 ? "#fff" : css("--ink")}" font-family="${css("--font-mono")}" pointer-events="none">${fmtSigned(v)}</text>`;
+    }));
+    svg += `<text x="4" y="${mt + S.length * ch / 2}" font-size="9.5" fill="${css("--ink-2")}" font-family="${css("--font-body")}" transform="rotate(-90 9 ${mt + S.length * ch / 2})" text-anchor="middle">short window</text>`;
+    svg += "</svg>";
+    $("#heat" + type).innerHTML = svg;
+  }
+  // legend
+  const stops = [-LIM, -LIM / 2, 0, LIM / 2, LIM];
+  $("#heatLegend").innerHTML = `<div style="display:grid; gap:4px; max-width:340px">
+    <div style="height:10px; border-radius:3px; background:linear-gradient(90deg, ${stops.map(divColor).join(",")})"></div>
+    <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-2)">
+      <span>−${LIM} worse</span><span>0</span><span>+${LIM} better</span></div></div>`;
+  $("#heatSummary").textContent = `${beat} of ${total} pairs beat buy and hold on Sharpe at these settings.`;
+}
+function bindHeat() {
+  const tip = $("#heatTip");
+  for (const id of ["#heatSMA", "#heatEMA"]) {
+    const el = $(id);
+    el.addEventListener("pointermove", e => {
+      const r = e.target.closest("rect.cell"); if (!r) { tip.hidden = true; return; }
+      const t = r.dataset.t, s = +r.dataset.s, l = +r.dataset.l, j = vIndex(t, s, l);
+      const v = GRID.datasets[state.ds].combos[`${state.cost}_${state.cash}`].variants[j];
+      tip.innerHTML = `<div class="d">${t} ${s}/${l}</div>
+        <div class="row"><span>Sharpe vs B&amp;H</span><span>${fmtSigned(v.sharpe_diff)}</span></div>
+        <div class="row"><span>CAGR</span><span>${fmtPct(v.cagr)}</span></div>
+        <div class="row"><span>Max drawdown</span><span>${fmtPct(v.maxdd)}</span></div>
+        <div class="row"><span>Entries</span><span>${v.trades}</span></div>`;
+      tip.hidden = false;
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.left = Math.min(window.innerWidth - tw - 8, e.clientX + 14) + "px";
+      tip.style.top = Math.max(8, e.clientY - th - 12) + "px";
+    });
+    el.addEventListener("pointerleave", () => tip.hidden = true);
+    el.addEventListener("click", e => {
+      const r = e.target.closest("rect.cell"); if (!r) return;
+      state.type = r.dataset.t; state.s = +r.dataset.s; state.l = +r.dataset.l; syncControls(); update();
+    });
+  }
+}
+
+// ---------- luck histogram ----------
+function renderHist() {
+  const nd = NULL.datasets[state.ds][state.scope], vals = nd.null_best;
+  const nVar = state.scope === "full" ? GRID.variants.length : 26;
+  $("#nullSub").textContent = `Best Sharpe vs buy and hold across ${nVar} variants, in ${NULL.n_sim} histories with no timing signal.`;
+  const W = 460, H = 220, m = { l: 36, r: 12, t: 22, b: 34 };
+  const lo = Math.min(vals[0], nd.real_best) - 0.02, hi = Math.max(vals[vals.length - 1], nd.real_best) + 0.02;
+  const nb = 28, bw = (hi - lo) / nb, bins = new Array(nb).fill(0);
+  for (const v of vals) bins[Math.min(nb - 1, Math.floor((v - lo) / bw))]++;
+  const maxC = Math.max(...bins), x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), y = c => H - m.b - c / maxC * (H - m.t - m.b);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Null distribution of best-of-grid Sharpe difference">`;
+  const yt = niceTicks(0, maxC, 3);
+  for (const c of yt) svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(c)}" y2="${y(c)}" stroke="${css("--grid")}"/><text x="${m.l - 6}" y="${y(c) + 3}" font-size="9.5" text-anchor="end" fill="${css("--ink-2")}" font-family="${css("--font-mono")}">${c}</text>`;
+  bins.forEach((c, k) => {
+    if (!c) return;
+    const x0 = x(lo + k * bw) + 1, w = Math.max(1, x(lo + (k + 1) * bw) - x(lo + k * bw) - 2), top = y(c), r = Math.min(3, w / 2);
+    const p = `M${x0},${H - m.b} L${x0},${top + r} Q${x0},${top} ${x0 + r},${top} L${x0 + w - r},${top} Q${x0 + w},${top} ${x0 + w},${top + r} L${x0 + w},${H - m.b} Z`;
+    svg += `<path class="bar" d="${p}" fill="${css("--bh")}" opacity="0.75" data-a="${(lo + k * bw).toFixed(3)}" data-b="${(lo + (k + 1) * bw).toFixed(3)}" data-c="${c}"/>`;
+  });
+  svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b + 0.5}" y2="${H - m.b + 0.5}" stroke="${css("--axis")}"/>`;
+  for (const v of niceTicks(lo, hi, 5)) svg += `<text x="${x(v)}" y="${H - m.b + 14}" font-size="9.5" text-anchor="middle" fill="${css("--ink-2")}" font-family="${css("--font-mono")}">${v.toFixed(2)}</text>`;
+  svg += `<text x="${(m.l + W - m.r) / 2}" y="${H - 4}" font-size="10" text-anchor="middle" fill="${css("--ink-2")}" font-family="${css("--font-body")}">Best Sharpe vs buy and hold in each simulated history</text>`;
+  const xp = x(nd.p95), xr = x(nd.real_best);
+  svg += `<line x1="${xp}" x2="${xp}" y1="${m.t - 4}" y2="${H - m.b}" stroke="${css("--ink-2")}" stroke-dasharray="4 3" stroke-width="1.5"/>`;
+  svg += `<text x="${xp + 4}" y="${m.t - 8}" font-size="10" fill="${css("--ink-2")}" font-family="${css("--font-body")}">95th pct ${nd.p95.toFixed(2)}</text>`;
+  svg += `<line x1="${xr}" x2="${xr}" y1="${m.t + 8}" y2="${H - m.b}" stroke="${css("--accent")}" stroke-width="2.5"/>`;
+  const rv = nd.real_best_variant, anchorEnd = xr > W * 0.6;
+  svg += `<text x="${anchorEnd ? xr - 5 : xr + 5}" y="${m.t + 18}" font-size="10" font-weight="600" text-anchor="${anchorEnd ? "end" : "start"}" fill="${css("--ink")}" font-family="${css("--font-body")}">Real best: ${rv[0]} ${rv[1]}/${rv[2]} ${fmtSigned(nd.real_best)}</text>`;
+  svg += "</svg>";
+  $("#hist").innerHTML = svg;
+  const pass = nd.real_best > nd.p95;
+  $("#verdict").innerHTML = `The best real pair, <b>${rv[0]} ${rv[1]}/${rv[2]}</b>, sits at the <b>${Math.round(nd.pct_rank * 100)}th percentile</b> of what the best pair reaches by chance. ` +
+    (pass ? `That clears the 95th percentile, so the grid's best result is unlikely to be search luck alone.`
+          : `That is below the 95th percentile, so a result this good is what searching ${nVar} variants produces with no real signal about ${Math.round((1 - nd.pct_rank) * 100)}% of the time.`);
+  $("#verdict").style.borderLeftColor = pass ? "var(--good)" : "var(--neg)";
+}
+function bindHist() {
+  const tip = $("#histTip");
+  $("#hist").addEventListener("pointermove", e => {
+    const b = e.target.closest("path.bar"); if (!b) { tip.hidden = true; return; }
+    tip.innerHTML = `<div class="row"><span>Best of grid</span><span>${(+b.dataset.a).toFixed(2)} to ${(+b.dataset.b).toFixed(2)}</span></div><div class="row"><span>Histories</span><span>${b.dataset.c}</span></div>`;
+    tip.hidden = false; tip.style.left = Math.min(window.innerWidth - tip.offsetWidth - 8, e.clientX + 14) + "px"; tip.style.top = (e.clientY - tip.offsetHeight - 12) + "px";
+  });
+  $("#hist").addEventListener("pointerleave", () => tip.hidden = true);
+}
+
+
+// ---------- walk-forward ----------
+const WF_LINES = [["wf", "--c1", false], ["ensemble", "--c2", false], ["fixed", "--c3", false], ["bh", "--bh", true]];
+function wfNames(d) {
+  return { wf: `Walk-forward pick (${state.wfScope === "study" ? "study 13 pairs" : "full grid"})`,
+           ensemble: "Ensemble of 26 study variants", fixed: "Fixed SMA 50/200 (hindsight)", bh: "Buy and hold" };
+}
+function wfKey(k) { return k === "wf" ? (state.wfScope === "study" ? "wf_study" : "wf_full") : k; }
+function drawWF(hover) {
+  const d = WF.datasets[state.ds], el = $("#wfChart");
+  const { ctx, w, h } = setupCanvas(el, el.clientWidth < 560 ? 220 : 280);
+  ctx.clearRect(0, 0, w, h);
+  const n = d.dates.length, x = xScale(w, 0, n - 1);
+  let lo = Infinity, hi = -Infinity;
+  for (const [k] of WF_LINES) for (const v of d.curves[wfKey(k)]) { lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  lo *= 0.92; hi *= 1.08;
+  const L0 = Math.log(lo), L1 = Math.log(hi), y = v => PAD.t + (1 - (Math.log(v) - L0) / (L1 - L0)) * (h - PAD.t - PAD.b);
+  drawYGrid(ctx, w, y, niceLogTicks(lo, hi), v => "$" + (v >= 10 ? v.toFixed(0) : String(v)));
+  drawXAxis(ctx, w, h, x, d.dates, 0, n - 1);
+  for (const [k, c, dashed] of WF_LINES) {
+    if (dashed) ctx.setLineDash([5, 4]);
+    line(ctx, x, y, d.curves[wfKey(k)], 0, n - 1, css(c), 2);
+    ctx.setLineDash([]);
+  }
+  // direct end labels, nudged apart
+  const ends = WF_LINES.map(([k]) => ({ k, v: d.curves[wfKey(k)][n - 1], Y: y(d.curves[wfKey(k)][n - 1]) })).sort((a, b) => a.Y - b.Y);
+  for (let i = 1; i < ends.length; i++) ends[i].Y = Math.max(ends[i].Y, ends[i - 1].Y + 13);
+  ctx.font = "600 11px " + css("--font-mono"); ctx.textAlign = "right"; ctx.textBaseline = "middle";
+  for (const e of ends) { ctx.fillStyle = e.k === "bh" ? css("--ink-2") : css("--ink"); ctx.fillText("$" + e.v.toFixed(2), w - PAD.r - 2, Math.min(h - PAD.b - 6, e.Y) - 8); }
+  charts.wf = { x, i0: 0, i1: n - 1, w, h };
+  if (hover != null) overlay(ctx, charts.wf, { i: hover });
+}
+function renderWF() {
+  if (!WF) return;
+  const d = WF.datasets[state.ds], names = wfNames(d);
+  $("#wfSub").textContent = `Each year, trade the pair with the best Sharpe vs buy and hold over the previous ${d.train_years} years. Out of sample ${d.oos_start.slice(0, 4)}–${d.oos_end.slice(0, 4)}, 5 bps per side, T-bills while flat.`;
+  $("#wfLegend").innerHTML = WF_LINES.map(([k, c, dashed]) => dashed
+    ? `<span><span class="dash"></span>${names[k]}</span>`
+    : `<span><span class="swatch" style="background:var(${c})"></span>${names[k]}</span>`).join("");
+  $("#wfTbl tbody").innerHTML = WF_LINES.map(([k]) => {
+    const m = d.metrics[wfKey(k)];
+    return `<tr><td>${names[k]}</td><td>${k === "bh" ? "–" : fmtSigned(m.sharpe_diff)}</td><td>${fmtPct(m.cagr)}</td><td>${fmtPct(m.maxdd)}</td><td>${fmtPct(m.invested, 0)}</td></tr>`;
+  }).join("");
+  drawWF(null);
+  const sels = d.selections[state.wfScope];
+  $("#picks").innerHTML = sels.map(s => `<span class="pick" data-y="${s.year}"><i style="background:${s.test >= 0 ? "var(--pos)" : "var(--neg)"}"></i>${String(s.year).slice(2)}<b>${s.variant[0]} ${s.variant[1]}/${s.variant[2]}</b></span>`).join("");
+  const distinct = new Set(sels.map(s => s.variant.join())).size, beat = sels.filter(s => s.test > 0).length;
+  $("#picksSummary").innerHTML = `${distinct} different picks in ${sels.length} years. The pick beat buy and hold in ${beat} of ${sels.length} years (<span style="color:var(--pos)">●</span> beat, <span style="color:var(--neg)">●</span> trailed).`;
+  const p = d.pbo[state.wfScope];
+  $("#pboNum").textContent = p.pbo.toFixed(2);
+  $("#pboText").textContent = `In ${Math.round(p.pbo * 100)}% of ${p.n_splits} splits, the best in-sample variant ranked in the bottom half out of sample. Its Sharpe vs buy and hold averaged ${fmtSigned(p.is_best_mean)} in sample and ${fmtSigned(p.oos_best_mean)} out of sample.`;
+  renderPboHist(p.logits);
+}
+function renderPboHist(vals) {
+  const W = 360, H = 120, m = { l: 8, r: 8, t: 8, b: 28 };
+  const lo = Math.min(-3, ...vals), hi = Math.max(3, ...vals), nb = 20, bw = (hi - lo) / nb, bins = new Array(nb).fill(0);
+  for (const v of vals) bins[Math.min(nb - 1, Math.floor((v - lo) / bw))]++;
+  const maxC = Math.max(...bins), x = v => m.l + (v - lo) / (hi - lo) * (W - m.l - m.r), y = c => H - m.b - c / maxC * (H - m.t - m.b);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distribution of out-of-sample rank logits">`;
+  bins.forEach((c, k) => {
+    if (!c) return;
+    const x0 = x(lo + k * bw) + 1, wd = Math.max(1, x(lo + (k + 1) * bw) - x(lo + k * bw) - 2);
+    svg += `<rect x="${x0}" y="${y(c)}" width="${wd}" height="${H - m.b - y(c)}" rx="2" fill="${lo + (k + 0.5) * bw <= 0 ? css("--neg") : css("--pos")}" opacity="0.8"/>`;
+  });
+  svg += `<line x1="${x(0)}" x2="${x(0)}" y1="${m.t}" y2="${H - m.b}" stroke="${css("--ink-2")}" stroke-dasharray="3 3"/>`;
+  svg += `<line x1="${m.l}" x2="${W - m.r}" y1="${H - m.b + 0.5}" y2="${H - m.b + 0.5}" stroke="${css("--axis")}"/>`;
+  svg += `<text x="${x(lo)}" y="${H - 10}" font-size="9.5" fill="${css("--ink-2")}" font-family="${css("--font-body")}">← bottom half out of sample</text>`;
+  svg += `<text x="${x(hi)}" y="${H - 10}" font-size="9.5" text-anchor="end" fill="${css("--ink-2")}" font-family="${css("--font-body")}">top half →</text>`;
+  $("#pboHist").innerHTML = svg + "</svg>";
+}
+function bindWF() {
+  const el = $("#wfChart"), cv = $("canvas", el), tip = $(".tip", el);
+  cv.addEventListener("pointermove", e => {
+    const d = WF.datasets[state.ds], c = charts.wf; if (!c) return;
+    const px = e.clientX - cv.getBoundingClientRect().left;
+    const i = Math.max(0, Math.min(d.dates.length - 1, Math.round((px - PAD.l) / (c.w - PAD.l - PAD.r) * (d.dates.length - 1))));
+    drawWF(i);
+    const names = wfNames(d);
+    tip.innerHTML = `<div class="d">${d.dates[i]}</div>` + WF_LINES.map(([k]) => `<div class="row"><span>${names[k].replace(/ \(.*\)/, "")}</span><span>$${d.curves[wfKey(k)][i].toFixed(2)}</span></div>`).join("");
+    tip.hidden = false;
+    const left = c.x(i) + 14, tw = tip.offsetWidth;
+    tip.style.left = (left + tw > c.w ? c.x(i) - tw - 14 : left) + "px"; tip.style.top = "8px";
+  });
+  cv.addEventListener("pointerleave", () => { tip.hidden = true; drawWF(null); });
+  const ptip = $("#pickTip");
+  $("#picks").addEventListener("pointermove", e => {
+    const p = e.target.closest(".pick"); if (!p) { ptip.hidden = true; return; }
+    const s = WF.datasets[state.ds].selections[state.wfScope].find(x => x.year === +p.dataset.y);
+    ptip.innerHTML = `<div class="d">${s.year}: ${s.variant[0]} ${s.variant[1]}/${s.variant[2]}</div>
+      <div class="row"><span>Training Sharpe vs B&amp;H</span><span>${fmtSigned(s.train)}</span></div>
+      <div class="row"><span>That year</span><span>${fmtSigned(s.test)}</span></div>`;
+    ptip.hidden = false;
+    ptip.style.left = Math.min(window.innerWidth - ptip.offsetWidth - 8, e.clientX + 12) + "px";
+    ptip.style.top = Math.max(8, e.clientY - ptip.offsetHeight - 10) + "px";
+  });
+  $("#picks").addEventListener("pointerleave", () => ptip.hidden = true);
+}
+
+// ---------- controls ----------
+function seg(id, key, cast) {
+  const el = $(id);
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    state[key] = cast(b.dataset.v);
+    if (key === "ds") state.zoom = null;
+    syncControls(); update();
+  });
+}
+function syncControls() {
+  const pairs = [["#ds", state.ds], ["#type", state.type], ["#cost", String(state.cost)], ["#cash", String(state.cash)], ["#nullScope", state.scope], ["#wfScope", state.wfScope]];
+  for (const [id, v] of pairs) for (const b of $(id).querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.v === v));
+  $("#sIn").value = GRID.shorts.indexOf(state.s); $("#lIn").value = GRID.longs.indexOf(state.l);
+  $("#sOut").textContent = state.s; $("#lOut").textContent = state.l;
+}
+function bindSliders() {
+  const S = GRID.shorts, L = GRID.longs;
+  $("#sTicks").innerHTML = `<span>${S[0]}</span><span>${S[S.length - 1]}</span>`;
+  $("#lTicks").innerHTML = `<span>${L[0]}</span><span>${L[L.length - 1]}</span>`;
+  $("#sIn").addEventListener("input", e => {
+    state.s = S[+e.target.value];
+    if (state.s >= state.l) state.l = L.find(l => l > state.s);
+    syncControls(); update();
+  });
+  $("#lIn").addEventListener("input", e => {
+    state.l = L[+e.target.value];
+    if (state.s >= state.l) state.s = [...S].reverse().find(s => s < state.l);
+    syncControls(); update();
+  });
+}
+function legends() {
+  $("#priceLegend").innerHTML = `<span><span class="swatch" style="background:var(--price); height:2px"></span>Price</span>
+    <span><span class="swatch" style="background:var(--short)"></span>Short ${state.type} ${state.s}</span>
+    <span><span class="swatch" style="background:var(--long)"></span>Long ${state.type} ${state.l}</span>
+    <span><span class="box"></span>In the market</span>
+    <span><span style="color:var(--pos)">▲</span> Buy signal · <span style="color:var(--neg)">▼</span> Sell signal</span>`;
+  $("#eqLegend").innerHTML = `<span><span class="swatch" style="background:var(--long)"></span>Rule, growth of $1</span>
+    <span><span class="swatch" style="background:var(--bh)"></span>Buy and hold, growth of $1</span>`;
+}
+function update() {
+  const ser = SER[state.ds];
+  cur = run(ser, state.type, state.s, state.l, state.cost, state.cash);
+  legends(); renderStats(); renderZoombar(); drawTime(null); renderHeat(); renderHist(); renderWF();
+}
+function redrawAll() { if (cur) { drawTime(null); renderHeat(); renderHist(); renderWF(); } }
+
+async function init() {
+  const [g, n, a, b, w] = await Promise.all(["grid.json", "null.json", "series_gspc.json", "series_spy.json", "walkforward.json"].map(f => fetch(f).then(r => r.json())));
+  GRID = g; NULL = n; SER.gspc = a; SER.spy = b; WF = w;
+  for (const s of Object.values(SER)) { s.close = Float64Array.from(s.close); s.rf = Float64Array.from(s.rf); }
+  seg("#ds", "ds", String); seg("#type", "type", String); seg("#cost", "cost", Number); seg("#cash", "cash", Number); seg("#nullScope", "scope", String); seg("#wfScope", "wfScope", String); bindWF();
+  bindSliders(); bindTime("#priceChart", "price"); bindTime("#eqChart", "eq"); bindTime("#ddChart", "dd"); bindHeat(); bindHist();
+  syncControls(); update();
+  let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(redrawAll, 120); });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redrawAll);
+  new MutationObserver(redrawAll).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  document.fonts && document.fonts.ready.then(redrawAll);
+}
+init().catch(err => { document.querySelector(".lede").textContent = "The data files did not load: " + err.message; });
+})();
+</script>

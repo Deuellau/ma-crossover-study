@@ -1,0 +1,3125 @@
+{
+ "panel": {
+  "assets": [
+   "SPY",
+   "EEM",
+   "TLT",
+   "GLD",
+   "DBC"
+  ],
+  "first": "2006-02-06",
+  "last": "2020-12-31",
+  "days": 3753,
+  "scoring_start": "2008-06-25",
+  "first_scored_day": "2008-06-27"
+ },
+ "grid": {
+  "SPY": {
+   "SMA 5/20": -0.33,
+   "SMA 5/50": -0.09,
+   "SMA 5/100": 0.199,
+   "SMA 5/200": 0.13,
+   "SMA 10/20": -0.25,
+   "SMA 10/50": -0.11,
+   "SMA 10/100": 0.239,
+   "SMA 10/200": 0.165,
+   "SMA 20/50": 0.003,
+   "SMA 20/100": -0.019,
+   "SMA 20/200": 0.04,
+   "SMA 50/100": 0.011,
+   "SMA 50/200": -0.022,
+   "EMA 5/20": -0.178,
+   "EMA 5/50": 0.062,
+   "EMA 5/100": 0.202,
+   "EMA 5/200": 0.052,
+   "EMA 10/20": -0.104,
+   "EMA 10/50": 0.229,
+   "EMA 10/100": 0.192,
+   "EMA 10/200": 0.037,
+   "EMA 20/50": 0.254,
+   "EMA 20/100": -0.007,
+   "EMA 20/200": 0.008,
+   "EMA 50/100": 0.052,
+   "EMA 50/200": -0.049
+  },
+  "EEM": {
+   "SMA 5/20": -0.299,
+   "SMA 5/50": -0.096,
+   "SMA 5/100": 0.312,
+   "SMA 5/200": 0.021,
+   "SMA 10/20": -0.18,
+   "SMA 10/50": 0.134,
+   "SMA 10/100": 0.264,
+   "SMA 10/200": -0.008,
+   "SMA 20/50": 0.216,
+   "SMA 20/100": 0.162,
+   "SMA 20/200": -0.144,
+   "SMA 50/100": 0.067,
+   "SMA 50/200": -0.108,
+   "EMA 5/20": -0.026,
+   "EMA 5/50": 0.135,
+   "EMA 5/100": 0.243,
+   "EMA 5/200": -0.025,
+   "EMA 10/20": 0.117,
+   "EMA 10/50": 0.172,
+   "EMA 10/100": 0.186,
+   "EMA 10/200": -0.12,
+   "EMA 20/50": 0.29,
+   "EMA 20/100": 0.192,
+   "EMA 20/200": -0.152,
+   "EMA 50/100": -0.004,
+   "EMA 50/200": -0.202
+  },
+  "TLT": {
+   "SMA 5/20": -0.113,
+   "SMA 5/50": -0.155,
+   "SMA 5/100": 0.008,
+   "SMA 5/200": -0.055,
+   "SMA 10/20": -0.096,
+   "SMA 10/50": -0.012,
+   "SMA 10/100": 0.001,
+   "SMA 10/200": -0.049,
+   "SMA 20/50": -0.062,
+   "SMA 20/100": 0.087,
+   "SMA 20/200": -0.085,
+   "SMA 50/100": -0.018,
+   "SMA 50/200": -0.136,
+   "EMA 5/20": -0.232,
+   "EMA 5/50": -0.091,
+   "EMA 5/100": -0.042,
+   "EMA 5/200": -0.032,
+   "EMA 10/20": -0.12,
+   "EMA 10/50": -0.03,
+   "EMA 10/100": -0.088,
+   "EMA 10/200": -0.039,
+   "EMA 20/50": 0.043,
+   "EMA 20/100": -0.019,
+   "EMA 20/200": -0.093,
+   "EMA 50/100": -0.068,
+   "EMA 50/200": -0.228
+  },
+  "GLD": {
+   "SMA 5/20": -0.109,
+   "SMA 5/50": -0.142,
+   "SMA 5/100": -0.275,
+   "SMA 5/200": 0.033,
+   "SMA 10/20": -0.189,
+   "SMA 10/50": -0.106,
+   "SMA 10/100": -0.15,
+   "SMA 10/200": 0.037,
+   "SMA 20/50": -0.169,
+   "SMA 20/100": -0.199,
+   "SMA 20/200": 0.061,
+   "SMA 50/100": -0.088,
+   "SMA 50/200": 0.073,
+   "EMA 5/20": -0.119,
+   "EMA 5/50": -0.232,
+   "EMA 5/100": -0.161,
+   "EMA 5/200": 0.016,
+   "EMA 10/20": -0.207,
+   "EMA 10/50": -0.2,
+   "EMA 10/100": -0.16,
+   "EMA 10/200": 0.047,
+   "EMA 20/50": -0.185,
+   "EMA 20/100": -0.041,
+   "EMA 20/200": 0.096,
+   "EMA 50/100": 0.115,
+   "EMA 50/200": 0.15
+  },
+  "DBC": {
+   "SMA 5/20": 0.485,
+   "SMA 5/50": 0.37,
+   "SMA 5/100": 0.132,
+   "SMA 5/200": 0.327,
+   "SMA 10/20": 0.285,
+   "SMA 10/50": 0.274,
+   "SMA 10/100": 0.345,
+   "SMA 10/200": 0.336,
+   "SMA 20/50": 0.485,
+   "SMA 20/100": 0.472,
+   "SMA 20/200": 0.367,
+   "SMA 50/100": 0.376,
+   "SMA 50/200": 0.272,
+   "EMA 5/20": 0.518,
+   "EMA 5/50": 0.435,
+   "EMA 5/100": 0.294,
+   "EMA 5/200": -0.003,
+   "EMA 10/20": 0.365,
+   "EMA 10/50": 0.307,
+   "EMA 10/100": 0.286,
+   "EMA 10/200": 0.088,
+   "EMA 20/50": 0.291,
+   "EMA 20/100": 0.326,
+   "EMA 20/200": 0.042,
+   "EMA 50/100": 0.299,
+   "EMA 50/200": 0.073
+  }
+ },
+ "events": {
+  "n_tests": 390,
+  "n_raw_p05": 22,
+  "n_bh": 0,
+  "n_by": 0,
+  "n_bh_hit": 0,
+  "share_positive_excess": 0.603,
+  "by_horizon": {
+   "5": {
+    "mean_excess": 0.0005,
+    "share_positive": 0.554,
+    "mean_events": 35.4
+   },
+   "20": {
+    "mean_excess": 0.00241,
+    "share_positive": 0.623,
+    "mean_events": 35.3
+   },
+   "60": {
+    "mean_excess": 0.00412,
+    "share_positive": 0.631,
+    "mean_events": 34.7
+   }
+  },
+  "by_asset": {
+   "DBC": {
+    "mean_excess_20d": 0.0079,
+    "share_positive": 0.872
+   },
+   "EEM": {
+    "mean_excess_20d": 0.00767,
+    "share_positive": 0.756
+   },
+   "GLD": {
+    "mean_excess_20d": -0.00257,
+    "share_positive": 0.423
+   },
+   "SPY": {
+    "mean_excess_20d": -0.00017,
+    "share_positive": 0.538
+   },
+   "TLT": {
+    "mean_excess_20d": -0.00079,
+    "share_positive": 0.423
+   }
+  },
+  "significant": [],
+  "smallest_p": [
+   {
+    "asset": "GLD",
+    "variant": "SMA 50/200",
+    "h": 60,
+    "n_events": 7.0,
+    "mean_event": -0.02418,
+    "mean_all": 0.0169,
+    "excess": -0.04108,
+    "hit_event": 0.28571,
+    "hit_all": 0.57665,
+    "hit_excess": -0.29094,
+    "p_excess": 0.01001,
+    "p_hit": 0.11206,
+    "bh_excess": false,
+    "by_excess": false,
+    "bh_hit": false
+   },
+   {
+    "asset": "GLD",
+    "variant": "SMA 20/200",
+    "h": 60,
+    "n_events": 12.0,
+    "mean_event": -0.01813,
+    "mean_all": 0.0169,
+    "excess": -0.03503,
+    "hit_event": 0.41667,
+    "hit_all": 0.57665,
+    "hit_excess": -0.15998,
+    "p_excess": 0.014,
+    "p_hit": 0.2805,
+    "bh_excess": false,
+    "by_excess": false,
+    "bh_hit": false
+   },
+   {
+    "asset": "GLD",
+    "variant": "EMA 5/50",
+    "h": 5,
+    "n_events": 66.0,
+    "mean_event": -0.00415,
+    "mean_all": 0.00137,
+    "excess": -0.00552,
+    "hit_event": 0.37879,
+    "hit_all": 0.52653,
+    "hit_excess": -0.14775,
+    "p_excess": 0.0155,
+    "p_hit": 0.0115,
+    "bh_excess": false,
+    "by_excess": false,
+    "bh_hit": false
+   },
+   {
+    "asset": "TLT",
+    "variant": "EMA 50/200",
+    "h": 20,
+    "n_events": 10.0,
+    "mean_event": -0.01121,
+    "mean_all": 0.00651,
+    "excess": -0.01772,
+    "hit_event": 0.3,
+    "hit_all": 0.54949,
+    "hit_excess": -0.24949,
+    "p_excess": 0.017,
+    "p_hit": 0.1,
+    "bh_excess": false,
+    "by_excess": false,
+    "bh_hit": false
+   },
+   {
+    "asset": "DBC",
+    "variant": "EMA 5/20",
+    "h": 20,
+    "n_events": 81.0,
+    "mean_event": 0.00767,
+    "mean_all": -0.00527,
+    "excess": 0.01293,
+    "hit_event": 0.54321,
+    "hit_all": 0.48978,
+    "hit_excess": 0.05343,
+    "p_excess": 0.0195,
+    "p_hit": 0.3315,
+    "bh_excess": false,
+    "by_excess": false,
+    "bh_hit": false
+   }
+  ]
+ },
+ "null": {
+  "real_best": 0.518,
+  "real_best_variant": "DBC EMA 5/20",
+  "bootstrap": {
+   "p95": 0.641,
+   "pct_rank": 0.855,
+   "median": 0.32,
+   "per_asset": {
+    "SPY": {
+     "real_best": 0.254,
+     "real_best_variant": "EMA 20/50",
+     "p95": 0.35,
+     "pct_rank": 0.861
+    },
+    "EEM": {
+     "real_best": 0.312,
+     "real_best_variant": "SMA 5/100",
+     "p95": 0.387,
+     "pct_rank": 0.888
+    },
+    "TLT": {
+     "real_best": 0.087,
+     "real_best_variant": "SMA 20/100",
+     "p95": 0.276,
+     "pct_rank": 0.676
+    },
+    "GLD": {
+     "real_best": 0.15,
+     "real_best_variant": "EMA 50/200",
+     "p95": 0.34,
+     "pct_rank": 0.726
+    },
+    "DBC": {
+     "real_best": 0.518,
+     "real_best_variant": "EMA 5/20",
+     "p95": 0.636,
+     "pct_rank": 0.866
+    }
+   }
+  },
+  "gbm": {
+   "p95": 0.426,
+   "pct_rank": 0.992,
+   "median": 0.211,
+   "per_asset": {
+    "SPY": {
+     "real_best": 0.254,
+     "real_best_variant": "EMA 20/50",
+     "p95": 0.255,
+     "pct_rank": 0.949
+    },
+    "EEM": {
+     "real_best": 0.312,
+     "real_best_variant": "SMA 5/100",
+     "p95": 0.31,
+     "pct_rank": 0.951
+    },
+    "TLT": {
+     "real_best": 0.087,
+     "real_best_variant": "SMA 20/100",
+     "p95": 0.226,
+     "pct_rank": 0.661
+    },
+    "GLD": {
+     "real_best": 0.15,
+     "real_best_variant": "EMA 50/200",
+     "p95": 0.234,
+     "pct_rank": 0.839
+    },
+    "DBC": {
+     "real_best": 0.518,
+     "real_best_variant": "EMA 5/20",
+     "p95": 0.399,
+     "pct_rank": 0.995
+    }
+   }
+  },
+  "bootstrap_b5": {
+   "p95": 0.612,
+   "pct_rank": 0.888,
+   "median": 0.313,
+   "per_asset": {
+    "SPY": {
+     "real_best": 0.254,
+     "real_best_variant": "EMA 20/50",
+     "p95": 0.338,
+     "pct_rank": 0.891
+    },
+    "EEM": {
+     "real_best": 0.312,
+     "real_best_variant": "SMA 5/100",
+     "p95": 0.396,
+     "pct_rank": 0.908
+    },
+    "TLT": {
+     "real_best": 0.087,
+     "real_best_variant": "SMA 20/100",
+     "p95": 0.282,
+     "pct_rank": 0.656
+    },
+    "GLD": {
+     "real_best": 0.15,
+     "real_best_variant": "EMA 50/200",
+     "p95": 0.352,
+     "pct_rank": 0.693
+    },
+    "DBC": {
+     "real_best": 0.518,
+     "real_best_variant": "EMA 5/20",
+     "p95": 0.592,
+     "pct_rank": 0.905
+    }
+   }
+  },
+  "bootstrap_b20": {
+   "p95": 0.714,
+   "pct_rank": 0.776,
+   "median": 0.373,
+   "per_asset": {
+    "SPY": {
+     "real_best": 0.254,
+     "real_best_variant": "EMA 20/50",
+     "p95": 0.404,
+     "pct_rank": 0.822
+    },
+    "EEM": {
+     "real_best": 0.312,
+     "real_best_variant": "SMA 5/100",
+     "p95": 0.446,
+     "pct_rank": 0.853
+    },
+    "TLT": {
+     "real_best": 0.087,
+     "real_best_variant": "SMA 20/100",
+     "p95": 0.33,
+     "pct_rank": 0.594
+    },
+    "GLD": {
+     "real_best": 0.15,
+     "real_best_variant": "EMA 50/200",
+     "p95": 0.319,
+     "pct_rank": 0.76
+    },
+    "DBC": {
+     "real_best": 0.518,
+     "real_best_variant": "EMA 5/20",
+     "p95": 0.713,
+     "pct_rank": 0.795
+    }
+   }
+  },
+  "n_significant_variants": 0,
+  "variant_p_bootstrap": {
+   "SPY": {
+    "SMA 5/20": 0.654,
+    "SMA 5/50": 0.37,
+    "SMA 5/100": 0.048,
+    "SMA 5/200": 0.088,
+    "SMA 10/20": 0.638,
+    "SMA 10/50": 0.469,
+    "SMA 10/100": 0.035,
+    "SMA 10/200": 0.058,
+    "SMA 20/50": 0.246,
+    "SMA 20/100": 0.293,
+    "SMA 20/200": 0.191,
+    "SMA 50/100": 0.208,
+    "SMA 50/200": 0.266,
+    "EMA 5/20": 0.377,
+    "EMA 5/50": 0.137,
+    "EMA 5/100": 0.047,
+    "EMA 5/200": 0.161,
+    "EMA 10/20": 0.353,
+    "EMA 10/50": 0.034,
+    "EMA 10/100": 0.056,
+    "EMA 10/200": 0.19,
+    "EMA 20/50": 0.03,
+    "EMA 20/100": 0.256,
+    "EMA 20/200": 0.22,
+    "EMA 50/100": 0.177,
+    "EMA 50/200": 0.348
+   },
+   "EEM": {
+    "SMA 5/20": 0.607,
+    "SMA 5/50": 0.396,
+    "SMA 5/100": 0.014,
+    "SMA 5/200": 0.223,
+    "SMA 10/20": 0.487,
+    "SMA 10/50": 0.103,
+    "SMA 10/100": 0.027,
+    "SMA 10/200": 0.301,
+    "SMA 20/50": 0.053,
+    "SMA 20/100": 0.081,
+    "SMA 20/200": 0.593,
+    "SMA 50/100": 0.219,
+    "SMA 50/200": 0.509,
+    "EMA 5/20": 0.211,
+    "EMA 5/50": 0.086,
+    "EMA 5/100": 0.032,
+    "EMA 5/200": 0.289,
+    "EMA 10/20": 0.104,
+    "EMA 10/50": 0.069,
+    "EMA 10/100": 0.061,
+    "EMA 10/200": 0.48,
+    "EMA 20/50": 0.024,
+    "EMA 20/100": 0.058,
+    "EMA 20/200": 0.59,
+    "EMA 50/100": 0.302,
+    "EMA 50/200": 0.703
+   },
+   "TLT": {
+    "SMA 5/20": 0.196,
+    "SMA 5/50": 0.309,
+    "SMA 5/100": 0.118,
+    "SMA 5/200": 0.237,
+    "SMA 10/20": 0.249,
+    "SMA 10/50": 0.176,
+    "SMA 10/100": 0.176,
+    "SMA 10/200": 0.279,
+    "SMA 20/50": 0.272,
+    "SMA 20/100": 0.086,
+    "SMA 20/200": 0.358,
+    "SMA 50/100": 0.245,
+    "SMA 50/200": 0.523,
+    "EMA 5/20": 0.311,
+    "EMA 5/50": 0.171,
+    "EMA 5/100": 0.16,
+    "EMA 5/200": 0.181,
+    "EMA 10/20": 0.2,
+    "EMA 10/50": 0.148,
+    "EMA 10/100": 0.291,
+    "EMA 10/200": 0.233,
+    "EMA 20/50": 0.1,
+    "EMA 20/100": 0.204,
+    "EMA 20/200": 0.39,
+    "EMA 50/100": 0.336,
+    "EMA 50/200": 0.745
+   },
+   "GLD": {
+    "SMA 5/20": 0.332,
+    "SMA 5/50": 0.415,
+    "SMA 5/100": 0.713,
+    "SMA 5/200": 0.151,
+    "SMA 10/20": 0.513,
+    "SMA 10/50": 0.359,
+    "SMA 10/100": 0.468,
+    "SMA 10/200": 0.162,
+    "SMA 20/50": 0.5,
+    "SMA 20/100": 0.578,
+    "SMA 20/200": 0.137,
+    "SMA 50/100": 0.373,
+    "SMA 50/200": 0.126,
+    "EMA 5/20": 0.367,
+    "EMA 5/50": 0.607,
+    "EMA 5/100": 0.461,
+    "EMA 5/200": 0.174,
+    "EMA 10/20": 0.543,
+    "EMA 10/50": 0.547,
+    "EMA 10/100": 0.5,
+    "EMA 10/200": 0.15,
+    "EMA 20/50": 0.536,
+    "EMA 20/100": 0.259,
+    "EMA 20/200": 0.091,
+    "EMA 50/100": 0.08,
+    "EMA 50/200": 0.068
+   },
+   "DBC": {
+    "SMA 5/20": 0.043,
+    "SMA 5/50": 0.099,
+    "SMA 5/100": 0.332,
+    "SMA 5/200": 0.104,
+    "SMA 10/20": 0.131,
+    "SMA 10/50": 0.155,
+    "SMA 10/100": 0.095,
+    "SMA 10/200": 0.09,
+    "SMA 20/50": 0.024,
+    "SMA 20/100": 0.025,
+    "SMA 20/200": 0.077,
+    "SMA 50/100": 0.051,
+    "SMA 50/200": 0.145,
+    "EMA 5/20": 0.035,
+    "EMA 5/50": 0.064,
+    "EMA 5/100": 0.134,
+    "EMA 5/200": 0.512,
+    "EMA 10/20": 0.11,
+    "EMA 10/50": 0.149,
+    "EMA 10/100": 0.134,
+    "EMA 10/200": 0.354,
+    "EMA 20/50": 0.144,
+    "EMA 20/100": 0.107,
+    "EMA 20/200": 0.433,
+    "EMA 50/100": 0.125,
+    "EMA 50/200": 0.386
+   }
+  }
+ },
+ "regimes": {
+  "SPY": {
+   "regimes": {
+    "up/calm": {
+     "days": 1873,
+     "mean_excess_vs_bh_ann": -0.0332,
+     "fixed_excess_vs_bh_ann": -0.004,
+     "ensemble_excess_vs_bh_ann": -0.0331,
+     "mean_fwd20_excess": 0.00772,
+     "events": 364,
+     "whipsaws_sma": 36,
+     "whipsaws_ema": 46
+    },
+    "up/volatile": {
+     "days": 791,
+     "mean_excess_vs_bh_ann": -0.0804,
+     "fixed_excess_vs_bh_ann": -0.133,
+     "ensemble_excess_vs_bh_ann": -0.0802,
+     "mean_fwd20_excess": -0.00559,
+     "events": 317,
+     "whipsaws_sma": 33,
+     "whipsaws_ema": 48
+    },
+    "down/calm": {
+     "days": 34,
+     "mean_excess_vs_bh_ann": 0.1157,
+     "fixed_excess_vs_bh_ann": 0.0,
+     "ensemble_excess_vs_bh_ann": 0.1157,
+     "mean_fwd20_excess": null,
+     "events": 0,
+     "whipsaws_sma": 0,
+     "whipsaws_ema": 0
+    },
+    "down/volatile": {
+     "days": 453,
+     "mean_excess_vs_bh_ann": -0.0295,
+     "fixed_excess_vs_bh_ann": -0.043,
+     "ensemble_excess_vs_bh_ann": -0.0294,
+     "mean_fwd20_excess": 0.00921,
+     "events": 114,
+     "whipsaws_sma": 12,
+     "whipsaws_ema": 12
+    }
+   },
+   "crash_episodes": [
+    {
+     "peak": "2008-06-25",
+     "trough": "2009-03-09",
+     "depth": -0.476,
+     "sma_median": null,
+     "ema_median": null,
+     "ema_earlier_share": null,
+     "pairs_in_market": 0,
+     "fixed_50_200": null
+    },
+    {
+     "peak": "2020-02-19",
+     "trough": "2020-03-23",
+     "depth": -0.337,
+     "sma_median": -0.124,
+     "ema_median": -0.121,
+     "ema_earlier_share": 0.769,
+     "pairs_in_market": 13,
+     "fixed_50_200": -0.337
+    }
+   ],
+   "whipsaws_total_sma": 81,
+   "whipsaws_total_ema": 106
+  },
+  "EEM": {
+   "regimes": {
+    "up/calm": {
+     "days": 1616,
+     "mean_excess_vs_bh_ann": -0.0345,
+     "fixed_excess_vs_bh_ann": -0.0035,
+     "ensemble_excess_vs_bh_ann": -0.0344,
+     "mean_fwd20_excess": 0.00211,
+     "events": 511,
+     "whipsaws_sma": 71,
+     "whipsaws_ema": 83
+    },
+    "up/volatile": {
+     "days": 171,
+     "mean_excess_vs_bh_ann": -0.1836,
+     "fixed_excess_vs_bh_ann": -0.1378,
+     "ensemble_excess_vs_bh_ann": -0.1832,
+     "mean_fwd20_excess": 0.01113,
+     "events": 61,
+     "whipsaws_sma": 12,
+     "whipsaws_ema": 14
+    },
+    "down/calm": {
+     "days": 741,
+     "mean_excess_vs_bh_ann": 0.0792,
+     "fixed_excess_vs_bh_ann": 0.0653,
+     "ensemble_excess_vs_bh_ann": 0.0794,
+     "mean_fwd20_excess": 0.00813,
+     "events": 162,
+     "whipsaws_sma": 31,
+     "whipsaws_ema": 34
+    },
+    "down/volatile": {
+     "days": 623,
+     "mean_excess_vs_bh_ann": -0.0693,
+     "fixed_excess_vs_bh_ann": -0.2515,
+     "ensemble_excess_vs_bh_ann": -0.0691,
+     "mean_fwd20_excess": 0.01194,
+     "events": 218,
+     "whipsaws_sma": 24,
+     "whipsaws_ema": 30
+    }
+   },
+   "crash_episodes": [
+    {
+     "peak": "2008-06-25",
+     "trough": "2008-11-20",
+     "depth": -0.603,
+     "sma_median": null,
+     "ema_median": null,
+     "ema_earlier_share": null,
+     "pairs_in_market": 0,
+     "fixed_50_200": null
+    },
+    {
+     "peak": "2011-04-26",
+     "trough": "2016-01-20",
+     "depth": -0.375,
+     "sma_median": -0.073,
+     "ema_median": -0.082,
+     "ema_earlier_share": 0.167,
+     "pairs_in_market": 12,
+     "fixed_50_200": -0.215
+    },
+    {
+     "peak": "2018-01-26",
+     "trough": "2020-03-23",
+     "depth": -0.382,
+     "sma_median": -0.092,
+     "ema_median": -0.111,
+     "ema_earlier_share": 0.0,
+     "pairs_in_market": 13,
+     "fixed_50_200": -0.119
+    }
+   ],
+   "whipsaws_total_sma": 138,
+   "whipsaws_total_ema": 161
+  },
+  "TLT": {
+   "regimes": {
+    "up/calm": {
+     "days": 894,
+     "mean_excess_vs_bh_ann": -0.0249,
+     "fixed_excess_vs_bh_ann": -0.0381,
+     "ensemble_excess_vs_bh_ann": -0.0248,
+     "mean_fwd20_excess": -0.00346,
+     "events": 241,
+     "whipsaws_sma": 24,
+     "whipsaws_ema": 45
+    },
+    "up/volatile": {
+     "days": 1439,
+     "mean_excess_vs_bh_ann": -0.0271,
+     "fixed_excess_vs_bh_ann": -0.028,
+     "ensemble_excess_vs_bh_ann": -0.027,
+     "mean_fwd20_excess": 0.00238,
+     "events": 403,
+     "whipsaws_sma": 62,
+     "whipsaws_ema": 64
+    },
+    "down/calm": {
+     "days": 617,
+     "mean_excess_vs_bh_ann": -0.0436,
+     "fixed_excess_vs_bh_ann": -0.056,
+     "ensemble_excess_vs_bh_ann": -0.0436,
+     "mean_fwd20_excess": 0.00098,
+     "events": 237,
+     "whipsaws_sma": 15,
+     "whipsaws_ema": 22
+    },
+    "down/volatile": {
+     "days": 201,
+     "mean_excess_vs_bh_ann": 0.1031,
+     "fixed_excess_vs_bh_ann": 0.1098,
+     "ensemble_excess_vs_bh_ann": 0.1032,
+     "mean_fwd20_excess": -0.03431,
+     "events": 56,
+     "whipsaws_sma": 13,
+     "whipsaws_ema": 23
+    }
+   },
+   "crash_episodes": [
+    {
+     "peak": "2008-12-30",
+     "trough": "2009-06-10",
+     "depth": -0.266,
+     "sma_median": -0.14,
+     "ema_median": -0.155,
+     "ema_earlier_share": 0.4,
+     "pairs_in_market": 10,
+     "fixed_50_200": -0.224
+    },
+    {
+     "peak": "2012-07-25",
+     "trough": "2013-08-21",
+     "depth": -0.207,
+     "sma_median": -0.073,
+     "ema_median": -0.086,
+     "ema_earlier_share": 0.077,
+     "pairs_in_market": 13,
+     "fixed_50_200": -0.085
+    }
+   ],
+   "whipsaws_total_sma": 114,
+   "whipsaws_total_ema": 154
+  },
+  "GLD": {
+   "regimes": {
+    "up/calm": {
+     "days": 1296,
+     "mean_excess_vs_bh_ann": -0.0167,
+     "fixed_excess_vs_bh_ann": 0.0158,
+     "ensemble_excess_vs_bh_ann": -0.0166,
+     "mean_fwd20_excess": -0.00999,
+     "events": 339,
+     "whipsaws_sma": 39,
+     "whipsaws_ema": 60
+    },
+    "up/volatile": {
+     "days": 592,
+     "mean_excess_vs_bh_ann": -0.0505,
+     "fixed_excess_vs_bh_ann": 0.0397,
+     "ensemble_excess_vs_bh_ann": -0.0503,
+     "mean_fwd20_excess": -0.01387,
+     "events": 206,
+     "whipsaws_sma": 24,
+     "whipsaws_ema": 35
+    },
+    "down/calm": {
+     "days": 955,
+     "mean_excess_vs_bh_ann": -0.0138,
+     "fixed_excess_vs_bh_ann": -0.0568,
+     "ensemble_excess_vs_bh_ann": -0.0136,
+     "mean_fwd20_excess": 0.0092,
+     "events": 332,
+     "whipsaws_sma": 39,
+     "whipsaws_ema": 65
+    },
+    "down/volatile": {
+     "days": 308,
+     "mean_excess_vs_bh_ann": -0.076,
+     "fixed_excess_vs_bh_ann": -0.0518,
+     "ensemble_excess_vs_bh_ann": -0.076,
+     "mean_fwd20_excess": 0.01387,
+     "events": 75,
+     "whipsaws_sma": 11,
+     "whipsaws_ema": 9
+    }
+   },
+   "crash_episodes": [
+    {
+     "peak": "2008-07-15",
+     "trough": "2008-11-12",
+     "depth": -0.272,
+     "sma_median": -0.105,
+     "ema_median": -0.091,
+     "ema_earlier_share": 0.667,
+     "pairs_in_market": 6,
+     "fixed_50_200": null
+    },
+    {
+     "peak": "2011-08-22",
+     "trough": "2015-12-17",
+     "depth": -0.456,
+     "sma_median": -0.136,
+     "ema_median": -0.137,
+     "ema_earlier_share": 0.308,
+     "pairs_in_market": 13,
+     "fixed_50_200": -0.132
+    }
+   ],
+   "whipsaws_total_sma": 113,
+   "whipsaws_total_ema": 169
+  },
+  "DBC": {
+   "regimes": {
+    "up/calm": {
+     "days": 991,
+     "mean_excess_vs_bh_ann": -0.0184,
+     "fixed_excess_vs_bh_ann": -0.0472,
+     "ensemble_excess_vs_bh_ann": -0.0182,
+     "mean_fwd20_excess": 0.00225,
+     "events": 356,
+     "whipsaws_sma": 37,
+     "whipsaws_ema": 66
+    },
+    "up/volatile": {
+     "days": 243,
+     "mean_excess_vs_bh_ann": 0.3661,
+     "fixed_excess_vs_bh_ann": 0.4197,
+     "ensemble_excess_vs_bh_ann": 0.3662,
+     "mean_fwd20_excess": 0.00551,
+     "events": 61,
+     "whipsaws_sma": 11,
+     "whipsaws_ema": 10
+    },
+    "down/calm": {
+     "days": 1294,
+     "mean_excess_vs_bh_ann": 0.1313,
+     "fixed_excess_vs_bh_ann": 0.1254,
+     "ensemble_excess_vs_bh_ann": 0.1315,
+     "mean_fwd20_excess": 0.00977,
+     "events": 346,
+     "whipsaws_sma": 45,
+     "whipsaws_ema": 52
+    },
+    "down/volatile": {
+     "days": 623,
+     "mean_excess_vs_bh_ann": -0.0556,
+     "fixed_excess_vs_bh_ann": -0.0388,
+     "ensemble_excess_vs_bh_ann": -0.0555,
+     "mean_fwd20_excess": 0.00461,
+     "events": 193,
+     "whipsaws_sma": 16,
+     "whipsaws_ema": 18
+    }
+   },
+   "crash_episodes": [
+    {
+     "peak": "2008-07-02",
+     "trough": "2020-04-27",
+     "depth": -0.764,
+     "sma_median": null,
+     "ema_median": null,
+     "ema_earlier_share": null,
+     "pairs_in_market": 0,
+     "fixed_50_200": null
+    }
+   ],
+   "whipsaws_total_sma": 109,
+   "whipsaws_total_ema": 146
+  }
+ },
+ "simulated_regimes": {
+  "Steady bull": {
+   "SMA": {
+    "sharpe_diff": -0.268,
+    "dd_reduction": 0.003,
+    "entries_per_year": 2.94,
+    "whipsaws_per_year": 0.59
+   },
+   "EMA": {
+    "sharpe_diff": -0.268,
+    "dd_reduction": -0.003,
+    "entries_per_year": 2.85,
+    "whipsaws_per_year": 0.74
+   }
+  },
+  "Sudden crash": {
+   "SMA": {
+    "sharpe_diff": -0.054,
+    "dd_reduction": 0.212,
+    "entries_per_year": 2.98,
+    "whipsaws_per_year": 0.71
+   },
+   "EMA": {
+    "sharpe_diff": -0.064,
+    "dd_reduction": 0.211,
+    "entries_per_year": 2.92,
+    "whipsaws_per_year": 0.93
+   }
+  },
+  "Range-bound": {
+   "SMA": {
+    "sharpe_diff": -0.557,
+    "dd_reduction": -0.638,
+    "entries_per_year": 3.88,
+    "whipsaws_per_year": 0.97
+   },
+   "EMA": {
+    "sharpe_diff": -0.656,
+    "dd_reduction": -0.77,
+    "entries_per_year": 4.19,
+    "whipsaws_per_year": 1.36
+   }
+  },
+  "Regime switching": {
+   "SMA": {
+    "sharpe_diff": -0.118,
+    "dd_reduction": 0.165,
+    "entries_per_year": 2.88,
+    "whipsaws_per_year": 0.63
+   },
+   "EMA": {
+    "sharpe_diff": -0.117,
+    "dd_reduction": 0.163,
+    "entries_per_year": 2.76,
+    "whipsaws_per_year": 0.8
+   }
+  }
+ },
+ "walk_forward": {
+  "SPY": {
+   "3": {
+    "oos_from": "2012-01-03",
+    "sharpe": 0.876,
+    "sharpe_diff": -0.065,
+    "cagr": 0.1073,
+    "bh_cagr": 0.1505,
+    "maxdd": -0.154,
+    "bh_maxdd": -0.3205,
+    "dd_reduction": 0.52,
+    "cagr_shortfall": 0.0432,
+    "invested": 0.804,
+    "entries_per_year": 1.89,
+    "picks": [
+     {
+      "year": 2012,
+      "pick": "EMA 10/50",
+      "train": 0.289,
+      "test": 0.032
+     },
+     {
+      "year": 2013,
+      "pick": "SMA 10/20",
+      "train": 0.021,
+      "test": -1.134
+     },
+     {
+      "year": 2014,
+      "pick": "SMA 50/100",
+      "train": 0.158,
+      "test": 0.0
+     },
+     {
+      "year": 2015,
+      "pick": "EMA 20/200",
+      "train": 0.0,
+      "test": -0.603
+     },
+     {
+      "year": 2016,
+      "pick": "SMA 10/100",
+      "train": -0.052,
+      "test": -0.496
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 10/200",
+      "train": -0.196,
+      "test": 0.0
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 20/50",
+      "train": 0.109,
+      "test": 0.832
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/50",
+      "train": 0.63,
+      "test": -1.227
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/50",
+      "train": 0.126,
+      "test": 0.34
+     }
+    ]
+   },
+   "5": {
+    "oos_from": "2014-01-02",
+    "sharpe": 0.581,
+    "sharpe_diff": -0.185,
+    "cagr": 0.0739,
+    "bh_cagr": 0.1275,
+    "maxdd": -0.2175,
+    "bh_maxdd": -0.3205,
+    "dd_reduction": 0.321,
+    "cagr_shortfall": 0.0535,
+    "invested": 0.808,
+    "entries_per_year": 1.72,
+    "picks": [
+     {
+      "year": 2014,
+      "pick": "EMA 10/50",
+      "train": 0.266,
+      "test": -0.453
+     },
+     {
+      "year": 2015,
+      "pick": "SMA 50/100",
+      "train": 0.027,
+      "test": -0.962
+     },
+     {
+      "year": 2016,
+      "pick": "SMA 50/100",
+      "train": -0.11,
+      "test": -0.99
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 10/200",
+      "train": -0.119,
+      "test": 0.0
+     },
+     {
+      "year": 2018,
+      "pick": "EMA 5/100",
+      "train": -0.014,
+      "test": 0.156
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/200",
+      "train": 0.043,
+      "test": -0.824
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/50",
+      "train": 0.079,
+      "test": 0.34
+     }
+    ]
+   },
+   "7": {
+    "oos_from": "2016-01-04",
+    "sharpe": 0.412,
+    "sharpe_diff": -0.413,
+    "cagr": 0.0611,
+    "bh_cagr": 0.1484,
+    "maxdd": -0.3256,
+    "bh_maxdd": -0.3205,
+    "dd_reduction": -0.016,
+    "cagr_shortfall": 0.0873,
+    "invested": 0.843,
+    "entries_per_year": 1.4,
+    "picks": [
+     {
+      "year": 2016,
+      "pick": "EMA 10/50",
+      "train": 0.056,
+      "test": -0.218
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 10/50",
+      "train": -0.15,
+      "test": 0.0
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 10/200",
+      "train": -0.091,
+      "test": 0.198
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/200",
+      "train": 0.036,
+      "test": -0.824
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/200",
+      "train": -0.034,
+      "test": -1.03
+     }
+    ]
+   }
+  },
+  "EEM": {
+   "3": {
+    "oos_from": "2012-01-03",
+    "sharpe": 0.422,
+    "sharpe_diff": 0.074,
+    "cagr": 0.0535,
+    "bh_cagr": 0.058,
+    "maxdd": -0.2519,
+    "bh_maxdd": -0.3738,
+    "dd_reduction": 0.326,
+    "cagr_shortfall": 0.0046,
+    "invested": 0.595,
+    "entries_per_year": 3.0,
+    "picks": [
+     {
+      "year": 2012,
+      "pick": "SMA 10/100",
+      "train": 0.108,
+      "test": -0.037
+     },
+     {
+      "year": 2013,
+      "pick": "SMA 10/20",
+      "train": -0.083,
+      "test": -0.378
+     },
+     {
+      "year": 2014,
+      "pick": "SMA 50/100",
+      "train": -0.166,
+      "test": -0.36
+     },
+     {
+      "year": 2015,
+      "pick": "EMA 20/50",
+      "train": 0.095,
+      "test": -1.117
+     },
+     {
+      "year": 2016,
+      "pick": "EMA 10/20",
+      "train": 0.152,
+      "test": 0.032
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 10/50",
+      "train": 0.428,
+      "test": -0.187
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 20/200",
+      "train": 0.41,
+      "test": 0.505
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 5/100",
+      "train": 0.404,
+      "test": -0.715
+     },
+     {
+      "year": 2020,
+      "pick": "EMA 5/100",
+      "train": 0.289,
+      "test": 0.485
+     }
+    ]
+   },
+   "5": {
+    "oos_from": "2014-01-02",
+    "sharpe": 0.317,
+    "sharpe_diff": -0.005,
+    "cagr": 0.0409,
+    "bh_cagr": 0.0548,
+    "maxdd": -0.3094,
+    "bh_maxdd": -0.3738,
+    "dd_reduction": 0.172,
+    "cagr_shortfall": 0.0139,
+    "invested": 0.583,
+    "entries_per_year": 3.72,
+    "picks": [
+     {
+      "year": 2014,
+      "pick": "EMA 20/50",
+      "train": 0.006,
+      "test": 0.794
+     },
+     {
+      "year": 2015,
+      "pick": "EMA 20/50",
+      "train": -0.081,
+      "test": -1.117
+     },
+     {
+      "year": 2016,
+      "pick": "EMA 10/20",
+      "train": -0.038,
+      "test": 0.032
+     },
+     {
+      "year": 2017,
+      "pick": "SMA 10/50",
+      "train": 0.141,
+      "test": -0.361
+     },
+     {
+      "year": 2018,
+      "pick": "EMA 10/20",
+      "train": 0.195,
+      "test": -1.202
+     },
+     {
+      "year": 2019,
+      "pick": "EMA 10/50",
+      "train": 0.46,
+      "test": -0.738
+     },
+     {
+      "year": 2020,
+      "pick": "EMA 5/100",
+      "train": 0.238,
+      "test": 0.485
+     }
+    ]
+   },
+   "7": {
+    "oos_from": "2016-01-04",
+    "sharpe": 0.442,
+    "sharpe_diff": -0.156,
+    "cagr": 0.0662,
+    "bh_cagr": 0.1234,
+    "maxdd": -0.3134,
+    "bh_maxdd": -0.3738,
+    "dd_reduction": 0.161,
+    "cagr_shortfall": 0.0572,
+    "invested": 0.669,
+    "entries_per_year": 3.6,
+    "picks": [
+     {
+      "year": 2016,
+      "pick": "SMA 10/100",
+      "train": 0.081,
+      "test": -0.259
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 10/20",
+      "train": -0.03,
+      "test": -0.61
+     },
+     {
+      "year": 2018,
+      "pick": "EMA 10/20",
+      "train": 0.046,
+      "test": -1.202
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 10/50",
+      "train": 0.205,
+      "test": -0.629
+     },
+     {
+      "year": 2020,
+      "pick": "EMA 5/100",
+      "train": 0.128,
+      "test": 0.485
+     }
+    ]
+   }
+  },
+  "TLT": {
+   "3": {
+    "oos_from": "2012-01-03",
+    "sharpe": 0.347,
+    "sharpe_diff": -0.08,
+    "cagr": 0.0398,
+    "bh_cagr": 0.0554,
+    "maxdd": -0.1795,
+    "bh_maxdd": -0.2008,
+    "dd_reduction": 0.106,
+    "cagr_shortfall": 0.0156,
+    "invested": 0.655,
+    "entries_per_year": 1.45,
+    "picks": [
+     {
+      "year": 2012,
+      "pick": "EMA 5/200",
+      "train": 0.534,
+      "test": 0.0
+     },
+     {
+      "year": 2013,
+      "pick": "EMA 5/200",
+      "train": -0.007,
+      "test": -0.725
+     },
+     {
+      "year": 2014,
+      "pick": "SMA 10/50",
+      "train": 0.286,
+      "test": -0.572
+     },
+     {
+      "year": 2015,
+      "pick": "SMA 50/200",
+      "train": 0.283,
+      "test": -0.697
+     },
+     {
+      "year": 2016,
+      "pick": "EMA 5/100",
+      "train": 0.247,
+      "test": 0.64
+     },
+     {
+      "year": 2017,
+      "pick": "SMA 50/100",
+      "train": 0.335,
+      "test": -0.449
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 50/100",
+      "train": 0.255,
+      "test": -1.09
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/100",
+      "train": 0.408,
+      "test": -0.014
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/100",
+      "train": -0.031,
+      "test": -0.114
+     }
+    ]
+   },
+   "5": {
+    "oos_from": "2014-01-02",
+    "sharpe": 0.359,
+    "sharpe_diff": -0.294,
+    "cagr": 0.0437,
+    "bh_cagr": 0.0895,
+    "maxdd": -0.2186,
+    "bh_maxdd": -0.1795,
+    "dd_reduction": -0.218,
+    "cagr_shortfall": 0.0458,
+    "invested": 0.68,
+    "entries_per_year": 2.0,
+    "picks": [
+     {
+      "year": 2014,
+      "pick": "EMA 5/200",
+      "train": 0.403,
+      "test": -0.55
+     },
+     {
+      "year": 2015,
+      "pick": "SMA 10/50",
+      "train": 0.144,
+      "test": -1.25
+     },
+     {
+      "year": 2016,
+      "pick": "SMA 50/200",
+      "train": 0.035,
+      "test": 0.032
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 5/200",
+      "train": 0.119,
+      "test": -0.864
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 20/100",
+      "train": 0.201,
+      "test": -0.365
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/100",
+      "train": 0.109,
+      "test": -0.014
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/100",
+      "train": 0.146,
+      "test": -0.114
+     }
+    ]
+   },
+   "7": {
+    "oos_from": "2016-01-04",
+    "sharpe": 0.635,
+    "sharpe_diff": 0.084,
+    "cagr": 0.0829,
+    "bh_cagr": 0.0791,
+    "maxdd": -0.1795,
+    "bh_maxdd": -0.1795,
+    "dd_reduction": 0.0,
+    "cagr_shortfall": -0.0037,
+    "invested": 0.663,
+    "entries_per_year": 1.2,
+    "picks": [
+     {
+      "year": 2016,
+      "pick": "EMA 5/200",
+      "train": 0.226,
+      "test": 0.765
+     },
+     {
+      "year": 2017,
+      "pick": "SMA 20/100",
+      "train": 0.136,
+      "test": -0.162
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 20/100",
+      "train": 0.115,
+      "test": -0.365
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/100",
+      "train": 0.049,
+      "test": -0.014
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/100",
+      "train": 0.159,
+      "test": -0.114
+     }
+    ]
+   }
+  },
+  "GLD": {
+   "3": {
+    "oos_from": "2012-01-03",
+    "sharpe": 0.122,
+    "sharpe_diff": -0.028,
+    "cagr": 0.0136,
+    "bh_cagr": 0.0177,
+    "maxdd": -0.2022,
+    "bh_maxdd": -0.4173,
+    "dd_reduction": 0.515,
+    "cagr_shortfall": 0.0041,
+    "invested": 0.449,
+    "entries_per_year": 2.89,
+    "picks": [
+     {
+      "year": 2012,
+      "pick": "SMA 50/100",
+      "train": 0.1,
+      "test": -0.883
+     },
+     {
+      "year": 2013,
+      "pick": "SMA 10/200",
+      "train": 0.001,
+      "test": 0.811
+     },
+     {
+      "year": 2014,
+      "pick": "EMA 20/200",
+      "train": 0.585,
+      "test": -1.725
+     },
+     {
+      "year": 2015,
+      "pick": "SMA 5/20",
+      "train": 0.413,
+      "test": 0.29
+     },
+     {
+      "year": 2016,
+      "pick": "SMA 20/50",
+      "train": 0.749,
+      "test": 0.171
+     },
+     {
+      "year": 2017,
+      "pick": "SMA 20/50",
+      "train": 0.259,
+      "test": -1.016
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 20/50",
+      "train": -0.059,
+      "test": 0.613
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 10/100",
+      "train": -0.051,
+      "test": -0.78
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/50",
+      "train": -0.151,
+      "test": -0.488
+     }
+    ]
+   },
+   "5": {
+    "oos_from": "2014-01-02",
+    "sharpe": 0.194,
+    "sharpe_diff": -0.268,
+    "cagr": 0.0229,
+    "bh_cagr": 0.065,
+    "maxdd": -0.159,
+    "bh_maxdd": -0.2451,
+    "dd_reduction": 0.351,
+    "cagr_shortfall": 0.0421,
+    "invested": 0.449,
+    "entries_per_year": 1.86,
+    "picks": [
+     {
+      "year": 2014,
+      "pick": "EMA 20/200",
+      "train": 0.418,
+      "test": -1.725
+     },
+     {
+      "year": 2015,
+      "pick": "EMA 20/200",
+      "train": 0.39,
+      "test": -1.266
+     },
+     {
+      "year": 2016,
+      "pick": "EMA 50/200",
+      "train": 0.381,
+      "test": -0.741
+     },
+     {
+      "year": 2017,
+      "pick": "SMA 20/50",
+      "train": 0.38,
+      "test": -1.016
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 20/50",
+      "train": 0.399,
+      "test": 0.613
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/50",
+      "train": 0.079,
+      "test": 0.025
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/50",
+      "train": 0.078,
+      "test": -0.488
+     }
+    ]
+   },
+   "7": {
+    "oos_from": "2016-01-04",
+    "sharpe": 0.219,
+    "sharpe_diff": -0.561,
+    "cagr": 0.0307,
+    "bh_cagr": 0.1191,
+    "maxdd": -0.2237,
+    "bh_maxdd": -0.1765,
+    "dd_reduction": -0.267,
+    "cagr_shortfall": 0.0884,
+    "invested": 0.627,
+    "entries_per_year": 2.8,
+    "picks": [
+     {
+      "year": 2016,
+      "pick": "EMA 20/200",
+      "train": 0.36,
+      "test": -0.653
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 20/200",
+      "train": 0.246,
+      "test": -1.865
+     },
+     {
+      "year": 2018,
+      "pick": "EMA 5/20",
+      "train": 0.219,
+      "test": -0.149
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 20/50",
+      "train": 0.241,
+      "test": 0.025
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/50",
+      "train": 0.413,
+      "test": -0.488
+     }
+    ]
+   }
+  },
+  "DBC": {
+   "3": {
+    "oos_from": "2012-01-03",
+    "sharpe": -0.122,
+    "sharpe_diff": 0.254,
+    "cagr": -0.0098,
+    "bh_cagr": -0.0622,
+    "maxdd": -0.334,
+    "bh_maxdd": -0.6345,
+    "dd_reduction": 0.474,
+    "cagr_shortfall": -0.0524,
+    "invested": 0.496,
+    "entries_per_year": 3.0,
+    "picks": [
+     {
+      "year": 2012,
+      "pick": "SMA 50/100",
+      "train": -0.007,
+      "test": -1.297
+     },
+     {
+      "year": 2013,
+      "pick": "SMA 20/50",
+      "train": 0.106,
+      "test": -0.707
+     },
+     {
+      "year": 2014,
+      "pick": "SMA 10/200",
+      "train": -0.024,
+      "test": 2.464
+     },
+     {
+      "year": 2015,
+      "pick": "EMA 5/50",
+      "train": 1.007,
+      "test": 0.713
+     },
+     {
+      "year": 2016,
+      "pick": "EMA 5/100",
+      "train": 1.433,
+      "test": -1.041
+     },
+     {
+      "year": 2017,
+      "pick": "EMA 20/100",
+      "train": 1.3,
+      "test": -0.215
+     },
+     {
+      "year": 2018,
+      "pick": "EMA 20/100",
+      "train": 0.599,
+      "test": 0.666
+     },
+     {
+      "year": 2019,
+      "pick": "EMA 5/20",
+      "train": 0.412,
+      "test": -0.604
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 20/50",
+      "train": 0.163,
+      "test": 1.582
+     }
+    ]
+   },
+   "5": {
+    "oos_from": "2014-01-02",
+    "sharpe": -0.037,
+    "sharpe_diff": 0.397,
+    "cagr": -0.0012,
+    "bh_cagr": -0.0731,
+    "maxdd": -0.2537,
+    "bh_maxdd": -0.5968,
+    "dd_reduction": 0.575,
+    "cagr_shortfall": -0.0719,
+    "invested": 0.531,
+    "entries_per_year": 4.86,
+    "picks": [
+     {
+      "year": 2014,
+      "pick": "SMA 5/20",
+      "train": -0.153,
+      "test": 2.807
+     },
+     {
+      "year": 2015,
+      "pick": "SMA 50/100",
+      "train": 0.357,
+      "test": 0.935
+     },
+     {
+      "year": 2016,
+      "pick": "SMA 5/200",
+      "train": 0.771,
+      "test": -0.444
+     },
+     {
+      "year": 2017,
+      "pick": "SMA 5/20",
+      "train": 0.871,
+      "test": -0.131
+     },
+     {
+      "year": 2018,
+      "pick": "EMA 50/100",
+      "train": 0.773,
+      "test": 0.53
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 5/20",
+      "train": 1.035,
+      "test": -0.772
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 5/20",
+      "train": 0.436,
+      "test": 0.19
+     }
+    ]
+   },
+   "7": {
+    "oos_from": "2016-01-04",
+    "sharpe": 0.306,
+    "sharpe_diff": 0.134,
+    "cagr": 0.0404,
+    "bh_cagr": 0.026,
+    "maxdd": -0.1747,
+    "bh_maxdd": -0.415,
+    "dd_reduction": 0.579,
+    "cagr_shortfall": -0.0144,
+    "invested": 0.589,
+    "entries_per_year": 7.41,
+    "picks": [
+     {
+      "year": 2016,
+      "pick": "SMA 5/20",
+      "train": 0.342,
+      "test": -0.021
+     },
+     {
+      "year": 2017,
+      "pick": "SMA 5/20",
+      "train": 0.455,
+      "test": -0.131
+     },
+     {
+      "year": 2018,
+      "pick": "SMA 5/20",
+      "train": 0.452,
+      "test": 1.246
+     },
+     {
+      "year": 2019,
+      "pick": "SMA 5/20",
+      "train": 0.794,
+      "test": -0.772
+     },
+     {
+      "year": 2020,
+      "pick": "SMA 5/20",
+      "train": 0.542,
+      "test": 0.19
+     }
+    ]
+   }
+  }
+ },
+ "pbo": {
+  "SPY": {
+   "pbo": 0.409,
+   "is_best": 0.291,
+   "oos_best": -0.028
+  },
+  "EEM": {
+   "pbo": 0.349,
+   "is_best": 0.357,
+   "oos_best": 0.046
+  },
+  "TLT": {
+   "pbo": 0.667,
+   "is_best": 0.136,
+   "oos_best": -0.135
+  },
+  "GLD": {
+   "pbo": 0.448,
+   "is_best": 0.22,
+   "oos_best": -0.143
+  },
+  "DBC": {
+   "pbo": 0.556,
+   "is_best": 0.613,
+   "oos_best": 0.242
+  },
+  "ALL (130)": {
+   "pbo": 0.54,
+   "is_best": 0.661,
+   "oos_best": -0.024
+  }
+ },
+ "candidates": {
+  "SPY": {
+   "Fixed SMA 50/200": {
+    "sharpe": 0.574,
+    "sharpe_diff": -0.022,
+    "cagr": 0.0759,
+    "bh_cagr": 0.1097,
+    "maxdd": -0.3205,
+    "bh_maxdd": -0.4718,
+    "dd_reduction": 0.321,
+    "cagr_shortfall": 0.0339,
+    "invested": 0.78,
+    "entries_per_year": 0.56,
+    "passes_screen": true
+   },
+   "Ensemble": {
+    "sharpe": 0.706,
+    "sharpe_diff": 0.11,
+    "cagr": 0.0784,
+    "bh_cagr": 0.1097,
+    "maxdd": -0.1655,
+    "bh_maxdd": -0.4718,
+    "dd_reduction": 0.649,
+    "cagr_shortfall": 0.0313,
+    "invested": 0.76,
+    "entries_per_year": 41.67,
+    "passes_screen": true
+   },
+   "Ensemble (SMA half)": {
+    "sharpe": 0.685,
+    "sharpe_diff": 0.089,
+    "cagr": 0.0749,
+    "bh_cagr": 0.1097,
+    "maxdd": -0.172,
+    "bh_maxdd": -0.4718,
+    "dd_reduction": 0.635,
+    "cagr_shortfall": 0.0349,
+    "invested": 0.743,
+    "entries_per_year": 27.27
+   },
+   "Ensemble (EMA half)": {
+    "sharpe": 0.721,
+    "sharpe_diff": 0.125,
+    "cagr": 0.0818,
+    "bh_cagr": 0.1097,
+    "maxdd": -0.1828,
+    "bh_maxdd": -0.4718,
+    "dd_reduction": 0.612,
+    "cagr_shortfall": 0.0279,
+    "invested": 0.777,
+    "entries_per_year": 23.27
+   },
+   "Neighbour SMA 20/200": {
+    "sharpe": 0.635,
+    "sharpe_diff": 0.04,
+    "cagr": 0.0827,
+    "bh_cagr": 0.1097,
+    "maxdd": -0.3256,
+    "bh_maxdd": -0.4718,
+    "dd_reduction": 0.31,
+    "cagr_shortfall": 0.027,
+    "invested": 0.793,
+    "entries_per_year": 0.56
+   },
+   "Neighbour SMA 50/100": {
+    "sharpe": 0.607,
+    "sharpe_diff": 0.011,
+    "cagr": 0.0775,
+    "bh_cagr": 0.1097,
+    "maxdd": -0.3369,
+    "bh_maxdd": -0.4718,
+    "dd_reduction": 0.286,
+    "cagr_shortfall": 0.0322,
+    "invested": 0.756,
+    "entries_per_year": 0.88
+   },
+   "Neighbour EMA 50/200": {
+    "sharpe": 0.547,
+    "sharpe_diff": -0.049,
+    "cagr": 0.073,
+    "bh_cagr": 0.1097,
+    "maxdd": -0.3286,
+    "bh_maxdd": -0.4718,
+    "dd_reduction": 0.304,
+    "cagr_shortfall": 0.0367,
+    "invested": 0.82,
+    "entries_per_year": 0.56
+   }
+  },
+  "EEM": {
+   "Fixed SMA 50/200": {
+    "sharpe": 0.125,
+    "sharpe_diff": -0.108,
+    "cagr": 0.0123,
+    "bh_cagr": 0.0319,
+    "maxdd": -0.4897,
+    "bh_maxdd": -0.5729,
+    "dd_reduction": 0.145,
+    "cagr_shortfall": 0.0196,
+    "invested": 0.59,
+    "entries_per_year": 0.88,
+    "passes_screen": true
+   },
+   "Ensemble": {
+    "sharpe": 0.316,
+    "sharpe_diff": 0.084,
+    "cagr": 0.0383,
+    "bh_cagr": 0.0319,
+    "maxdd": -0.316,
+    "bh_maxdd": -0.5729,
+    "dd_reduction": 0.448,
+    "cagr_shortfall": -0.0064,
+    "invested": 0.577,
+    "entries_per_year": 47.58,
+    "passes_screen": true
+   },
+   "Ensemble (SMA half)": {
+    "sharpe": 0.3,
+    "sharpe_diff": 0.067,
+    "cagr": 0.0359,
+    "bh_cagr": 0.0319,
+    "maxdd": -0.33,
+    "bh_maxdd": -0.5729,
+    "dd_reduction": 0.424,
+    "cagr_shortfall": -0.004,
+    "invested": 0.574,
+    "entries_per_year": 31.99
+   },
+   "Ensemble (EMA half)": {
+    "sharpe": 0.329,
+    "sharpe_diff": 0.096,
+    "cagr": 0.0404,
+    "bh_cagr": 0.0319,
+    "maxdd": -0.3066,
+    "bh_maxdd": -0.5729,
+    "dd_reduction": 0.465,
+    "cagr_shortfall": -0.0085,
+    "invested": 0.581,
+    "entries_per_year": 28.15
+   },
+   "Neighbour SMA 20/200": {
+    "sharpe": 0.089,
+    "sharpe_diff": -0.144,
+    "cagr": 0.0072,
+    "bh_cagr": 0.0319,
+    "maxdd": -0.4414,
+    "bh_maxdd": -0.5729,
+    "dd_reduction": 0.23,
+    "cagr_shortfall": 0.0248,
+    "invested": 0.603,
+    "entries_per_year": 1.12
+   },
+   "Neighbour SMA 50/100": {
+    "sharpe": 0.3,
+    "sharpe_diff": 0.067,
+    "cagr": 0.0407,
+    "bh_cagr": 0.0319,
+    "maxdd": -0.3462,
+    "bh_maxdd": -0.5729,
+    "dd_reduction": 0.396,
+    "cagr_shortfall": -0.0088,
+    "invested": 0.564,
+    "entries_per_year": 1.44
+   },
+   "Neighbour EMA 50/200": {
+    "sharpe": 0.03,
+    "sharpe_diff": -0.202,
+    "cagr": -0.0021,
+    "bh_cagr": 0.0319,
+    "maxdd": -0.4936,
+    "bh_maxdd": -0.5729,
+    "dd_reduction": 0.138,
+    "cagr_shortfall": 0.034,
+    "invested": 0.587,
+    "entries_per_year": 0.88
+   }
+  },
+  "TLT": {
+   "Fixed SMA 50/200": {
+    "sharpe": 0.402,
+    "sharpe_diff": -0.136,
+    "cagr": 0.0492,
+    "bh_cagr": 0.0757,
+    "maxdd": -0.2689,
+    "bh_maxdd": -0.2699,
+    "dd_reduction": 0.004,
+    "cagr_shortfall": 0.0265,
+    "invested": 0.626,
+    "entries_per_year": 0.88,
+    "passes_screen": true
+   },
+   "Ensemble": {
+    "sharpe": 0.509,
+    "sharpe_diff": -0.029,
+    "cagr": 0.0576,
+    "bh_cagr": 0.0757,
+    "maxdd": -0.1916,
+    "bh_maxdd": -0.2699,
+    "dd_reduction": 0.29,
+    "cagr_shortfall": 0.0181,
+    "invested": 0.615,
+    "entries_per_year": 47.42,
+    "passes_screen": true
+   },
+   "Ensemble (SMA half)": {
+    "sharpe": 0.523,
+    "sharpe_diff": -0.015,
+    "cagr": 0.0594,
+    "bh_cagr": 0.0757,
+    "maxdd": -0.2058,
+    "bh_maxdd": -0.2699,
+    "dd_reduction": 0.238,
+    "cagr_shortfall": 0.0163,
+    "invested": 0.608,
+    "entries_per_year": 31.27
+   },
+   "Ensemble (EMA half)": {
+    "sharpe": 0.49,
+    "sharpe_diff": -0.048,
+    "cagr": 0.0556,
+    "bh_cagr": 0.0757,
+    "maxdd": -0.1795,
+    "bh_maxdd": -0.2699,
+    "dd_reduction": 0.335,
+    "cagr_shortfall": 0.0201,
+    "invested": 0.621,
+    "entries_per_year": 28.31
+   },
+   "Neighbour SMA 20/200": {
+    "sharpe": 0.453,
+    "sharpe_diff": -0.085,
+    "cagr": 0.0557,
+    "bh_cagr": 0.0757,
+    "maxdd": -0.2293,
+    "bh_maxdd": -0.2699,
+    "dd_reduction": 0.15,
+    "cagr_shortfall": 0.02,
+    "invested": 0.639,
+    "entries_per_year": 1.12
+   },
+   "Neighbour SMA 50/100": {
+    "sharpe": 0.52,
+    "sharpe_diff": -0.018,
+    "cagr": 0.064,
+    "bh_cagr": 0.0757,
+    "maxdd": -0.2301,
+    "bh_maxdd": -0.2699,
+    "dd_reduction": 0.147,
+    "cagr_shortfall": 0.0117,
+    "invested": 0.632,
+    "entries_per_year": 1.44
+   },
+   "Neighbour EMA 50/200": {
+    "sharpe": 0.31,
+    "sharpe_diff": -0.228,
+    "cagr": 0.0355,
+    "bh_cagr": 0.0757,
+    "maxdd": -0.2397,
+    "bh_maxdd": -0.2699,
+    "dd_reduction": 0.112,
+    "cagr_shortfall": 0.0402,
+    "invested": 0.622,
+    "entries_per_year": 0.8
+   }
+  },
+  "GLD": {
+   "Fixed SMA 50/200": {
+    "sharpe": 0.442,
+    "sharpe_diff": 0.073,
+    "cagr": 0.0557,
+    "bh_cagr": 0.0566,
+    "maxdd": -0.3641,
+    "bh_maxdd": -0.4532,
+    "dd_reduction": 0.197,
+    "cagr_shortfall": 0.0009,
+    "invested": 0.618,
+    "entries_per_year": 0.56,
+    "passes_screen": true
+   },
+   "Ensemble": {
+    "sharpe": 0.318,
+    "sharpe_diff": -0.051,
+    "cagr": 0.0366,
+    "bh_cagr": 0.0566,
+    "maxdd": -0.3245,
+    "bh_maxdd": -0.4532,
+    "dd_reduction": 0.284,
+    "cagr_shortfall": 0.0199,
+    "invested": 0.579,
+    "entries_per_year": 49.26,
+    "passes_screen": true
+   },
+   "Ensemble (SMA half)": {
+    "sharpe": 0.308,
+    "sharpe_diff": -0.061,
+    "cagr": 0.0348,
+    "bh_cagr": 0.0566,
+    "maxdd": -0.3269,
+    "bh_maxdd": -0.4532,
+    "dd_reduction": 0.279,
+    "cagr_shortfall": 0.0217,
+    "invested": 0.572,
+    "entries_per_year": 32.79
+   },
+   "Ensemble (EMA half)": {
+    "sharpe": 0.325,
+    "sharpe_diff": -0.043,
+    "cagr": 0.0382,
+    "bh_cagr": 0.0566,
+    "maxdd": -0.3227,
+    "bh_maxdd": -0.4532,
+    "dd_reduction": 0.288,
+    "cagr_shortfall": 0.0183,
+    "invested": 0.586,
+    "entries_per_year": 28.07
+   },
+   "Neighbour SMA 20/200": {
+    "sharpe": 0.43,
+    "sharpe_diff": 0.061,
+    "cagr": 0.0539,
+    "bh_cagr": 0.0566,
+    "maxdd": -0.3853,
+    "bh_maxdd": -0.4532,
+    "dd_reduction": 0.15,
+    "cagr_shortfall": 0.0026,
+    "invested": 0.609,
+    "entries_per_year": 0.96
+   },
+   "Neighbour SMA 50/100": {
+    "sharpe": 0.281,
+    "sharpe_diff": -0.088,
+    "cagr": 0.0334,
+    "bh_cagr": 0.0566,
+    "maxdd": -0.4055,
+    "bh_maxdd": -0.4532,
+    "dd_reduction": 0.105,
+    "cagr_shortfall": 0.0232,
+    "invested": 0.574,
+    "entries_per_year": 1.68
+   },
+   "Neighbour EMA 50/200": {
+    "sharpe": 0.519,
+    "sharpe_diff": 0.15,
+    "cagr": 0.0665,
+    "bh_cagr": 0.0566,
+    "maxdd": -0.2989,
+    "bh_maxdd": -0.4532,
+    "dd_reduction": 0.34,
+    "cagr_shortfall": -0.01,
+    "invested": 0.611,
+    "entries_per_year": 0.48
+   }
+  },
+  "DBC": {
+   "Fixed SMA 50/200": {
+    "sharpe": -0.101,
+    "sharpe_diff": 0.272,
+    "cagr": -0.0114,
+    "bh_cagr": -0.0823,
+    "maxdd": -0.4331,
+    "bh_maxdd": -0.7635,
+    "dd_reduction": 0.433,
+    "cagr_shortfall": -0.0709,
+    "invested": 0.442,
+    "entries_per_year": 0.72,
+    "passes_screen": true
+   },
+   "Ensemble": {
+    "sharpe": -0.073,
+    "sharpe_diff": 0.3,
+    "cagr": -0.0057,
+    "bh_cagr": -0.0823,
+    "maxdd": -0.2957,
+    "bh_maxdd": -0.7635,
+    "dd_reduction": 0.613,
+    "cagr_shortfall": -0.0766,
+    "invested": 0.452,
+    "entries_per_year": 46.95,
+    "passes_screen": true
+   },
+   "Ensemble (SMA half)": {
+    "sharpe": -0.025,
+    "sharpe_diff": 0.347,
+    "cagr": -0.0016,
+    "bh_cagr": -0.0823,
+    "maxdd": -0.2889,
+    "bh_maxdd": -0.7635,
+    "dd_reduction": 0.622,
+    "cagr_shortfall": -0.0806,
+    "invested": 0.464,
+    "entries_per_year": 31.67
+   },
+   "Ensemble (EMA half)": {
+    "sharpe": -0.121,
+    "sharpe_diff": 0.251,
+    "cagr": -0.01,
+    "bh_cagr": -0.0823,
+    "maxdd": -0.3102,
+    "bh_maxdd": -0.7635,
+    "dd_reduction": 0.594,
+    "cagr_shortfall": -0.0723,
+    "invested": 0.44,
+    "entries_per_year": 28.39
+   },
+   "Neighbour SMA 20/200": {
+    "sharpe": -0.006,
+    "sharpe_diff": 0.367,
+    "cagr": -0.0013,
+    "bh_cagr": -0.0823,
+    "maxdd": -0.319,
+    "bh_maxdd": -0.7635,
+    "dd_reduction": 0.582,
+    "cagr_shortfall": -0.081,
+    "invested": 0.448,
+    "entries_per_year": 0.88
+   },
+   "Neighbour SMA 50/100": {
+    "sharpe": 0.003,
+    "sharpe_diff": 0.376,
+    "cagr": -0.0001,
+    "bh_cagr": -0.0823,
+    "maxdd": -0.3597,
+    "bh_maxdd": -0.7635,
+    "dd_reduction": 0.529,
+    "cagr_shortfall": -0.0822,
+    "invested": 0.458,
+    "entries_per_year": 1.28
+   },
+   "Neighbour EMA 50/200": {
+    "sharpe": -0.3,
+    "sharpe_diff": 0.073,
+    "cagr": -0.027,
+    "bh_cagr": -0.0823,
+    "maxdd": -0.4272,
+    "bh_maxdd": -0.7635,
+    "dd_reduction": 0.44,
+    "cagr_shortfall": -0.0553,
+    "invested": 0.383,
+    "entries_per_year": 0.96
+   }
+  }
+ },
+ "robustness": {
+  "SPY": {
+   "Fixed SMA 50/200": {
+    "0bps_cash": {
+     "sharpe_diff": -0.018,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.0333
+    },
+    "0bps_nocash": {
+     "sharpe_diff": -0.026,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.0344
+    },
+    "5bps_cash": {
+     "sharpe_diff": -0.022,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.0339
+    },
+    "5bps_nocash": {
+     "sharpe_diff": -0.03,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.035
+    },
+    "10bps_cash": {
+     "sharpe_diff": -0.026,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.0344
+    },
+    "10bps_nocash": {
+     "sharpe_diff": -0.034,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.0356
+    },
+    "20bps_cash": {
+     "sharpe_diff": -0.033,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.0355
+    },
+    "20bps_nocash": {
+     "sharpe_diff": -0.041,
+     "dd_reduction": 0.321,
+     "cagr_shortfall": 0.0367
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.311,
+     "dd_reduction": -0.0,
+     "cagr_shortfall": 0.0689
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.351,
+     "dd_reduction": 0.0,
+     "cagr_shortfall": 0.0749
+    }
+   },
+   "Ensemble": {
+    "0bps_cash": {
+     "sharpe_diff": 0.132,
+     "dd_reduction": 0.651,
+     "cagr_shortfall": 0.0288
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.12,
+     "dd_reduction": 0.65,
+     "cagr_shortfall": 0.0302
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.11,
+     "dd_reduction": 0.649,
+     "cagr_shortfall": 0.0313
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.098,
+     "dd_reduction": 0.649,
+     "cagr_shortfall": 0.0327
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.089,
+     "dd_reduction": 0.648,
+     "cagr_shortfall": 0.0338
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.077,
+     "dd_reduction": 0.647,
+     "cagr_shortfall": 0.0352
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.046,
+     "dd_reduction": 0.639,
+     "cagr_shortfall": 0.0387
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.034,
+     "dd_reduction": 0.639,
+     "cagr_shortfall": 0.0401
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.176,
+     "dd_reduction": 0.484,
+     "cagr_shortfall": 0.0681
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.187,
+     "dd_reduction": 0.484,
+     "cagr_shortfall": 0.0692
+    }
+   },
+   "Ensemble (quarters)": {
+    "0bps_cash": {
+     "sharpe_diff": 0.105,
+     "dd_reduction": 0.65,
+     "cagr_shortfall": 0.0305
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.093,
+     "dd_reduction": 0.65,
+     "cagr_shortfall": 0.0319
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.084,
+     "dd_reduction": 0.649,
+     "cagr_shortfall": 0.033
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.073,
+     "dd_reduction": 0.649,
+     "cagr_shortfall": 0.0344
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.063,
+     "dd_reduction": 0.648,
+     "cagr_shortfall": 0.0354
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.052,
+     "dd_reduction": 0.647,
+     "cagr_shortfall": 0.0368
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.022,
+     "dd_reduction": 0.645,
+     "cagr_shortfall": 0.0403
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.01,
+     "dd_reduction": 0.645,
+     "cagr_shortfall": 0.0417
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.209,
+     "dd_reduction": 0.483,
+     "cagr_shortfall": 0.0704
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.229,
+     "dd_reduction": 0.483,
+     "cagr_shortfall": 0.0724
+    }
+   }
+  },
+  "EEM": {
+   "Fixed SMA 50/200": {
+    "0bps_cash": {
+     "sharpe_diff": -0.103,
+     "dd_reduction": 0.151,
+     "cagr_shortfall": 0.0187
+    },
+    "0bps_nocash": {
+     "sharpe_diff": -0.116,
+     "dd_reduction": 0.149,
+     "cagr_shortfall": 0.0209
+    },
+    "5bps_cash": {
+     "sharpe_diff": -0.108,
+     "dd_reduction": 0.145,
+     "cagr_shortfall": 0.0196
+    },
+    "5bps_nocash": {
+     "sharpe_diff": -0.122,
+     "dd_reduction": 0.144,
+     "cagr_shortfall": 0.0218
+    },
+    "10bps_cash": {
+     "sharpe_diff": -0.113,
+     "dd_reduction": 0.14,
+     "cagr_shortfall": 0.0204
+    },
+    "10bps_nocash": {
+     "sharpe_diff": -0.127,
+     "dd_reduction": 0.138,
+     "cagr_shortfall": 0.0226
+    },
+    "20bps_cash": {
+     "sharpe_diff": -0.124,
+     "dd_reduction": 0.129,
+     "cagr_shortfall": 0.0221
+    },
+    "20bps_nocash": {
+     "sharpe_diff": -0.137,
+     "dd_reduction": 0.128,
+     "cagr_shortfall": 0.0243
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.255,
+     "dd_reduction": -0.296,
+     "cagr_shortfall": 0.0532
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.348,
+     "dd_reduction": -0.296,
+     "cagr_shortfall": 0.0603
+    }
+   },
+   "Ensemble": {
+    "0bps_cash": {
+     "sharpe_diff": 0.105,
+     "dd_reduction": 0.47,
+     "cagr_shortfall": -0.0092
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.086,
+     "dd_reduction": 0.468,
+     "cagr_shortfall": -0.0068
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.084,
+     "dd_reduction": 0.448,
+     "cagr_shortfall": -0.0064
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.065,
+     "dd_reduction": 0.446,
+     "cagr_shortfall": -0.004
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.063,
+     "dd_reduction": 0.427,
+     "cagr_shortfall": -0.0036
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.044,
+     "dd_reduction": 0.425,
+     "cagr_shortfall": -0.0012
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.021,
+     "dd_reduction": 0.386,
+     "cagr_shortfall": 0.002
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.002,
+     "dd_reduction": 0.384,
+     "cagr_shortfall": 0.0044
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.114,
+     "dd_reduction": 0.163,
+     "cagr_shortfall": 0.0339
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.122,
+     "dd_reduction": 0.163,
+     "cagr_shortfall": 0.0284
+    }
+   },
+   "Ensemble (quarters)": {
+    "0bps_cash": {
+     "sharpe_diff": 0.117,
+     "dd_reduction": 0.468,
+     "cagr_shortfall": -0.0115
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.099,
+     "dd_reduction": 0.466,
+     "cagr_shortfall": -0.009
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.096,
+     "dd_reduction": 0.448,
+     "cagr_shortfall": -0.0086
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.078,
+     "dd_reduction": 0.446,
+     "cagr_shortfall": -0.0062
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.075,
+     "dd_reduction": 0.429,
+     "cagr_shortfall": -0.0058
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.058,
+     "dd_reduction": 0.427,
+     "cagr_shortfall": -0.0034
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.034,
+     "dd_reduction": 0.39,
+     "cagr_shortfall": -0.0002
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.016,
+     "dd_reduction": 0.389,
+     "cagr_shortfall": 0.0022
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.117,
+     "dd_reduction": 0.163,
+     "cagr_shortfall": 0.0339
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.129,
+     "dd_reduction": 0.163,
+     "cagr_shortfall": 0.0291
+    }
+   }
+  },
+  "TLT": {
+   "Fixed SMA 50/200": {
+    "0bps_cash": {
+     "sharpe_diff": -0.129,
+     "dd_reduction": 0.012,
+     "cagr_shortfall": 0.0256
+    },
+    "0bps_nocash": {
+     "sharpe_diff": -0.145,
+     "dd_reduction": 0.008,
+     "cagr_shortfall": 0.0276
+    },
+    "5bps_cash": {
+     "sharpe_diff": -0.136,
+     "dd_reduction": 0.004,
+     "cagr_shortfall": 0.0265
+    },
+    "5bps_nocash": {
+     "sharpe_diff": -0.152,
+     "dd_reduction": -0.0,
+     "cagr_shortfall": 0.0286
+    },
+    "10bps_cash": {
+     "sharpe_diff": -0.143,
+     "dd_reduction": -0.004,
+     "cagr_shortfall": 0.0274
+    },
+    "10bps_nocash": {
+     "sharpe_diff": -0.159,
+     "dd_reduction": -0.008,
+     "cagr_shortfall": 0.0295
+    },
+    "20bps_cash": {
+     "sharpe_diff": -0.157,
+     "dd_reduction": -0.02,
+     "cagr_shortfall": 0.0293
+    },
+    "20bps_nocash": {
+     "sharpe_diff": -0.173,
+     "dd_reduction": -0.024,
+     "cagr_shortfall": 0.0313
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.12,
+     "dd_reduction": -0.071,
+     "cagr_shortfall": 0.0243
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.088,
+     "dd_reduction": -0.071,
+     "cagr_shortfall": 0.0183
+    }
+   },
+   "Ensemble": {
+    "0bps_cash": {
+     "sharpe_diff": -0.005,
+     "dd_reduction": 0.304,
+     "cagr_shortfall": 0.0152
+    },
+    "0bps_nocash": {
+     "sharpe_diff": -0.021,
+     "dd_reduction": 0.301,
+     "cagr_shortfall": 0.0171
+    },
+    "5bps_cash": {
+     "sharpe_diff": -0.029,
+     "dd_reduction": 0.29,
+     "cagr_shortfall": 0.0181
+    },
+    "5bps_nocash": {
+     "sharpe_diff": -0.045,
+     "dd_reduction": 0.287,
+     "cagr_shortfall": 0.02
+    },
+    "10bps_cash": {
+     "sharpe_diff": -0.054,
+     "dd_reduction": 0.276,
+     "cagr_shortfall": 0.021
+    },
+    "10bps_nocash": {
+     "sharpe_diff": -0.07,
+     "dd_reduction": 0.273,
+     "cagr_shortfall": 0.023
+    },
+    "20bps_cash": {
+     "sharpe_diff": -0.103,
+     "dd_reduction": 0.248,
+     "cagr_shortfall": 0.0269
+    },
+    "20bps_nocash": {
+     "sharpe_diff": -0.119,
+     "dd_reduction": 0.244,
+     "cagr_shortfall": 0.0288
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.053,
+     "dd_reduction": 0.106,
+     "cagr_shortfall": 0.0195
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.022,
+     "dd_reduction": 0.106,
+     "cagr_shortfall": 0.0144
+    }
+   },
+   "Ensemble (quarters)": {
+    "0bps_cash": {
+     "sharpe_diff": -0.007,
+     "dd_reduction": 0.262,
+     "cagr_shortfall": 0.0146
+    },
+    "0bps_nocash": {
+     "sharpe_diff": -0.023,
+     "dd_reduction": 0.259,
+     "cagr_shortfall": 0.0165
+    },
+    "5bps_cash": {
+     "sharpe_diff": -0.032,
+     "dd_reduction": 0.247,
+     "cagr_shortfall": 0.0175
+    },
+    "5bps_nocash": {
+     "sharpe_diff": -0.047,
+     "dd_reduction": 0.243,
+     "cagr_shortfall": 0.0194
+    },
+    "10bps_cash": {
+     "sharpe_diff": -0.056,
+     "dd_reduction": 0.231,
+     "cagr_shortfall": 0.0205
+    },
+    "10bps_nocash": {
+     "sharpe_diff": -0.072,
+     "dd_reduction": 0.228,
+     "cagr_shortfall": 0.0224
+    },
+    "20bps_cash": {
+     "sharpe_diff": -0.105,
+     "dd_reduction": 0.201,
+     "cagr_shortfall": 0.0264
+    },
+    "20bps_nocash": {
+     "sharpe_diff": -0.121,
+     "dd_reduction": 0.197,
+     "cagr_shortfall": 0.0283
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.046,
+     "dd_reduction": 0.106,
+     "cagr_shortfall": 0.0183
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.018,
+     "dd_reduction": 0.106,
+     "cagr_shortfall": 0.0135
+    }
+   }
+  },
+  "GLD": {
+   "Fixed SMA 50/200": {
+    "0bps_cash": {
+     "sharpe_diff": 0.077,
+     "dd_reduction": 0.204,
+     "cagr_shortfall": 0.0003
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.064,
+     "dd_reduction": 0.197,
+     "cagr_shortfall": 0.0022
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.073,
+     "dd_reduction": 0.197,
+     "cagr_shortfall": 0.0009
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.06,
+     "dd_reduction": 0.19,
+     "cagr_shortfall": 0.0028
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.069,
+     "dd_reduction": 0.19,
+     "cagr_shortfall": 0.0014
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.056,
+     "dd_reduction": 0.183,
+     "cagr_shortfall": 0.0033
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.061,
+     "dd_reduction": 0.176,
+     "cagr_shortfall": 0.0025
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.047,
+     "dd_reduction": 0.169,
+     "cagr_shortfall": 0.0044
+    },
+    "start_plus_1y": {
+     "sharpe_diff": 0.075,
+     "dd_reduction": 0.197,
+     "cagr_shortfall": -0.0022
+    },
+    "start_plus_2y": {
+     "sharpe_diff": 0.053,
+     "dd_reduction": 0.197,
+     "cagr_shortfall": -0.0024
+    }
+   },
+   "Ensemble": {
+    "0bps_cash": {
+     "sharpe_diff": -0.027,
+     "dd_reduction": 0.305,
+     "cagr_shortfall": 0.017
+    },
+    "0bps_nocash": {
+     "sharpe_diff": -0.044,
+     "dd_reduction": 0.302,
+     "cagr_shortfall": 0.0191
+    },
+    "5bps_cash": {
+     "sharpe_diff": -0.051,
+     "dd_reduction": 0.284,
+     "cagr_shortfall": 0.0199
+    },
+    "5bps_nocash": {
+     "sharpe_diff": -0.067,
+     "dd_reduction": 0.282,
+     "cagr_shortfall": 0.022
+    },
+    "10bps_cash": {
+     "sharpe_diff": -0.074,
+     "dd_reduction": 0.264,
+     "cagr_shortfall": 0.0228
+    },
+    "10bps_nocash": {
+     "sharpe_diff": -0.091,
+     "dd_reduction": 0.249,
+     "cagr_shortfall": 0.0249
+    },
+    "20bps_cash": {
+     "sharpe_diff": -0.121,
+     "dd_reduction": 0.208,
+     "cagr_shortfall": 0.0286
+    },
+    "20bps_nocash": {
+     "sharpe_diff": -0.138,
+     "dd_reduction": 0.185,
+     "cagr_shortfall": 0.0307
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.018,
+     "dd_reduction": 0.284,
+     "cagr_shortfall": 0.0147
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.022,
+     "dd_reduction": 0.284,
+     "cagr_shortfall": 0.0093
+    }
+   },
+   "Ensemble (quarters)": {
+    "0bps_cash": {
+     "sharpe_diff": -0.015,
+     "dd_reduction": 0.293,
+     "cagr_shortfall": 0.0151
+    },
+    "0bps_nocash": {
+     "sharpe_diff": -0.031,
+     "dd_reduction": 0.29,
+     "cagr_shortfall": 0.0171
+    },
+    "5bps_cash": {
+     "sharpe_diff": -0.037,
+     "dd_reduction": 0.272,
+     "cagr_shortfall": 0.0179
+    },
+    "5bps_nocash": {
+     "sharpe_diff": -0.053,
+     "dd_reduction": 0.27,
+     "cagr_shortfall": 0.02
+    },
+    "10bps_cash": {
+     "sharpe_diff": -0.06,
+     "dd_reduction": 0.252,
+     "cagr_shortfall": 0.0208
+    },
+    "10bps_nocash": {
+     "sharpe_diff": -0.076,
+     "dd_reduction": 0.247,
+     "cagr_shortfall": 0.0228
+    },
+    "20bps_cash": {
+     "sharpe_diff": -0.105,
+     "dd_reduction": 0.207,
+     "cagr_shortfall": 0.0264
+    },
+    "20bps_nocash": {
+     "sharpe_diff": -0.121,
+     "dd_reduction": 0.185,
+     "cagr_shortfall": 0.0284
+    },
+    "start_plus_1y": {
+     "sharpe_diff": -0.005,
+     "dd_reduction": 0.272,
+     "cagr_shortfall": 0.0126
+    },
+    "start_plus_2y": {
+     "sharpe_diff": -0.01,
+     "dd_reduction": 0.272,
+     "cagr_shortfall": 0.0076
+    }
+   }
+  },
+  "DBC": {
+   "Fixed SMA 50/200": {
+    "0bps_cash": {
+     "sharpe_diff": 0.278,
+     "dd_reduction": 0.438,
+     "cagr_shortfall": -0.0716
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.252,
+     "dd_reduction": 0.417,
+     "cagr_shortfall": -0.0688
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.272,
+     "dd_reduction": 0.433,
+     "cagr_shortfall": -0.0709
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.246,
+     "dd_reduction": 0.411,
+     "cagr_shortfall": -0.0682
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.266,
+     "dd_reduction": 0.428,
+     "cagr_shortfall": -0.0703
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.24,
+     "dd_reduction": 0.406,
+     "cagr_shortfall": -0.0675
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.253,
+     "dd_reduction": 0.417,
+     "cagr_shortfall": -0.0689
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.227,
+     "dd_reduction": 0.396,
+     "cagr_shortfall": -0.0662
+    },
+    "start_plus_1y": {
+     "sharpe_diff": 0.063,
+     "dd_reduction": 0.343,
+     "cagr_shortfall": -0.0234
+    },
+    "start_plus_2y": {
+     "sharpe_diff": 0.007,
+     "dd_reduction": 0.343,
+     "cagr_shortfall": -0.0202
+    }
+   },
+   "Ensemble": {
+    "0bps_cash": {
+     "sharpe_diff": 0.33,
+     "dd_reduction": 0.63,
+     "cagr_shortfall": -0.0794
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.301,
+     "dd_reduction": 0.622,
+     "cagr_shortfall": -0.0767
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.3,
+     "dd_reduction": 0.613,
+     "cagr_shortfall": -0.0766
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.271,
+     "dd_reduction": 0.597,
+     "cagr_shortfall": -0.074
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.27,
+     "dd_reduction": 0.596,
+     "cagr_shortfall": -0.0738
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.241,
+     "dd_reduction": 0.573,
+     "cagr_shortfall": -0.0712
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.209,
+     "dd_reduction": 0.55,
+     "cagr_shortfall": -0.0683
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.18,
+     "dd_reduction": 0.526,
+     "cagr_shortfall": -0.0657
+    },
+    "start_plus_1y": {
+     "sharpe_diff": 0.07,
+     "dd_reduction": 0.552,
+     "cagr_shortfall": -0.0279
+    },
+    "start_plus_2y": {
+     "sharpe_diff": 0.228,
+     "dd_reduction": 0.552,
+     "cagr_shortfall": -0.042
+    }
+   },
+   "Ensemble (quarters)": {
+    "0bps_cash": {
+     "sharpe_diff": 0.341,
+     "dd_reduction": 0.624,
+     "cagr_shortfall": -0.08
+    },
+    "0bps_nocash": {
+     "sharpe_diff": 0.312,
+     "dd_reduction": 0.62,
+     "cagr_shortfall": -0.0774
+    },
+    "5bps_cash": {
+     "sharpe_diff": 0.31,
+     "dd_reduction": 0.607,
+     "cagr_shortfall": -0.0771
+    },
+    "5bps_nocash": {
+     "sharpe_diff": 0.282,
+     "dd_reduction": 0.596,
+     "cagr_shortfall": -0.0745
+    },
+    "10bps_cash": {
+     "sharpe_diff": 0.279,
+     "dd_reduction": 0.59,
+     "cagr_shortfall": -0.0743
+    },
+    "10bps_nocash": {
+     "sharpe_diff": 0.251,
+     "dd_reduction": 0.571,
+     "cagr_shortfall": -0.0716
+    },
+    "20bps_cash": {
+     "sharpe_diff": 0.218,
+     "dd_reduction": 0.547,
+     "cagr_shortfall": -0.0686
+    },
+    "20bps_nocash": {
+     "sharpe_diff": 0.19,
+     "dd_reduction": 0.524,
+     "cagr_shortfall": -0.066
+    },
+    "start_plus_1y": {
+     "sharpe_diff": 0.065,
+     "dd_reduction": 0.545,
+     "cagr_shortfall": -0.0269
+    },
+    "start_plus_2y": {
+     "sharpe_diff": 0.224,
+     "dd_reduction": 0.545,
+     "cagr_shortfall": -0.0415
+    }
+   }
+  }
+ },
+ "cash_check": {
+  "bil_ann": 0.0042,
+  "irx_ann": 0.0052
+ }
+}

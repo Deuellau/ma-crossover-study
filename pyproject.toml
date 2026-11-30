@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mastudy"
+version = "0.1.0"
+description = "Moving average crossover study: signals, backtests, null models, walk-forward and PBO"
+requires-python = ">=3.11"
+dependencies = ["numpy", "pandas", "scipy", "yfinance", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest", "nbformat", "nbconvert", "ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
