@@ -52,3 +52,25 @@ def load_development_panel(raw_dir: str | Path, assets=ASSETS) -> Panel:
     if np.isnan(close).any() or np.isnan(opens).any():
         raise ValueError("Missing prices on common calendar")
     return Panel(common, close, opens, rf, tuple(assets), s0=SCORING_WARMUP)
+
+
+def load_full_panel(raw_dir: str | Path, opening_holdout: bool, assets=ASSETS) -> Panel:
+    """Load all data including the holdout. Requires `opening_holdout=True`, which callers must
+    pass only after recording holdout access (see mastudy.holdout.record_access)."""
+    if opening_holdout is not True:
+        raise RuntimeError("Holdout guard: load_full_panel requires opening_holdout=True")
+    raw = Path(raw_dir)
+    series = [load_series(raw / f"{a}.csv", raw / "IRX.csv", with_open=True) for a in assets]
+    common = series[0].dates
+    for s in series[1:]:
+        common = common.intersection(s.dates)
+
+    def align(s, arr):
+        return pd.Series(arr, index=s.dates).reindex(common).to_numpy()
+
+    close = np.vstack([align(s, s.close) for s in series])
+    opens = np.vstack([align(s, s.open) for s in series])
+    rf = align(series[0], series[0].rf)
+    if np.isnan(close).any() or np.isnan(opens).any():
+        raise ValueError("Missing prices on common calendar")
+    return Panel(common, close, opens, rf, tuple(assets), s0=SCORING_WARMUP)

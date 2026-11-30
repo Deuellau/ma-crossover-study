@@ -130,3 +130,9 @@ def test_rank_ic_detects_relationship_and_not_noise():
     out_sig = rank_ic(s, s * 0.5 + noise, rng, n_boot=300, mean_block=100)
     assert out_sig["ic"] > 0.15 and out_sig["lo"] > 0
     assert out_noise["lo"] < 0 < out_noise["hi"]
+
+
+def test_full_panel_requires_explicit_flag(tmp_path):
+    from mastudy.study import load_full_panel
+    with pytest.raises(RuntimeError):
+        load_full_panel(tmp_path, opening_holdout=False)
