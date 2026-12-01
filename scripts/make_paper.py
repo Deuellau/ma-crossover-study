@@ -358,6 +358,92 @@ m.table("robTable", tabular("llrrrrrr",
         "ETF & Candidate & Base & 20 bps & No cash & Start $+1$y & DD cut, $+1$y & Weekly", rows, mids=(2, 4, 6, 8)))
 m.write()
 
+# ---------------------------------------------------------------- exploratory: multiple testing, plateaus, context
+MT, CTX = J("reports/multiple_testing.json"), J("reports/holdout_context.json")
+NAMED = ["Monthly SMA 200", "Daily SMA 250", "SMA 50/200", "SMA 20/200", "SMA 50/100"]
+m = Macros("explore")
+dpf, pdv, phd, spx = MT["dev_per_fund"], MT["pooled_dev"], MT["pooled_hold"], MT["spx"]
+pb = lambda d: " / ".join(num(d[f"embargo_{e}"], 2) for e in (0, 20, 63))
+best_of = lambda rules: max(rules, key=lambda k: rules[k]["sharpe_diff"])
+bp, bs = best_of(pdv["rules"]), best_of(spx["rules"])
+rows = [["Per fund, 2008--2020", "140", num(dpf["rc_spa"]["rc_p"], 2), num(dpf["rc_spa"]["spa_p"], 2),
+         str(dpf["n_rw_sig"]), str(dpf["n_dsr_sig"]), dpf["best"]["label"], sg(dpf["best"]["sharpe_diff"]),
+         num(dpf["best"]["rw_p"], 2), num(dpf["best"]["dsr"], 2), pb(MT["dev_pbo"])],
+        ["Pooled, 2008--2020", "28", num(pdv["rc_spa"]["rc_p"], 2), num(pdv["rc_spa"]["spa_p"], 2),
+         str(sum(x["rw_p"] < 0.05 for x in pdv["rules"].values())), str(sum(x["dsr"] > 0.95 for x in pdv["rules"].values())),
+         bp, sg(pdv["rules"][bp]["sharpe_diff"]), num(pdv["rules"][bp]["rw_p"], 2), num(pdv["rules"][bp]["dsr"], 2),
+         pb(pdv["pbo"])],
+        ["S\\&P 500, 1960--2005", "28", num(spx["rc_spa"]["rc_p"], 2), num(spx["rc_spa"]["spa_p"], 2),
+         str(sum(x["rw_p"] < 0.05 for x in spx["rules"].values())), str(sum(x["dsr"] > 0.95 for x in spx["rules"].values())),
+         bs, sg(spx["rules"][bs]["sharpe_diff"]), num(spx["rules"][bs]["rw_p"], 2), num(spx["rules"][bs]["dsr"], 2),
+         pb(spx["pbo"])]]
+m.table("mtTable", tabular("lrrrrrlrrrc",
+        "& & & & \\multicolumn{2}{c}{Rules passing} & \\multicolumn{4}{c}{Best rule} & \\\\\n"
+        "\\cmidrule(lr){5-6}\\cmidrule(lr){7-10}\n"
+        "Family & Rules & RC $p$ & SPA $p$ & RW & DSR & Rule & SR diff. & RW $p$ & DSR & PBO", rows))
+rcs = [dpf["rc_spa"]["rc_p"], dpf["rc_spa"]["spa_p"], pdv["rc_spa"]["rc_p"], pdv["rc_spa"]["spa_p"],
+       spx["rc_spa"]["rc_p"], spx["rc_spa"]["spa_p"]]
+m.add("mtPMin", num(min(rcs), 2))
+m.add("mtPMax", num(max(rcs), 2))
+m.add("mtBestDsr", num(dpf["best"]["dsr"], 2))
+m.add("mtSrZero", num(dpf["sr0_annual"], 2))
+m.add("mtPboDevMin", num(min(MT["dev_pbo"].values()), 2))
+m.add("mtPboDevMax", num(max(MT["dev_pbo"].values()), 2))
+m.add("mtPboSpxMin", num(min(spx["pbo"].values()), 2))
+m.add("mtPboSpxMax", num(max(spx["pbo"].values()), 2))
+named_dsr = [x["dsr"] for k, x in dpf["named"].items() if k.split(" ", 1)[1] in NAMED]
+m.add("mtNamedDsrMax", num(max(named_dsr), 2))
+m.add("mtNamedRwMin", num(min(x["rw_p"] for x in dpf["named"].values()), 2))
+# pooled drawdown protection
+bar = 1 - 0.05 / 28
+for tag, d in (("Dev", pdv), ("Hold", phd)):
+    r = d["rules"].values()
+    m.add(f"pool{tag}Lower", str(sum(x["lower90"] > 0 for x in r)))
+    m.add(f"pool{tag}Shift", str(sum(x["shift_pct"] > 0.95 for x in r)))
+    m.add(f"pool{tag}ShiftBar", str(sum(x["shift_pct"] >= bar for x in r)))
+    m.add(f"pool{tag}Indep", str(sum(x["random_pct"] > 0.95 for x in r)))
+m.add("poolBar", num(100 * bar, 2))
+m.add("poolHoldShiftCagr", str(sum(x["shift_pct"] > 0.95 and x["cagr_shortfall"] <= 0.02 for x in phd["rules"].values())))
+t = phd["rules"]["SMA 20/200"]
+m.add("poolTwentyDd", pc(t["dd_red"]))
+m.add("poolTwentyCagr", sg(-100 * t["cagr_shortfall"], 1))
+m.add("poolTwentySr", sg(t["sharpe_diff"]))
+mo = phd["rules"]["Monthly SMA 200"]
+m.add("poolMonthlyDd", pc(mo["dd_red"]))
+# plateaus: development grid
+G = DEV["grid"]
+pos_share = {a: np.mean([v > 0 for v in G[a].values()]) for a in ASSETS}
+m.add("gridPosMin", str(min(sum(v > 0 for v in G[a].values()) for a in ASSETS)))
+m.add("gridPosMax", str(max(sum(v > 0 for v in G[a].values()) for a in ASSETS)))
+m.add("gridBestDistinct", str(len({max(G[a], key=G[a].get) for a in ASSETS})))
+lab = list(G["SPY"])
+cors = [np.corrcoef([G[a][k] for k in lab], [G[b][k] for k in lab])[0, 1] for i, a in enumerate(ASSETS) for b in ASSETS[i + 1:]]
+m.add("gridCorrMean", num(float(np.mean(cors)), 2))
+# holdout context
+cm = CTX["meta"]
+m.add("ctxWindows", str(cm["n_windows"]))
+m.add("ctxWindowDays", num(cm["window_days"]))
+cr = CTX["rules"]
+m.add("ctxPctMin", pc(min(x["holdout"]["sharpe_pct"] for x in cr.values())))
+m.add("ctxPctMax", pc(max(x["holdout"]["sharpe_pct"] for x in cr.values())))
+m.add("ctxFixedPct", pc(cr["SMA 50/200"]["holdout"]["sharpe_pct"]))
+m.add("ctxMonthlyPct", pc(cr["Monthly SMA 200"]["holdout"]["sharpe_pct"]))
+m.add("ctxDdPctMin", pc(min(x["holdout"]["dd_pct"] for x in cr.values())))
+m.add("ctxDdPctMax", pc(max(x["holdout"]["dd_pct"] for x in cr.values())))
+his = [x["intervals"]["S&P 500, 1960-2005"]["hi"] for x in cr.values()]
+m.add("ctxUpperMin", sg(min(his)))
+m.add("ctxUpperMax", sg(max(his)))
+pts = [x["intervals"]["S&P 500, 1960-2005"]["point"] for x in cr.values()]
+m.add("ctxLongMin", sg(min(pts) if abs(min(pts)) >= 0.005 else 0.0))
+m.add("ctxLongMax", sg(max(pts)))
+fw = cr["SMA 50/200"]["windows"]
+m.add("ctxFixedLo", sg(fw["sharpe_p10"]))
+m.add("ctxFixedHi", sg(fw["sharpe_p90"]))
+m.add("ctxFixedPos", pc(fw["share_positive"]))
+m.add("dbcEnsDev", sg(cand["DBC"]["Ensemble"]["sharpe_diff"]))
+m.add("dbcEnsHold", sg(HOLD["DBC"]["Ensemble"]["sharpe_diff"]))
+m.write()
+
 # ---------------------------------------------------------------- figures
 plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
                      "axes.grid": True, "grid.alpha": 0.25, "grid.linewidth": 0.5})
@@ -414,4 +500,73 @@ def growth_figure(P, sl, fname):
 
 growth_figure(Pd, SC, "dev_growth.pdf")
 growth_figure(Pf, H, "holdout_growth.pdf")
+
+# Figure: development Sharpe-ratio difference over the (short, long) grid
+shorts, longs = [5, 10, 20, 50], [20, 50, 100, 200]
+fig, axes = plt.subplots(2, 5, figsize=(6.8, 3.1))
+for c, a in enumerate(ASSETS):
+    for r_, kind in enumerate(("SMA", "EMA")):
+        M = np.full((4, 4), np.nan)
+        for k, v in G[a].items():
+            kd, sl_ = k.split()
+            s_, l_ = map(int, sl_.split("/"))
+            if kd == kind:
+                M[shorts.index(s_), longs.index(l_)] = v
+        ax = axes[r_, c]
+        im = ax.imshow(M, cmap="RdBu", vmin=-0.6, vmax=0.6)
+        ax.grid(False)
+        ax.set_xticks(range(4), longs, fontsize=6)
+        ax.set_yticks(range(4), shorts, fontsize=6)
+        ax.tick_params(length=0)
+        if c > 0:
+            ax.set_yticklabels([])
+        if r_ == 0:
+            ax.set_title(a, fontsize=8)
+        if c == 0:
+            ax.set_ylabel(f"{kind}\nshort window", fontsize=7)
+        if r_ == 1:
+            ax.set_xlabel("long window", fontsize=7)
+        for s in ax.spines.values():
+            s.set_visible(False)
+cb = fig.colorbar(im, ax=axes, shrink=0.75, pad=0.02)
+cb.set_label("Sharpe-ratio difference", fontsize=7)
+cb.ax.tick_params(labelsize=6)
+fig.savefig(FIG / "grid_heatmap.pdf", bbox_inches="tight")
+plt.close(fig)
+
+# Figure: how typical was the holdout (rolling windows) and intervals by period
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.8, 3.0), sharey=True)
+yl = np.arange(len(NAMED))[::-1]
+jit = np.random.default_rng(0)
+for i, n in enumerate(NAMED):
+    w = np.array(cr[n]["windows"]["sharpe_diff"])
+    ax1.scatter(w, yl[i] + jit.uniform(-0.22, 0.22, len(w)), s=2, color=GREY, alpha=0.35, lw=0,
+                label="S&P 500 windows, 1960–2005" if i == 0 else None)
+    ax1.plot(np.quantile(w, [0.1, 0.9]), [yl[i] - 0.32] * 2, color=GREY, lw=1.2)
+    ax1.plot(np.median(w), yl[i] - 0.32, "|", color="black", ms=5, mew=1)
+    ax1.plot(cr[n]["holdout"]["sharpe_diff"], yl[i], "D", color=ORANGE, ms=5, mec="white", mew=0.8,
+             label="SPY holdout, 2021–2026" if i == 0 else None)
+ax1.set_yticks(yl, [f"{n}\n(holdout: {100 * cr[n]['holdout']['sharpe_pct']:.0f}th pct)" for n in NAMED], fontsize=6.5)
+ax1.axvline(0, color="black", lw=0.6)
+ax1.set_xlabel("Sharpe-ratio difference vs buy and hold", fontsize=7)
+ax1.set_title(f"(a) Holdout among {cm['n_windows']} windows of equal length", fontsize=8)
+periods = [("S&P 500, 1960-2005", "S&P 500, full 1960–2005", GREY, 0.25), ("SPY, 2008-2020", "SPY, 2008–2020", BLUE, 0.0),
+           ("SPY, 2021-2026", "SPY, 2021–2026", ORANGE, -0.25)]
+for i, n in enumerate(NAMED):
+    for key, lab_, col, off in periods:
+        v = cr[n]["intervals"][key]
+        ax2.plot([v["lo"], v["hi"]], [yl[i] + off] * 2, color=col, lw=1.4, solid_capstyle="butt")
+        ax2.plot(v["point"], yl[i] + off, "o", color=col, ms=3.5, mec="white", mew=0.6, label=lab_ if i == 0 else None)
+ax2.axvline(0, color="black", lw=0.6)
+ax2.set_xlabel("Sharpe-ratio difference, 90% interval", fontsize=7)
+ax2.set_title("(b) Estimates by period", fontsize=8)
+for ax in (ax1, ax2):
+    ax.tick_params(labelsize=6)
+    ax.grid(axis="y", visible=False)
+h1, l1 = ax1.get_legend_handles_labels()
+h2, l2 = ax2.get_legend_handles_labels()
+fig.legend(h1 + h2, l1 + l2, frameon=False, loc="upper center", ncol=4, fontsize=6, markerscale=1.5)
+fig.tight_layout(w_pad=1.0, rect=(0, 0, 1, 0.92))
+fig.savefig(FIG / "holdout_context.pdf")
+plt.close(fig)
 print("wrote", sorted(p.name for p in TAB.glob("*.tex")), sorted(p.name for p in FIG.glob("*.pdf")))
