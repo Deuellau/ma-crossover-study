@@ -103,3 +103,17 @@ def rank_ic(signal: np.ndarray, fwd: np.ndarray, rng: np.random.Generator, n_boo
     b = (rs * rf_).sum(1) / np.sqrt((rs ** 2).sum(1) * (rf_ ** 2).sum(1))
     return dict(ic=ic, lo=float(np.quantile(b, lower_q)), hi=float(np.quantile(b, 1 - lower_q)),
                 p=float(np.mean(np.abs(b - ic) >= abs(ic))), n=int(len(s)))
+
+
+def best_event_edge(f: np.ndarray, entries: np.ndarray, lo: int, hi: int, min_events: int = 5) -> float:
+    """Largest event-level excess (mean forward return after entries minus the all-day mean) across
+    variants with at least `min_events` events in [lo, hi). entries: (V, T) booleans."""
+    fw = f[lo:hi]
+    base = fw.mean()
+    e = entries[:, lo:hi]
+    n = e.sum(1)
+    ok = n >= min_events
+    if not ok.any():
+        return float("nan")
+    means = (e * fw).sum(1)[ok] / n[ok]
+    return float(means.max() - base)

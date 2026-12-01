@@ -65,3 +65,23 @@ def round_trips(pos: np.ndarray, r: np.ndarray, cost_bps: float = 0.0) -> list[t
 def whipsaws(pos: np.ndarray, r: np.ndarray, cost_bps: float = 0.0, max_days: int = 10) -> int:
     """Losing round trips closed within `max_days` trading days."""
     return sum(1 for _, n, ret in round_trips(pos, r, cost_bps) if n <= max_days and ret < 0)
+
+
+def calmar(ret: np.ndarray) -> np.ndarray:
+    """CAGR divided by the absolute maximum drawdown."""
+    dd = np.abs(max_drawdown(ret))
+    return np.where(dd > 1e-12, cagr(ret) / np.where(dd > 1e-12, dd, 1), np.nan)
+
+
+def turnover(pos: np.ndarray) -> np.ndarray:
+    """Annualised one-way turnover: sum of absolute position changes per year, in units of the allocation."""
+    pos = np.asarray(pos, float)
+    return np.abs(np.diff(pos, axis=-1)).sum(-1) / (pos.shape[-1] / DAYS)
+
+
+def holding_period(pos: np.ndarray) -> np.ndarray:
+    """Average holding period in trading days: 2 x mean position / mean absolute daily change.
+    For a 0/1 rule this is the average length of its in-market spells."""
+    pos = np.asarray(pos, float)
+    chg = np.abs(np.diff(pos, axis=-1)).mean(-1)
+    return np.where(chg > 0, 2 * pos.mean(-1) / np.where(chg > 0, chg, 1), np.inf)
