@@ -41,7 +41,7 @@ Latest first date across the five assets: 2006-02-06. Adding 600 trading days of
 - **Large moves:** all flagged SPY and EEM moves fall in the 2008 financial crisis, March 2020 and 9 April 2025, and match known market events. The GLD fall of 10.3% on 30 January 2026 lies in the holdout. It is consistent with the reported gold sell-off that day and was not examined further, to avoid looking at holdout data.
 - **DBC, 29 July to 2 August 2011:** the close is identical on three days while open, high, low and volume all vary, which points to a data error in the close. Its effect on 50- and 200-day averages is negligible. **Retained unchanged.**
 - **BIL:** many runs of unchanged closes, expected for a T-bill fund with tiny daily moves. BIL is a cross-check only.
-- **^IRX:** 7 slightly negative values (minimum −0.105%), consistent with T-bill yields at or just below zero in 2008–2015 and 2020. 3 days missing against the SPY calendar, forward-filled on load as registered.
+- **^IRX:** 7 slightly negative values (minimum −0.105%), all between 19 and 27 March 2020, when T-bill yields briefly dipped below zero. (Corrected on 2026-12-01; the original note wrongly said 2008–2015 and 2020.) 3 days missing against the SPY calendar, forward-filled on load as registered.
 - **Scoring start:** 2008-06-25, consistent with the protocol's "mid-2008".
 
 No corrections were made to the snapshot, so no deviation entry is required.

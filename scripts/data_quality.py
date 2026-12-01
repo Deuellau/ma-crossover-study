@@ -101,7 +101,10 @@ def main():
         L.append(f"**{t}:** " + ("; ".join(items) if items else "nothing flagged."))
         L.append("")
     out = ROOT / "reports" / "data_quality.md"
-    out.write_text("\n".join(L))
+    # keep the hand-written "Findings and decisions" section, if present, below the regenerated checks
+    marker = "\n## Findings and decisions"
+    notes = out.read_text().split(marker, 1)[1] if out.exists() and marker in out.read_text() else None
+    out.write_text("\n".join(L) + (marker + notes if notes is not None else ""))
     print("\n".join(L))
 
 
