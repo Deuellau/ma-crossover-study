@@ -369,10 +369,6 @@ bp, bs = best_of(pdv["rules"]), best_of(spx["rules"])
 rows = [["Per fund, 2008--2020", "140", num(dpf["rc_spa"]["rc_p"], 2), num(dpf["rc_spa"]["spa_p"], 2),
          str(dpf["n_rw_sig"]), str(dpf["n_dsr_sig"]), dpf["best"]["label"], sg(dpf["best"]["sharpe_diff"]),
          num(dpf["best"]["rw_p"], 2), num(dpf["best"]["dsr"], 2), pb(MT["dev_pbo"])],
-        ["Pooled, 2008--2020", "28", num(pdv["rc_spa"]["rc_p"], 2), num(pdv["rc_spa"]["spa_p"], 2),
-         str(sum(x["rw_p"] < 0.05 for x in pdv["rules"].values())), str(sum(x["dsr"] > 0.95 for x in pdv["rules"].values())),
-         bp, sg(pdv["rules"][bp]["sharpe_diff"]), num(pdv["rules"][bp]["rw_p"], 2), num(pdv["rules"][bp]["dsr"], 2),
-         pb(pdv["pbo"])],
         ["S\\&P 500, 1960--2005", "28", num(spx["rc_spa"]["rc_p"], 2), num(spx["rc_spa"]["spa_p"], 2),
          str(sum(x["rw_p"] < 0.05 for x in spx["rules"].values())), str(sum(x["dsr"] > 0.95 for x in spx["rules"].values())),
          bs, sg(spx["rules"][bs]["sharpe_diff"]), num(spx["rules"][bs]["rw_p"], 2), num(spx["rules"][bs]["dsr"], 2),
@@ -381,8 +377,7 @@ m.table("mtTable", tabular("lrrrrrlrrrc",
         "& & & & \\multicolumn{2}{c}{Rules passing} & \\multicolumn{4}{c}{Best rule} & \\\\\n"
         "\\cmidrule(lr){5-6}\\cmidrule(lr){7-10}\n"
         "Family & Rules & RC $p$ & SPA $p$ & RW & DSR & Rule & SR diff. & RW $p$ & DSR & PBO", rows))
-rcs = [dpf["rc_spa"]["rc_p"], dpf["rc_spa"]["spa_p"], pdv["rc_spa"]["rc_p"], pdv["rc_spa"]["spa_p"],
-       spx["rc_spa"]["rc_p"], spx["rc_spa"]["spa_p"]]
+rcs = [dpf["rc_spa"]["rc_p"], dpf["rc_spa"]["spa_p"], spx["rc_spa"]["rc_p"], spx["rc_spa"]["spa_p"]]
 m.add("mtPMin", num(min(rcs), 2))
 m.add("mtPMax", num(max(rcs), 2))
 m.add("mtBestDsr", num(dpf["best"]["dsr"], 2))
@@ -437,7 +432,7 @@ his = [x["intervals"]["S&P 500, 1960-2005"]["hi"] for x in cr.values()]
 m.add("ctxUpperMin", sg(min(his)))
 m.add("ctxUpperMax", sg(max(his)))
 pts = [x["intervals"]["S&P 500, 1960-2005"]["point"] for x in cr.values()]
-m.add("ctxLongMin", sg(min(pts) if abs(min(pts)) >= 0.005 else 0.0))
+m.add("ctxLongMin", sg(min(pts)) if abs(min(pts)) >= 0.005 else "0.00")
 m.add("ctxLongMax", sg(max(pts)))
 fw = cr["SMA 50/200"]["windows"]
 m.add("ctxFixedLo", sg(fw["sharpe_p10"]))
