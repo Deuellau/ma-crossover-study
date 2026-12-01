@@ -78,24 +78,30 @@ def pooled(Rs, rs, rf, pos, sl, rng):
             rand += paths * rs[a, sl] + (1 - paths) * rf[sl] - COST / 1e4 * dp
         rand /= rs.shape[0]
         rand_red = 1 - max_drawdown(rand) / dd_bh
-        # common-shift benchmark: every fund's real position path rotated by the same random offset,
-        # keeping each fund's trades and the coordination of exits across funds; only the timing moves
+        # common-shift benchmark: every fund's real position path rotated by the same offset, keeping
+        # each fund's trades and the coordination of exits across funds; only the timing moves. Every
+        # offset from 63 to L-63 days is used (an exact test, no random draws), so the smallest
+        # attainable p-value is 1/(number of offsets + 1).
         L = rand.shape[1]
-        off = rng.integers(63, L - 63, N_RANDOM)
-        roll = (np.arange(L)[None, :] - off[:, None]) % L
-        shift = np.zeros((N_RANDOM, L))
-        for a in range(rs.shape[0]):
-            paths = pos[a, k, sl][roll]
-            prev = pos[a, k, sl.start - 1]
-            dp = np.abs(np.diff(paths, axis=1, prepend=np.full((N_RANDOM, 1), prev)))
-            shift += paths * rs[a, sl] + (1 - paths) * rf[sl] - COST / 1e4 * dp
-        shift /= rs.shape[0]
-        shift_red = 1 - max_drawdown(shift) / dd_bh
+        off = np.arange(63, L - 63 + 1)
+        shift_red = np.empty(len(off))
+        for c0 in range(0, len(off), 500):
+            o = off[c0:c0 + 500]
+            roll = (np.arange(L)[None, :] - o[:, None]) % L
+            shift = np.zeros((len(o), L))
+            for a in range(rs.shape[0]):
+                paths = pos[a, k, sl][roll]
+                prev = pos[a, k, sl.start - 1]
+                dp = np.abs(np.diff(paths, axis=1, prepend=np.full((len(o), 1), prev)))
+                shift += paths * rs[a, sl] + (1 - paths) * rf[sl] - COST / 1e4 * dp
+            shift /= rs.shape[0]
+            shift_red[c0:c0 + 500] = 1 - max_drawdown(shift) / dd_bh
         cagr = lambda x: np.prod(1 + x) ** (252 / len(x)) - 1
         out.append(dict(sharpe_diff=float(point), lower90=float(lo), dd_red=float(dd_red),
                         cagr_shortfall=float(cagr(bench[sl]) - cagr(strat[k, sl])),
                         random_pct=float((rand_red < dd_red).mean()),
-                        shift_pct=float((shift_red < dd_red).mean())))
+                        shift_pct=float((shift_red < dd_red).mean()), n_shifts=int(len(off)),
+                        shift_p=float((1 + (shift_red >= dd_red).sum()) / (len(off) + 1))))
     return out, strat, np.tile(bench, (strat.shape[0], 1))
 
 
@@ -171,7 +177,8 @@ def write_report(R):
          "**Exploratory, not pre-registered, run after the holdout decision.** Strategies: all 13 SMA and 13 EMA "
          "crossover pairs, a monthly 200-day SMA rule and a daily 250-day SMA rule (28 per fund), each taking its natural "
          "position from the start. Next-open fills (next close for the 1960–2005 index), 5 bps per trade, T-bill interest "
-         f"while in cash. Bootstraps: stationary, mean block {BLOCK} days, {N_BOOT:,} resamples (2,000 for intervals). "
+         f"while in cash. Bootstraps: stationary, mean block {BLOCK} days, {N_BOOT:,} resamples (2,000 for intervals); "
+         f"random-timing benchmarks as described in section 2. "
          "Deflated Sharpe is computed on each rule's return minus buy and hold (its information ratio), deflated for the "
          "number of rules in the family. Romano–Wolf and SPA use the Sharpe-ratio difference against buy and hold, "
          "studentised. All tests are one-sided (rule better than buy and hold).", "",
@@ -193,28 +200,34 @@ def write_report(R):
           f"Development, 2008–2020: **Reality Check** p = {pdv['rc_spa']['rc_p']:.2f}; **SPA** p = "
           f"{pdv['rc_spa']['spa_p']:.2f}; **PBO** {pdv['pbo']['embargo_0']:.2f} / {pdv['pbo']['embargo_20']:.2f} / "
           f"{pdv['pbo']['embargo_63']:.2f} (embargo 0 / 20 / 63 days).", "",
-          "Two random-timing benchmarks for the drawdown cut: **independent** shuffles each fund's in- and out-of-market "
-          "spells separately (exits scattered across time), and **common shift** rotates every fund's actual position path "
-          "by the same random offset (keeping each fund's trades and the coordination of exits across funds). The common "
-          "shift is the fairer benchmark for a multi-fund portfolio.", "",
+          f"Two random-timing benchmarks for the drawdown cut: **independent** shuffles each fund's in- and out-of-market "
+          f"spells separately (exits scattered across time; {N_RANDOM} random draws), and **common shift** rotates every "
+          "fund's actual position path by the same offset (keeping each fund's trades and the coordination of exits across "
+          "funds). The common shift uses every offset from 63 days to the period length minus 63 days, an exact test "
+          f"with {pdv['rules'][NAMES[0]]['n_shifts']:,} shifts in development and {phd['rules'][NAMES[0]]['n_shifts']:,} "
+          "in the holdout; its p-value is (1 + shifts with at least the same drawdown cut) / (shifts + 1). The common "
+          f"shift is the fairer benchmark for a multi-fund portfolio. The Bonferroni level for 28 rules is "
+          f"p ≤ {0.05 / 28:.4f}.", "",
           "| Rule | Dev: Sharpe vs B&H (90% lower) | Dev: RW p | Dev: DSR | Dev: DD cut | Dev: CAGR short. | Dev: indep. / shift pct | "
-          "Holdout: Sharpe vs B&H (90% lower) | Holdout: DD cut | Holdout: CAGR short. | Holdout: indep. / shift pct |",
+          "Holdout: Sharpe vs B&H (90% lower) | Holdout: DD cut | Holdout: CAGR short. | Holdout: indep. pct / shift p |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     order = NAMED + [n for n in NAMES if n not in NAMED]
     for n in order:
         a, b = pdv["rules"][n], phd["rules"][n]
         L.append(f"| {'**' + n + '**' if n in NAMED else n} | {a['sharpe_diff']:+.2f} ({a['lower90']:+.2f}) | {a['rw_p']:.2f} | "
-                 f"{a['dsr']:.2f} | {a['dd_red']:.0%} | {a['cagr_shortfall'] * 100:+.1f} pp | {a['random_pct']:.0%} / {a['shift_pct']:.0%} | "
+                 f"{a['dsr']:.2f} | {a['dd_red']:.0%} | {a['cagr_shortfall'] * 100:+.1f} pp | {a['random_pct']:.0%} / {a['shift_p']:.4f} | "
                  f"{b['sharpe_diff']:+.2f} ({b['lower90']:+.2f}) | {b['dd_red']:.0%} | {b['cagr_shortfall'] * 100:+.1f} pp | "
-                 f"{b['random_pct']:.0%} / {b['shift_pct']:.0%} |")
+                 f"{b['random_pct']:.0%} / {b['shift_p']:.4f} |")
     dv = list(pdv["rules"].values())
     L += ["", f"Development: 90% lower bound above zero in **{sum(x['lower90'] > 0 for x in dv)} of 28**; Romano–Wolf p "
           f"below 0.05 in **{sum(x['rw_p'] < 0.05 for x in dv)}**; Deflated Sharpe above 0.95 in "
           f"**{sum(x['dsr'] > 0.95 for x in dv)}**; drawdown cut beating 95% of random timing in "
           f"**{sum(x['random_pct'] > 0.95 for x in dv)}** (independent) and **{sum(x['shift_pct'] > 0.95 for x in dv)}** "
-          f"(common shift). Holdout: drawdown cut beating 95% of the common shift in "
+          f"(common shift), of which significant at the Bonferroni level (p ≤ {0.05 / 28:.4f}): "
+          f"**{sum(x['shift_p'] <= 0.05 / 28 for x in dv)}**. Holdout: drawdown cut beating 95% of the common shift in "
           f"**{sum(x['shift_pct'] > 0.95 for x in phd['rules'].values())}**, of which also within a 2-point CAGR shortfall: "
-          f"**{sum(x['shift_pct'] > 0.95 and x['cagr_shortfall'] <= 0.02 for x in phd['rules'].values())}**.", "",
+          f"**{sum(x['shift_pct'] > 0.95 and x['cagr_shortfall'] <= 0.02 for x in phd['rules'].values())}**; significant "
+          f"at the Bonferroni level: **{sum(x['shift_p'] <= 0.05 / 28 for x in phd['rules'].values())}**.", "",
           "## 3. S&P 500 index, 1960–2005 (28 strategies, outside the study sample)", "",
           f"- **Reality Check** p = {sx['rc_spa']['rc_p']:.2f}; **SPA** p = {sx['rc_spa']['spa_p']:.2f}.",
           f"- **PBO** {sx['pbo']['embargo_0']:.2f} / {sx['pbo']['embargo_20']:.2f} / {sx['pbo']['embargo_63']:.2f} "

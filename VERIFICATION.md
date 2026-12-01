@@ -46,7 +46,7 @@ The validity of a pre-registered study rests on order: rules fixed, then data se
 | 1 Dec 00:09:51 | **Holdout opened**: access record written before any holdout data was read | `reports/holdout/ACCESS.json` (names commit `ae2e872`) | No |
 | **1 Dec 00:10:40** | Holdout results pushed (commit `fe08901`) | GitHub activity log (16:10:40 UTC) | **Yes** |
 | 1 Dec 00:15:30 | Pull request #1 merged into `main` (merge commit `c4faaae`) | GitHub | **Yes** |
-| 1 Dec | Verification re-runs, independent cross-check, follow-up analyses | This branch | Yes, once pushed |
+| 1 Dec | Verification re-runs, independent cross-check, follow-up analyses; exploratory analyses #9–#11 | Branches `post-holdout` and `extra-rules`, both pushed to GitHub | **Yes** (GitHub push log) |
 
 **What this shows.**
 
@@ -224,7 +224,7 @@ The deviation log in `PREREGISTRATION.md` is empty because no registered rule or
 
 ## 9. Exploratory analyses (not confirmatory)
 
-None of these used data from 2021 onward, and none fed into the registered decision. #4–#8 were run after the development results had been seen, so they are exploratory by construction.
+None fed into the registered decision. #1–#8 used no data from 2021 onward. #9–#11 were run after the holdout decision and use holdout data (2021–2026) descriptively; the holdout was not re-evaluated. #4–#11 were run after the development results had been seen, so they are exploratory by construction.
 
 | # | Question | Data | Code → results | Finding |
 |---|---|---|---|---|
@@ -237,7 +237,7 @@ None of these used data from 2021 onward, and none fed into the registered decis
 | 7 | Growth-trend, six other countries | 1980s–2020 | `scripts/growth_trend_intl.py` → `reports/growth_trend_intl.md` | Does not replicate |
 | 8 | Combined-feature model, leave one country out | Seven countries, tested 1990–2020 | `scripts/combined_model.py` → `reports/combined_model.md` | Accuracy at or below the base rate |
 | 9 | Do a monthly 200-day rule, a daily 250-day rule and the SMA 50/200, 20/200 and 50/100 crossovers beat buy and hold? | S&P 500 1960–2005; study ETFs 2008–2020; holdout 2021–2026 (descriptive, already opened) | `scripts/extra_rules.py`, `src/mastudy/rules.py` → `reports/extra_rules.md` | No Sharpe-ratio lower bound above zero in any of 55 cases; drawdown cuts rarely beat random timing and none at a multiple-test-corrected level; not pre-registered |
-| 10 | Do breadth, the Deflated Sharpe Ratio, Romano–Wolf, the Reality Check / SPA or purged PBO change the answer, for all 26 pairs plus the monthly 200-day and daily 250-day rules? | Study ETFs 2008–2020 (and pooled holdout, descriptive); S&P 500 1960–2005 | `scripts/multiple_testing.py`, `src/mastudy/multitest.py`, purged `pbo` → `reports/multiple_testing.md` | No risk-adjusted edge under any test (0 of 140 by Romano–Wolf or Deflated Sharpe; Reality Check and SPA p ≥ 0.33). Pooled across the five funds, drawdown cuts beat even a timing-preserving random benchmark for most rules in both periods; driven by one crash per period (2008, 2022); not pre-registered |
+| 10 | Do breadth, the Deflated Sharpe Ratio, Romano–Wolf, the Reality Check / SPA or purged PBO change the answer, for all 26 pairs plus the monthly 200-day and daily 250-day rules? | Study ETFs 2008–2020 (and pooled holdout, descriptive); S&P 500 1960–2005 | `scripts/multiple_testing.py`, `src/mastudy/multitest.py`, purged `pbo` → `reports/multiple_testing.md` | No risk-adjusted edge under any test (0 of 140 by Romano–Wolf or Deflated Sharpe; Reality Check and SPA p ≥ 0.35). Pooled across the five funds, drawdown cuts beat a timing-preserving common-shift benchmark (exact test over every shift) at the Bonferroni level for 28 rules in 13 rules in development and 12 in the holdout; driven by one crash per period (2008, 2022); benchmark designed after the holdout; not pre-registered |
 | 11 | Was the holdout an unusual period, and what advantage does the long history still allow? | S&P 500 1960–2005 (481 rolling windows of the holdout's length); SPY 2008–2020 and 2021–2026 (descriptive) | `scripts/holdout_context.py` → `reports/holdout_context.md` | Holdout results sit between the 12th and 60th percentiles of historical windows (SMA 50/200 at the 43rd); 90% intervals overlap across periods; the 1960–2005 upper bounds are +0.20 to +0.34 (generous to the rules, since the index excludes dividends) |
 
 FRED files contain values after 2020; every script cuts them at 2020-12-31. The six non-US indices except the DAX exclude dividends, which flatters rules that hold cash.
@@ -255,7 +255,7 @@ Run from the project root with the environment installed (`python3 -m venv .venv
 | 3 | Data snapshot unchanged | `cd data/raw && shasum -a 256 -c SHA256SUMS` | 7 `OK` |
 | 4 | Registration pushed before the holdout | `gh api "repos/Deuellau/ma-crossover-study/activity" -q '.[] \| "\(.timestamp) \(.activity_type) \(.ref) \(.after[0:7])"'` | `main`/`c3f65d4` at 15:56:06 UTC and `ae2e872` at 16:03:20 UTC, both before the access time in `reports/holdout/ACCESS.json` (16:09:51 UTC) |
 | 5 | Registered documents identical at the pushed commit | `git diff c3f65d4 -- PREREGISTRATION.md ma_crossover_study_overview.md registration/` | No output |
-| 6 | Tests pass | `.venv/bin/python -m pytest` | 82 passed |
+| 6 | Tests pass | `.venv/bin/python -m pytest` | 94 passed |
 | 7 | Every output reproduces | Run each script in `scripts/` and `exploration/explore.py`, then `git status` | No tracked file changes (the notebook re-executes without error). Also confirmed in a fresh clone of the repository |
 | 8 | Holdout results reproduce | `.venv/bin/python scripts/run_holdout.py --verify` | `VERIFIED: recomputed holdout results identical` |
 | 9 | Independent re-implementation (pandas only) agrees | `.venv/bin/python scripts/independent_check.py` | `MATCH` (largest difference 0). **Limited scope:** covers only fixed SMA 50/200 (5 of 10 combinations) and four point metrics; it reuses the study's rounding and its window start (including the boundary error); it does not test the intervals, the random benchmark, regimes, criterion 4 or the ensemble |
