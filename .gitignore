@@ -5,3 +5,9 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .claude/
+paper/*
+!paper/*.tex
+!paper/paper.pdf
+!paper/tables/
+paper/tables/*
+!paper/tables/*.tex
