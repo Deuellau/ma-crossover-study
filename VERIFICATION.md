@@ -236,6 +236,7 @@ None of these used data from 2021 onward, and none fed into the registered decis
 | 6 | Growth-trend timing, US | S&P 500 1960–2005; SPY 1994–2020 | `scripts/growth_trend.py` → `reports/growth_trend.md` | +0.15 Sharpe on SPY from 2–3 recessions; rule designed on this data |
 | 7 | Growth-trend, six other countries | 1980s–2020 | `scripts/growth_trend_intl.py` → `reports/growth_trend_intl.md` | Does not replicate |
 | 8 | Combined-feature model, leave one country out | Seven countries, tested 1990–2020 | `scripts/combined_model.py` → `reports/combined_model.md` | Accuracy at or below the base rate |
+| 9 | Do a monthly 200-day rule, a daily 250-day rule and the SMA 50/200, 20/200 and 50/100 crossovers beat buy and hold? | S&P 500 1960–2005; study ETFs 2008–2020; holdout 2021–2026 (descriptive, already opened) | `scripts/extra_rules.py`, `src/mastudy/rules.py` → `reports/extra_rules.md` | No Sharpe-ratio lower bound above zero in any of 55 cases; drawdown cuts rarely beat random timing and none at a multiple-test-corrected level; not pre-registered |
 
 FRED files contain values after 2020; every script cuts them at 2020-12-31. The six non-US indices except the DAX exclude dividends, which flatters rules that hold cash.
 
