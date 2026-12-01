@@ -30,8 +30,20 @@ def _sharpe_from_moments(n, s1, s2, mask):
     return np.where(sd > 1e-12, m / np.where(sd > 1e-12, sd, 1) * np.sqrt(DAYS), 0.0)
 
 
+def _purged_masks(T: int, edges: np.ndarray, oos_blocks: list[int], embargo: int):
+    """Day masks for one split: OOS days are the chosen blocks; IS days are the rest minus any day
+    within `embargo` days of an OOS block (purging before it, embargo after it)."""
+    oos = np.zeros(T, bool)
+    near = np.zeros(T, bool)
+    for b in oos_blocks:
+        a, z = edges[b], edges[b + 1]
+        oos[a:z] = True
+        near[max(0, a - embargo):min(T, z + embargo)] = True
+    return ~near, oos
+
+
 def pbo(variant_returns: np.ndarray, bench_returns: np.ndarray, rf: np.ndarray,
-        n_blocks: int = 10) -> dict:
+        n_blocks: int = 10, embargo: int = 0) -> dict:
     """CSCV estimate of PBO, ranking variants by Sharpe difference versus the benchmark.
 
     variant_returns: (V, T); rf: (T,); bench_returns: (T,), or (V, T) for a benchmark per variant. Returns pbo, the logit of each split's
@@ -46,12 +58,21 @@ def pbo(variant_returns: np.ndarray, bench_returns: np.ndarray, rf: np.ndarray,
     per_variant = bench.ndim == 2  # (V, T): each variant has its own benchmark (e.g. its own asset)
     ex = np.vstack([variant_returns - rf, bench - rf if per_variant else (bench - rf)[None]])
     n, s1, s2 = _block_moments(ex, blocks)
+    if embargo:
+        ex2 = ex ** 2
     logits, is_best, oos_best = [], [], []
     for combo in combinations(range(n_blocks), n_blocks // 2):
         mask = np.zeros(n_blocks, bool)
         mask[list(combo)] = True
-        sh_is = _sharpe_from_moments(n, s1, s2, mask)
-        sh_oos = _sharpe_from_moments(n, s1, s2, ~mask)
+        if embargo:   # purged and embargoed: OOS = the other half; IS = chosen half minus days near OOS
+            is_days, oos_days = _purged_masks(T, edges, [b for b in range(n_blocks) if not mask[b]], embargo)
+            sh_is = _sharpe_from_moments(np.array([is_days.sum()], float), ex[:, is_days].sum(1)[:, None],
+                                         ex2[:, is_days].sum(1)[:, None], np.array([True]))
+            sh_oos = _sharpe_from_moments(np.array([oos_days.sum()], float), ex[:, oos_days].sum(1)[:, None],
+                                          ex2[:, oos_days].sum(1)[:, None], np.array([True]))
+        else:
+            sh_is = _sharpe_from_moments(n, s1, s2, mask)
+            sh_oos = _sharpe_from_moments(n, s1, s2, ~mask)
         b_is, b_oos = (sh_is[V:], sh_oos[V:]) if per_variant else (sh_is[V], sh_oos[V])
         d_is, d_oos = sh_is[:V] - b_is, sh_oos[:V] - b_oos
         k = int(np.argmax(d_is))
