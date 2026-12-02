@@ -56,6 +56,15 @@ def sg(x, d=2):          # signed number with true minus
     return s.replace("-", "$-$").replace("+", "$+$")
 
 
+def ordinal(n):
+    n = int(round(n))
+    return f"{n}{'th' if 11 <= n % 100 <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def ordp(x):             # fraction -> ordinal percentile, e.g. 0.43 -> 43rd
+    return ordinal(100 * x)
+
+
 def spc(x, d=0):         # signed percent number
     return sg(100 * x, d)
 
@@ -202,19 +211,19 @@ for h, w in ((5, "Five"), (20, "Twenty"), (60, "Sixty")):
     m.add(f"evExcess{w}", sg(100 * ev["by_horizon"][str(h)]["mean_excess"], 2))
 fe = FOL["part_a_registered_development"]["event_null"]
 for h, w in (("5", "Five"), ("20", "Twenty"), ("60", "Sixty")):
-    m.add(f"evNullPct{w}", pc(fe[h]["pct_rank"]))
+    m.add(f"evNullPct{w}", ordp(fe[h]["pct_rank"]))
     m.add(f"evNullBest{w}", sg(100 * fe[h]["real_best"], 2))
     m.add(f"evNullNinetyFive{w}", sg(100 * fe[h]["null_p95"], 2))
 nl = DEV["null"]
 m.add("nullBest", num(nl["real_best"], 2))
 m.add("nullBestVariant", nl["real_best_variant"].replace(" ", "~", 1))
 m.add("nullBootNinetyFive", num(nl["bootstrap"]["p95"], 2))
-m.add("nullBootPct", pc(nl["bootstrap"]["pct_rank"]))
+m.add("nullBootPct", ordp(nl["bootstrap"]["pct_rank"]))
 m.add("nullBootMedian", num(nl["bootstrap"]["median"], 2))
 m.add("nullGbmNinetyFive", num(nl["gbm"]["p95"], 2))
-m.add("nullGbmPct", pc(nl["gbm"]["pct_rank"]))
-m.add("nullBlockFivePct", pc(nl["bootstrap_b5"]["pct_rank"]))
-m.add("nullBlockTwentyPct", pc(nl["bootstrap_b20"]["pct_rank"]))
+m.add("nullGbmPct", ordp(nl["gbm"]["pct_rank"]))
+m.add("nullBlockFivePct", ordp(nl["bootstrap_b5"]["pct_rank"]))
+m.add("nullBlockTwentyPct", ordp(nl["bootstrap_b20"]["pct_rank"]))
 m.add("nullSig", str(nl["n_significant_variants"]))
 wf = DEV["walk_forward"]
 pbo = DEV["pbo"]
@@ -422,12 +431,12 @@ cm = CTX["meta"]
 m.add("ctxWindows", str(cm["n_windows"]))
 m.add("ctxWindowDays", num(cm["window_days"]))
 cr = CTX["rules"]
-m.add("ctxPctMin", pc(min(x["holdout"]["sharpe_pct"] for x in cr.values())))
-m.add("ctxPctMax", pc(max(x["holdout"]["sharpe_pct"] for x in cr.values())))
-m.add("ctxFixedPct", pc(cr["SMA 50/200"]["holdout"]["sharpe_pct"]))
-m.add("ctxMonthlyPct", pc(cr["Monthly SMA 200"]["holdout"]["sharpe_pct"]))
-m.add("ctxDdPctMin", pc(min(x["holdout"]["dd_pct"] for x in cr.values())))
-m.add("ctxDdPctMax", pc(max(x["holdout"]["dd_pct"] for x in cr.values())))
+m.add("ctxPctMin", ordp(min(x["holdout"]["sharpe_pct"] for x in cr.values())))
+m.add("ctxPctMax", ordp(max(x["holdout"]["sharpe_pct"] for x in cr.values())))
+m.add("ctxFixedPct", ordp(cr["SMA 50/200"]["holdout"]["sharpe_pct"]))
+m.add("ctxMonthlyPct", ordp(cr["Monthly SMA 200"]["holdout"]["sharpe_pct"]))
+m.add("ctxDdPctMin", ordp(min(x["holdout"]["dd_pct"] for x in cr.values())))
+m.add("ctxDdPctMax", ordp(max(x["holdout"]["dd_pct"] for x in cr.values())))
 his = [x["intervals"]["S&P 500, 1960-2005"]["hi"] for x in cr.values()]
 m.add("ctxUpperMin", sg(min(his)))
 m.add("ctxUpperMax", sg(max(his)))
@@ -440,6 +449,32 @@ m.add("ctxFixedHi", sg(fw["sharpe_p90"]))
 m.add("ctxFixedPos", pc(fw["share_positive"]))
 m.add("dbcEnsDev", sg(cand["DBC"]["Ensemble"]["sharpe_diff"]))
 m.add("dbcEnsHold", sg(HOLD["DBC"]["Ensemble"]["sharpe_diff"]))
+# holdout point estimates and post-decision diagnostics
+hs_ = [HOLD[a][c]["sharpe_diff"] for a in ASSETS for c in CANDS]
+z = lambda x: sg(x) if abs(x) >= 0.005 else "0.00"
+m.add("holdSrMin", z(min(hs_)))
+m.add("holdSrMax", z(max(hs_)))
+m.add("holdSrSpyFixed", z(HOLD["SPY"]["Fixed SMA 50/200"]["sharpe_diff"]))
+m.add("holdSrSpyEns", z(HOLD["SPY"]["Ensemble"]["sharpe_diff"]))
+DG = J("reports/holdout/diagnostics.json")
+dg = [x for d in DG.values() for x in d.values()]
+m.add("rotN", num(dg[0]["n_rotations"]))
+m.add("rotAbove", str(sum(x["rotation_pct"] > rh.RANDOM_THRESHOLD for x in dg)))
+m.add("rotAboveNinetyFive", str(sum(x["rotation_pct"] > 0.95 for x in dg)))
+m.add("rotSpyEns", num(100 * DG["SPY"]["Ensemble"]["rotation_pct"], 1))
+m.add("rotSpyEnsShort", num(100 * DG["SPY"]["Ensemble"]["cagr_shortfall"], 1))
+m.add("rotGldEnsReg", num(100 * DG["GLD"]["Ensemble"]["registered_random_pct"], 1))
+m.add("rotGldEns", num(100 * DG["GLD"]["Ensemble"]["rotation_pct"], 1))
+m.add("rotDbcEns", num(100 * DG["DBC"]["Ensemble"]["rotation_pct"], 1))
+m.add("rotSpyFixed", num(100 * DG["SPY"]["Fixed SMA 50/200"]["rotation_pct"], 1))
+drop = [x["sharpe_diff"] - x["nocash_sharpe_diff"] for x in dg]
+m.add("cashDropMin", num(min(drop), 2))
+m.add("cashDropMax", num(max(drop), 2))
+m.add("cashPos", str(sum(x["sharpe_diff"] > 0 for x in dg)))
+m.add("cashPosNo", str(sum(x["nocash_sharpe_diff"] > 0 for x in dg)))
+tf = DG["TLT"]["Fixed SMA 50/200"]
+m.add("cashTltFixed", sg(tf["sharpe_diff"]))
+m.add("cashTltFixedNo", sg(tf["nocash_sharpe_diff"]))
 m.write()
 
 # ---------------------------------------------------------------- figures
@@ -544,7 +579,7 @@ for i, n in enumerate(NAMED):
     ax1.plot(np.median(w), yl[i] - 0.32, "|", color="black", ms=5, mew=1)
     ax1.plot(cr[n]["holdout"]["sharpe_diff"], yl[i], "D", color=ORANGE, ms=5, mec="white", mew=0.8,
              label="SPY holdout, 2021–2026" if i == 0 else None)
-ax1.set_yticks(yl, [f"{n}\n(holdout: {100 * cr[n]['holdout']['sharpe_pct']:.0f}th pct)" for n in NAMED], fontsize=6.5)
+ax1.set_yticks(yl, [f"{n}\n(holdout: {ordp(cr[n]['holdout']['sharpe_pct'])} pct)" for n in NAMED], fontsize=6.5)
 ax1.axvline(0, color="black", lw=0.6)
 ax1.set_xlabel("Sharpe-ratio difference vs buy and hold", fontsize=7)
 ax1.set_title(f"(a) Holdout among {cm['n_windows']} windows of equal length", fontsize=8)
