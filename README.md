@@ -1,6 +1,6 @@
 # On the Merit of Moving-Average Crossover Rules Relative to Buy and Hold
 
-Deuel Lau · December 2026 · [Full paper (PDF)](paper/paper.pdf)
+## Abstract
 
 Published backtests often report that moving-average crossover rules outperform buy and hold, yet the
 rule reported is usually selected after the results are known. We therefore specified every rule, test
@@ -28,7 +28,6 @@ randomly chosen days.
 7. [Supporting analyses](#7-supporting-analyses)
 8. [Limitations](#8-limitations)
 9. [Conclusion](#9-conclusion)
-10. [Repository and reproduction](#10-repository-and-reproduction)
 
 ---
 
@@ -147,7 +146,7 @@ When many rules are compared, the largest estimate is biased upwards even if no 
 > zero and standard deviation $\varsigma$, with arbitrary dependence between them, then
 > $$\mathbb{E}\Bigl[\max_{i\le k} D_i\Bigr] \le \varsigma\sqrt{2\ln k}.$$
 
-The proof (paper, Appendix A) applies Jensen's inequality to $e^{\lambda M}$ and optimises over
+The proof applies Jensen's inequality to $e^{\lambda M}$ and optimises over
 $\lambda$; only the marginal distributions enter, so the bound holds for any correlation between rules.
 For a rule whose returns have correlation $\rho$ with buy and hold over $Y$ years,
 $\varsigma\approx\sqrt{2(1-\rho)/Y}$ (Lo, 2002). With $\rho=0.74$ and $Y=12.5$, $\varsigma\approx0.20$,
@@ -396,44 +395,7 @@ timing in broad declines is a question for a pre-registered test on independent 
 
 *A backtest chooses its rule after the fact; a credible test chooses it before.*
 
-## 10. Repository and reproduction
-
-```
-.
-├── PREREGISTRATION.md            # registered hypotheses, candidates and decision criteria
-├── ma_crossover_study_overview.md# full protocol (v1.0)
-├── registration/2026-11-30/      # frozen copies of both documents with SHA256SUMS
-├── VERIFICATION.md               # timeline, departures, errors and how to verify each claim
-├── data/raw/                     # study data snapshot (read-only, fingerprinted)
-├── src/mastudy/                  # analysis package: signals, backtest, nulls, PBO, holdout, tests
-├── scripts/                      # every analysis, one script each
-├── tests/                        # 94 tests, including no look-ahead and holdout isolation
-├── reports/                      # results as Markdown and JSON
-├── exploration/, notebooks/      # pre-2006 exploration that informed the candidates
-├── paper/                        # LaTeX source, generated tables and figures, paper.pdf
-└── docs/figures/                 # figures used in this README
-```
-
-All analytical logic lives in the `mastudy` package and is covered by tests. Every number in the paper
-is generated from the stored results by a single script.
-
-```bash
-python -m venv .venv && .venv/bin/pip install -e ".[dev]"
-.venv/bin/python -m pytest                       # 94 tests
-.venv/bin/python scripts/run_development.py      # development analysis (data cut at 2020-12-31)
-.venv/bin/python scripts/run_holdout.py --verify # re-checks the stored holdout result without reopening it
-.venv/bin/python scripts/multiple_testing.py     # supporting analyses (post-decision)
-.venv/bin/python scripts/holdout_context.py
-.venv/bin/python scripts/holdout_diagnostics.py
-.venv/bin/python scripts/make_paper.py && make -C paper
-```
-
-The holdout was opened once, on 1 December 2026; the access record is
-[`reports/holdout/ACCESS.json`](reports/holdout/ACCESS.json), and the evaluation code refuses a second
-opening. [`VERIFICATION.md`](VERIFICATION.md) records every departure from the registration, every error
-found and the evidence for the order of events.
-
-### References
+## References
 
 - Bailey, D. H., Borwein, J. M., López de Prado, M. and Zhu, Q. J. (2017). The probability of backtest
   overfitting. *Journal of Computational Finance*, 20(4), 39–69.
