@@ -2,6 +2,7 @@
 
     .venv/bin/python scripts/run_holdout.py --dry-run   # rehearsal on 2018-2020 development data
     .venv/bin/python scripts/run_holdout.py --open      # the real, one-time run
+    .venv/bin/python scripts/run_holdout.py --verify    # afterwards: recompute and compare, writes nothing
 
 The real run first checks that the registered documents and data snapshot are unchanged and the
 code is committed, then records the access time in reports/holdout/ACCESS.json before loading any
@@ -28,6 +29,8 @@ from mastudy.holdout import (criterion_1, criterion_3, criterion_4, direction_ok
 from mastudy.metrics import summarize
 from mastudy.power import sharpe_diff_interval
 from mastudy.regimes import REGIMES, regime_labels
+from mastudy.signals import positions
+from mastudy.sizing import vol_scale
 from mastudy.study import load_development_panel, load_full_panel
 from mastudy.walkforward import ensemble_position
 
@@ -87,9 +90,13 @@ def random_returns(paths, prev_pos, r, rf):
     return paths * r + (1 - paths) * rf - COST / 1e4 * dp
 
 
-def evaluate(P, h0: int, rng) -> dict:
+def evaluate(P, h0: int, rng, scaled: bool = False) -> dict:
+    """scaled=True applies volatility-targeted sizing (reports/followups_plan.md section 4); the registered run used False."""
     A, T = P.close.shape
-    H = slice(h0 + 1, None)                 # holding intervals entirely inside the holdout
+    # NOTE (found during verification): with h0 = last 2020 trading day, the first interval counted here runs from
+    # the open on 2020-12-31 to the open on 2021-01-04, so one 2020 session is included. Kept as run;
+    # scripts/holdout_boundary_check.py shows no criterion outcome changes when it is excluded.
+    H = slice(h0 + 1, None)
     FULL = slice(P.s0 + 2, None)
     out = {}
     for a in range(A):
@@ -99,13 +106,14 @@ def evaluate(P, h0: int, rng) -> dict:
         labels = regime_labels(P.close[a])
         lab_hold = np.r_[-1, labels[:-1]]
         rf = P.rf
+        w = positions(vol_scale(P.close[a])) if scaled else np.ones(T)
 
         def ret_of(p):
             return strategy_returns(p, r, rf, COST)
 
-        cands = {"Fixed SMA 50/200": (pos[FIXED], [pos[j] for j in NEIGHBOURS], [ALL_IDX[FIXED]]),
-                 "Ensemble": (ensemble_position(pos, ALL_IDX),
-                              [ensemble_position(pos, SMA_IDX), ensemble_position(pos, EMA_IDX)], ALL_IDX)}
+        cands = {"Fixed SMA 50/200": (pos[FIXED] * w, [pos[j] * w for j in NEIGHBOURS], [ALL_IDX[FIXED]]),
+                 "Ensemble": (ensemble_position(pos, ALL_IDX) * w,
+                              [ensemble_position(pos, SMA_IDX) * w, ensemble_position(pos, EMA_IDX) * w], ALL_IDX)}
         out[name] = {}
         for cname, (p, comparisons, members) in cands.items():
             ret = ret_of(p)
@@ -116,7 +124,7 @@ def evaluate(P, h0: int, rng) -> dict:
             acc = np.zeros((N_RANDOM, len(r[H])))
             for j in members:
                 acc += matched_random_paths(pos[j][H].astype(int), rng, N_RANDOM)
-            paths = acc / len(members)
+            paths = acc / len(members) * w[H]
             rr = random_returns(paths, p[h0], r[H], rf[H])
             rand_dd_red = 1 - max_dd(rr) / st["bh_maxdd"]
             random_pct = float((rand_dd_red < st["dd_reduction"]).mean())
@@ -207,6 +215,8 @@ def main():
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--dry-run", action="store_true", help="rehearse on 2018-2020 development data")
     g.add_argument("--open", action="store_true", help="the one-time real holdout run")
+    g.add_argument("--verify", action="store_true",
+                   help="after the real run: recompute and compare with the stored results (no new access record, no files written)")
     args = ap.parse_args()
     rng = np.random.default_rng(SEED)
 
@@ -222,6 +232,37 @@ def main():
         n = report(res, P, h0, out_dir / "results.md", out_dir / "growth.png", header)
         (out_dir / "results.json").write_text(json.dumps(strip(res), indent=1, default=float))
         print(f"Dry run complete: {n} of {N_COMBOS} pass on the stand-in window. Output in {out_dir}")
+        return
+
+    if args.verify:
+        stored_path = ROOT / "reports" / "holdout" / "results.json"
+        assert (ROOT / "reports" / "holdout" / "ACCESS.json").exists(), "nothing to verify: the holdout has not been run"
+        P = load_full_panel(RAW, opening_holdout=True)
+        h0 = int(np.searchsorted(P.dates, pd.Timestamp("2021-01-01"))) - 1
+        fresh = json.loads(json.dumps(strip(evaluate(P, h0, rng)), default=float))
+        stored = json.loads(stored_path.read_text())
+        diffs = []
+
+        def cmp(a, b, path=""):
+            if isinstance(a, dict):
+                for k in set(a) | set(b):
+                    cmp(a.get(k), b.get(k), f"{path}/{k}")
+            elif isinstance(a, list) or isinstance(b, list):
+                if not (isinstance(a, list) and isinstance(b, list)) or len(a) != len(b):
+                    diffs.append((path, f"list length {len(a) if isinstance(a, list) else a}",
+                                  f"list length {len(b) if isinstance(b, list) else b}"))
+                    return
+                for i, (x, y) in enumerate(zip(a, b)):
+                    cmp(x, y, f"{path}[{i}]")
+            elif isinstance(a, float) and isinstance(b, float):
+                if not (np.isclose(a, b, rtol=1e-12, atol=1e-12) or (np.isnan(a) and np.isnan(b))):
+                    diffs.append((path, a, b))
+            elif a != b:
+                diffs.append((path, a, b))
+
+        cmp(fresh, stored)
+        print("VERIFIED: recomputed holdout results identical to stored results" if not diffs
+              else f"MISMATCH in {len(diffs)} values, first: {diffs[:3]}")
         return
 
     commit = preflight()

@@ -102,3 +102,16 @@ def criterion_3(regime_days: dict[str, int], regime_shortfall: dict[str, float])
 
 def criterion_4(full_sample_maxdd: float) -> bool:
     return bool(full_sample_maxdd >= LOSS_TOLERANCE)
+
+
+def holdout_slice(dates, start) -> slice:
+    """Holding intervals that lie wholly on or after `start`.
+
+    Interval t runs from the open of day t-1 to the open of day t. The first interval counted
+    begins at the open of the first trading day on or after `start`, i.e. t = i0 + 1.
+    (The registered stage-5 run used t = i0, which also counts the interval beginning at the
+    last open before `start`; see scripts/holdout_boundary_check.py.)
+    """
+    import pandas as pd
+    i0 = int(np.searchsorted(pd.DatetimeIndex(dates), pd.Timestamp(start)))
+    return slice(i0 + 1, None)
