@@ -1,0 +1,764 @@
+\documentclass{article}
+
+% Layout and typography from the NeurIPS style (neurips_2026.sty, kept locally).
+% [preprint] = non-anonymous, no line numbers; the first-page notice is removed below.
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+% remove the first-page conference/preprint notice
+\makeatletter
+\let\@notice\relax
+\makeatother
+
+% notation
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\SR}{\mathrm{SR}}
+\newcommand{\MDD}{\mathrm{MDD}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{assumption}{Assumption}
+
+\title{On the Merit of Moving-Average Crossover Rules Relative to Buy and Hold}
+
+\author{%
+  Deuel Lau\\
+  December 2026
+}
+
+\input{tables/design}
+\input{tables/data_summary}
+\input{tables/power}
+\input{tables/dev}
+\input{tables/holdout}
+\input{tables/robust}
+\input{tables/explore}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Published backtests often report that moving-average crossover rules outperform buy and hold, yet
+the rule reported is usually selected after the results are known. We therefore specified every
+rule, test and decision criterion before obtaining the data, evaluated \nVariantsAll{} simple (SMA)
+and exponential (EMA) crossover rules on \nAssets{} exchange-traded funds over a \devYears-year
+development period, and tested two pre-selected rules once on the subsequent \holdYears{} years.
+The rules showed no advantage: crossover signals did not predict subsequent returns, and the best of
+the \nVariantsAll{} rules performed no better than the best rule obtained by chance on simulated
+markets. None of the pre-selected rules satisfied the criteria fixed in advance. The rules did reduce
+losses during gradual market declines, but for individual funds this protection was no greater than
+that of spending the same length of time out of the market on randomly chosen days.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The ``golden cross'' is among the most widely cited signals in retail investing. It buys when a
+short moving average of the price rises above a long one and sells when it falls back below, and
+charts of long histories show it stepping aside from nearly every major bear market. An influential
+study found that simple moving-average rules applied to a century of US stock prices outperformed
+holding the index \citep{brock1992}. Part of this reputation is deserved. Slow rules do move to cash
+during prolonged declines, such as the fall in long-dated Treasuries in 2022, and the losses they
+avoid are real. Whether the timing of those exits adds anything beyond the time spent out of the
+market is less clear, and it is the question this study addresses: do moving-average crossover
+rules outperform buy and hold?
+
+The question cannot be settled by a backtest alone, because of \emph{data snooping}. When many rules
+are tested on the same history, the best of them appears profitable even if none has genuine
+predictive ability, so its backtest overstates its likely performance on new data. The effect is
+well documented. Correcting for the specification search behind Brock et al.'s rules,
+\citet{sullivan1999} found that the best rule's advantage did not persist in the decade following
+their sample, using the \emph{reality check} of \citet{white2000}, which compares the best rule with
+the best rule expected by chance. Two safeguards address the problem. \emph{Pre-registration}
+records the rules, tests and decision criteria before the data are examined. A \emph{holdout} is a
+final segment of data that is evaluated once, after all other analysis is complete, and used solely
+for the decision.
+
+This study applies both safeguards to \nVariantsAll{} simple and exponential crossover rules on
+\nAssets{}
+exchange-traded funds covering US equities, emerging-market equities, long-dated Treasuries, gold
+and
+broad commodities. The study (i) tests whether crossover signals predict subsequent returns, and
+whether the best rule outperforms the best of the same rules applied to simulated markets without
+timing information; (ii) tests whether selecting the best recent rule is effective in later years,
+using walk-forward selection and the \emph{probability of backtest overfitting} (the probability
+that the best rule in one half of the data ranks in the bottom half of the other); and (iii)
+evaluates two rules specified in advance, a single 50/200-day rule and an equal-weight
+\emph{ensemble} of all \nVariants{} rules, once on the holdout against four pre-registered criteria.
+
+The scope of the study is historical. It asks whether these rules, selected and evaluated without
+hindsight, would have merited a place in a portfolio over the sample period. It does not forecast
+returns or constitute investment advice. Each rule is evaluated as a long-or-cash position in a
+single fund, the form in which retail investors typically apply the golden cross. Trend following as
+deployed by institutional investors combines signals across many low-correlation markets, often with
+short positions, and this study does not evaluate that form.
+
+\section{Data}\label{sec:data}
+
+The data consist of daily prices for five funds and the 13-week US Treasury-bill yield, obtained
+from
+a public market-data provider and denominated in US dollars. The funds are SPY (US equities), EEM
+(emerging-market equities), TLT (US Treasuries with maturities above 20 years), GLD (gold) and DBC
+(a broad commodity index). Prices are adjusted for dividends and splits, so returns are total
+returns. The common history runs from \dataStart{}, when the youngest fund (DBC) begins trading, to
+\dataEnd{}. The first \warmup{} trading days serve only as a warm-up period, since an exponential
+average with a 200-day span requires approximately three times its span before its initial value
+ceases to influence it. Scoring therefore begins on \devStart{} for every rule. The
+\emph{development period} extends to \devEnd{} (\nDevDays{} trading days) and the \emph{holdout}
+from \holdStart{} to \holdEnd{} (\holdDays{} trading days). The data were checked for gaps, stale
+prices
+and inconsistent quotes. One probable vendor error, three repeated DBC closing prices in 2011, was
+retained because its effect on 50- and 200-day averages is negligible.
+
+Signals are computed from closing prices and trades are executed at the following day's open, so
+position returns are measured from one open to the next. A signal generated at the close of day $t$
+therefore earns no return before the open of day $t+1$, and every decision uses only information
+available at the time it is made. Cash earns the Treasury-bill rate, which averaged \cashDevMean\% a
+year over the development period and \cashHoldMean\% over the holdout.
+
+Table~\ref{tab:data} summarises buy-and-hold performance for each fund in the two periods, which
+differ markedly. The development period includes the 2008 financial crisis and an extended period of
+near-zero interest rates. The holdout includes the simultaneous decline in stocks and bonds in 2022
+and substantially higher cash yields. The data snapshot and its fingerprints are archived with the
+code.
+
+\begin{table}[htbp]
+  \caption{Buy and hold by fund and period: annualised volatility of daily open-to-open returns,
+  compound annual growth rate (CAGR) and maximum drawdown (Max DD), all in percent. Development is
+  \devStart{} to \devEnd{}; the holdout is as evaluated in Section~\ref{sec:holdout}.}
+  \label{tab:data}
+  \centering
+  \small
+  \dataTable
+\end{table}
+
+\section{Methodology}\label{sec:methods}
+
+\subsection{Rules and returns}
+Let $P_t$ denote the closing price on day $t$. The simple moving average over $N$ days is
+$\mathrm{SMA}_N(t)=\frac1N\sum_{i=0}^{N-1}P_{t-i}$, and the exponential moving average is
+$\mathrm{EMA}_N(t)=\alpha P_t+(1-\alpha)\mathrm{EMA}_N(t-1)$ with $\alpha=2/(N+1)$; for equal $N$
+the two have the same average lag. A rule with short window $s$ and long window $l>s$ is
+\emph{above} on day $t$ when its short average exceeds its long one by more than a relative
+tolerance of $10^{-10}$, so exact ties are treated as below. Its state $z_t\in\{0,1\}$ equals 1
+while above and 0 otherwise. Each rule begins in cash at the scoring start and enters only after its
+first crossover. The grid uses $s\in\{5,10,20,50\}$ and $l\in\{20,50,100,200\}$ with $s<l$, giving
+\nPairs{} pairs and \nVariants{} rules per fund across both averages, or \nVariantsAll{} in total.
+
+The position held from the open of day $t-1$ to the open of day $t$ is $w_t=z_{t-2}$, the state
+determined at the close two days earlier. With $r_t=O_t/O_{t-1}-1$ the open-to-open return of the
+fund and $c_t$ the daily cash rate, the rule's return is
+\[
+R_t = w_t r_t + (1-w_t)\,c_t - \kappa\,\lvert w_t-w_{t-1}\rvert ,
+\]
+where $\kappa=\costBps$ basis points is the cost per unit traded. The ensemble holds the average of
+the \nVariants{} rules' positions, so its $w_t$ is the fraction of rules that are long.
+
+Each rule is compared with buying and holding the same fund. The \emph{Sharpe-ratio difference} is
+$\SR(R)-\SR(r)$, where $\SR$ is the annualised mean of returns in excess of cash divided by their
+standard deviation. The \emph{drawdown reduction} is $1-\MDD(R)/\MDD(r)$, where $\MDD$ is the
+largest peak-to-trough decline, and the \emph{CAGR shortfall} is the buy-and-hold growth rate minus
+that of the rule.
+
+\subsection{Selection bias in the best rule}
+Each Sharpe-ratio difference is an estimate subject to sampling error. When many rules are compared,
+the largest estimate is biased upwards even if no rule has a genuine advantage.
+\begin{assumption}[no advantage]\label{as:null}
+The estimated Sharpe-ratio differences $D_1,\dots,D_k$ of $k$ rules are each normally distributed
+with mean zero and standard deviation $\varsigma$, with arbitrary dependence between them.
+\end{assumption}
+\begin{proposition}\label{prop:max}
+Under Assumption~\ref{as:null}, the expected largest estimate satisfies
+\[
+  \E\Bigl[\max_{i\le k} D_i\Bigr] \le \varsigma\sqrt{2\ln k},
+\]
+with near equality when the rules are independent and $k$ is large.
+\end{proposition}
+The proof is given in Appendix~\ref{app:proof}. For a rule whose returns have correlation $\rho$
+with buy and hold over $Y$ years, $\varsigma\approx\sqrt{2(1-\rho)/Y}$, following the standard error
+of an estimated Sharpe ratio \citep{lo2002}. With $\rho=\propRho$ (the average for a single
+crossover
+rule in our simulations) and \devYears{} development years, $\varsigma\approx \propSe$, and with
+$k=\propK$ rules the bound is $\propSe\times\propLog=\propBound$. A best rule with a Sharpe-ratio
+advantage of this size could therefore arise from the search alone. Because crossover rules are
+strongly correlated with one another, the expected maximum is lower than the bound, and we estimate
+it directly by simulation.
+
+\subsection{Null models, event study and selection}
+\paragraph{Null models.} A \emph{null model} is a simulated market without timing information. The
+\emph{stationary block bootstrap} \citep{politis1994} reconstructs a history from blocks of
+consecutive observed days, of random length with mean \nullBlock{} days, drawn at the same dates for
+all five funds. It preserves volatility clustering, heavy tails and the correlation between funds,
+and removes trends longer than approximately two weeks. \emph{Geometric Brownian motion} (GBM)
+generates independent normal log returns with each fund's mean, volatility and cross-correlation.
+Both models are calibrated on the development period. For each of \nNull{} histories per model, we
+apply all \nVariantsAll{} rules and record the best Sharpe-ratio difference, the comparison
+underlying the reality check \citep{white2000}. A rule is deemed significant only if it exceeds the
+95th percentile of this best-of-grid distribution under both models.
+
+\paragraph{Event study.} For each rule, we compare returns over the 5, 20 and 60 trading days
+following each upward crossover, measured from the next open, with returns over the same horizons
+from all days. Overlapping windows induce dependence between neighbouring observations, so
+$p$-values are obtained from a stationary block bootstrap with \nBoot{} resamples, and the
+\evTests{}
+tests are corrected for multiplicity using the Benjamini--Hochberg procedure at a false discovery
+rate of 10\% \citep{benjamini1995}.
+
+\paragraph{Selection.} \emph{Walk-forward} selection chooses, at the start of each calendar year,
+the rule with the highest Sharpe-ratio difference over the preceding \wfTrain{} years and holds it
+for that year. The probability of backtest overfitting (PBO) of \citet{bailey2017} divides the
+period into \pboBlocks{} blocks and, for each of the \pboSplits{} ways of selecting half of them,
+records the rank on the remaining half of the rule that performed best on the selected half. PBO is
+the proportion of splits in which that rule ranks in the bottom half.
+
+\subsection{Pre-selected rules and decision criteria}\label{sec:criteria}
+Two rules per fund were registered. The first is a fixed SMA 50/200 rule, chosen on the basis of
+convention and of S\&P 500 data from before 2006, which lie outside the study sample. The second is
+the \nVariants{}-rule ensemble, which involves no selection. Walk-forward selection, which performed
+poorly on the pre-2006 data, was retained as a research question only. A rule--fund combination
+proceeded to the holdout only if its maximum drawdown over the development period was smaller than
+that of buy and hold, and is approved only if all four of the following criteria hold on the
+holdout, after costs:
+\begin{enumerate}
+  \item \textbf{Performance or protection.} Either (a) a 90\% confidence interval for the
+  Sharpe-ratio difference lies entirely above zero, or (b) the drawdown reduction is at least
+  \ddMin\%, the CAGR shortfall is at most \cagrMax{} percentage points a year, and the drawdown
+  reduction exceeds that of a \emph{matched random} rule, with the same trades and holding periods
+  placed on random dates, in more than \randThreshold\% of \nRandom{} draws.
+  \item \textbf{Stability.} For the fixed rule, at least two of its three nearest neighbours (SMA
+  20/200, SMA 50/100, EMA 50/200) satisfy criterion 1 in direction (a positive Sharpe-ratio
+  difference or a drawdown reduction of at least \ddMin\%); for the ensemble, both its SMA and EMA
+  halves do so.
+  \item \textbf{Regimes.} In no market regime with at least \regimeDays{} holdout days does the rule
+  underperform buy and hold by more than \regimeMax{} percentage points a year. Regimes combine the
+  sign of the trailing one-year return with whether volatility exceeds its long-run median.
+  \item \textbf{Loss tolerance.} The maximum drawdown from the scoring start to the end of the data
+  does not exceed \lossMax\%.
+\end{enumerate}
+With \nCombos{} combinations tested, both thresholds in criterion 1 are Bonferroni-adjusted. The
+lower bound of the interval is its \lowerQ{}th percentile, estimated by a paired block bootstrap
+with \nBoot{} resamples and mean block length \ciBlock{} days, and the random-timing threshold is
+the \randThreshold{}th percentile. A power analysis conducted before the study data were obtained
+showed that, over a holdout of this length, criterion 1(a) would detect a true Sharpe-ratio
+advantage
+of 0.4 in \powSingleFour\% of cases for a single rule and \powEnsFour\% for the ensemble. A failure
+of criterion 1(a) is therefore weak evidence in either direction, and criterion 1(b) was expected to
+be the more realistic route to approval.
+
+\section{Development-period analysis}\label{sec:dev}
+
+\subsection{Design}
+All elements of Section~\ref{sec:methods} were recorded in a protocol and pre-registration, which
+were
+frozen with cryptographic fingerprints before obtaining the study data.
+The development analysis was run once, on data truncated at \devEnd{} by a loader that rejects any
+later date. The registration recorded seven expectations: (a) most rules will fail to exceed the
+best-of-grid null; (b) walk-forward selection will underperform buy and hold and change its choice
+frequently; (c) the ensemble will reduce drawdowns materially at a small cost in growth; (d) any
+advantage will be concentrated in trending regimes and outside single equity indices; (e) interest
+earned while out of the market will account for a material share of any advantage in 2022--2025;
+(f) the fixed SMA 50/200 rule will trade infrequently, leaving wide uncertainty; and (g)
+exponential rules will exit crashes earlier and generate more whipsaws.
+
+\subsection{Results}
+Crossover signals did not predict subsequent returns. Of the \evTests{} event tests (five funds,
+\nVariants{} rules and three horizons), \evRaw{} had a raw $p$-value below 0.05, close to the
+\evExpected{} expected by chance, and \evBH{} remained significant after the false-discovery-rate
+correction. The average excess return following a crossover was small, at \evExcessFive,
+\evExcessTwenty{} and \evExcessSixty{} percent over 5, 20 and 60 days. The registered null for the
+best event-level effect yields the same conclusion: the best observed effect ranked at the
+\evNullPctFive{}, \evNullPctTwenty{} and \evNullPctSixty{} percentiles of its null distribution
+at
+the three horizons, below the 95th in each case. A crossover signal therefore conveyed no reliable
+information about returns over the following weeks.
+
+The best rule performed no better than chance, consistent with expectation (a).
+Figure~\ref{fig:hero} compares the best observed rule for each fund, and across all
+\nVariantsAll{} rules, with the 95th percentiles of the two null distributions. The best rule
+overall, \nullBestVariant{}, had a Sharpe-ratio difference of \nullBest. This lies at the
+\nullBootPct{} percentile of the block-bootstrap null, whose 95th percentile is
+\nullBootNinetyFive, and at the \nullGbmPct{} percentile of the GBM null, whose 95th percentile is
+\nullGbmNinetyFive. The GBM null is easier to exceed because it lacks volatility clustering, the
+periods in which trend-following rules move to cash; the bootstrap null retains these periods and is
+therefore the decisive test. With bootstrap blocks of 5 and 20 days, the best rule ranked at the
+\nullBlockFivePct{} and \nullBlockTwentyPct{} percentiles. A search over \nVariantsAll{} rules in
+markets without timing information routinely produced a result of this magnitude, which is the
+selection effect described by Proposition~\ref{prop:max}. The best backtest was a product of the
+search.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/hero_null.pdf}
+  \caption{Best rule relative to chance, development period. For each fund (\nVariants{} rules) and
+  for all \nVariantsAll{} rules together, the dot is the best observed Sharpe-ratio difference
+  against buy and hold, and the ticks are the 95th percentiles of the best-of-grid distribution in
+  \nNull{} block-bootstrap (grey, with shaded bar) and GBM (green) histories without timing
+  information. A rule is significant only if its dot lies to the right of both ticks.}
+  \label{fig:hero}
+\end{figure}
+
+Selecting the best recent rule was also ineffective, consistent with expectation (b). Walk-forward
+selection, evaluated over 2014 to 2020, underperformed buy and hold on \wfTrailing{} of the five
+funds and changed between \wfPicksMin{} and \wfPicksMax{} different rules in \wfYears{} years
+(Table~\ref{tab:dev}). PBO ranged from \pboMin{} to \pboMax{} by fund and was \pboAll{} across all
+\nVariantsAll{} rules, so the rule that performed best on one half of the data was as likely as not
+to rank in the bottom half of the other. A rule's past performance was therefore an unreliable guide
+to its subsequent ranking.
+
+\begin{table}[htbp]
+  \caption{Development period by fund: the best rule and its Sharpe-ratio difference against buy and
+  hold, the 95th percentile of the block-bootstrap best-of-grid null for that fund's \nVariants{}
+  rules, and the best rule's percentile within it; walk-forward selection's out-of-sample
+  Sharpe-ratio difference (2014--2020) and number of distinct selections; and the probability of
+  backtest overfitting (PBO).}
+  \label{tab:dev}
+  \centering
+  \small
+  \devTable
+\end{table}
+
+Expectation (g) was only partly supported. Exponential rules generated more losing round trips
+closed within ten days on all \whipEmaMore{} funds (\whipEma{} against \whipSma), but in only
+\crashEmaEarlier{} of \crashEpisodes{} crash episodes did most of them exit before their simple
+counterparts. Their faster response to prices thus increased trading noise without improving
+protection. Expectation (d) was likewise only partly supported: rules lost most in volatile regimes
+and gained in calm downtrends, chiefly in DBC and EEM. The fixed 50/200 rule provided no protection
+in the rapid 2020 crash. On SPY it was still fully invested when the market reached its low on 23
+March 2020 and incurred the full drawdown of
+\covidFixed\%, indicating that a 200-day average responds too slowly to a decline lasting a few
+weeks. Because interest rates were close to zero, cash interest changed Sharpe-ratio differences by
+at most \cashEffectMax{} in the development period, so expectation (e) could not be tested there.
+
+All \screenPass{} rule--fund combinations passed the development screen, and the ensemble reduced
+drawdowns by \ensDdMin--\ensDdMax\%, consistent with expectation (c) (Table~\ref{tab:cand}). These
+figures are favourably affected by the start date. Scoring began in June 2008, during the crisis,
+and every rule started in cash, so all rules avoided most of 2008 while buy and hold on SPY incurred
+a drawdown of \spyBhDdDev\% (Figure~\ref{fig:dev}). If scoring starts one year later, the fixed
+rule's drawdown reduction on SPY falls from \spyFixedDd\% to \spyFixedDdShift\% and the ensemble's
+from \spyEnsDd\% to \spyEnsDdShift\%, and \screenFailShift{} of the five fixed-rule combinations
+would fail the screen. The artefact was an unintended consequence of the registered initialisation
+rule. The \warmup-day warm-up gives every average a settled value by the scoring start, yet each rule
+still waits in cash for its first crossover; because the registration was frozen, the rule was
+applied as written. The rules of Section~\ref{sec:mt} instead take their current position from the
+first scored day. The holdout is unaffected by this artefact, because every position there continues
+from the development history.
+
+\begin{table}[htbp]
+  \caption{Pre-selected rules over the development period: Sharpe-ratio difference against buy and
+  hold, drawdown reduction, CAGR shortfall in percentage points, average fraction invested, and the
+  development screen (smaller maximum drawdown than buy and hold). Drawdown figures are favourably
+  affected by the June 2008 start.}
+  \label{tab:cand}
+  \centering
+  \small
+  \candTable
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/dev_growth.pdf}
+  \caption{Growth of \$1 over the development period for buy and hold (dashed), the fixed SMA 50/200
+  rule (blue) and the ensemble (orange), after costs and with cash earning the Treasury-bill rate.
+  Both rules remain flat through 2008 while buy and hold declines; this is the start-date artefact.}
+  \label{fig:dev}
+\end{figure}
+
+\section{Holdout evaluation}\label{sec:holdout}
+
+\subsection{Design}
+The holdout was evaluated once, after the development results, the evaluation code and a rehearsal
+on
+development data had been committed and published. An access record was written before any holdout
+data were read, and the evaluation code rejects a second evaluation. All \nCombos{} combinations
+were assessed against the four criteria of Section~\ref{sec:methods}, with positions continuing from
+the development history. In light of the power analysis, the registration anticipated that criterion
+1(a) would fail for most combinations even if a modest advantage existed, and that the ensemble's
+drawdown reduction, route 1(b), offered the most likely path to approval.
+
+\subsection{Results}
+None of the pre-selected rules satisfied the criteria: \holdApproved{} of \nCombos{} combinations
+met
+all four, so the registered decision is not to trade (Table~\ref{tab:hold}). No combination met
+criterion 1. The highest Bonferroni-adjusted lower bound for the Sharpe-ratio difference was
+\holdLowerMax{}, and the highest unadjusted bound was \holdLowerUnadjMax{}, so no combination
+established an advantage over buy and hold. The fixed rule entered the market between
+\fixedEntriesMin{} and \fixedEntriesMax{} times per fund over \holdYears{} years, with lower bounds
+from \fixedLowerMin{} to \fixedLowerMax{}; as anticipated in expectation (f), this is too few trades
+for a reliable assessment. On a risk-adjusted basis, the holdout provides no grounds for preferring
+a
+crossover rule to buy and hold. The verdict rests on near-zero point estimates as well as on the
+strictness of the criteria: the unadjusted Sharpe-ratio differences ranged from \holdSrMin{} to
+\holdSrMax{} across the \nCombos{} combinations and were \holdSrSpyFixed{} and \holdSrSpyEns{} for
+the two SPY candidates.
+
+The rules reduced losses during gradual declines, by a margin that random timing came close to
+matching. TLT during the 2022 bond decline illustrates this most clearly. Buy and hold incurred a
+maximum drawdown of \tltBhDd\% and a growth rate of \tltBhCagr\% a year, compared with \tltDd\% and
+\tltCagr\% for the fixed 50/200 rule (Figure~\ref{fig:holdout}). A rule out of the market for the
+same total time on random dates performed almost as well in this persistent decline: the observed
+rule exceeded \tltRand\% of random draws, below the required \randThreshold\%. In one regime its
+return relative to buy and hold was \tltRegime{} percentage points a year, which also violated
+criterion 3. During a prolonged and steady decline, any rule that spends substantial time out of the
+market avoids much of the loss, so the protection observed provides little evidence about the
+crossover signal itself. Time out of the market did most of the work.
+
+The two equity ensembles came closest to approval, and both fell short of the random-timing
+threshold. The EEM ensemble reduced drawdowns by \eemEnsDd\% at a cost of \eemEnsShort{} percentage
+points of growth and exceeded \eemEnsRand\% of random draws, marginally below the \randThreshold\%
+threshold; it also violated criteria 3 and 4. The SPY ensemble exceeded \spyEnsRand\% of random
+draws, likewise marginally below the threshold, and gave up \spyEnsShort{} percentage points of
+growth a year, above the \cagrMax-point limit. These two results are the strongest indication of
+timing value in the study, and the margin fixed in advance excluded both.
+
+\begin{table}[htbp]
+  \caption{Holdout results for each rule--fund combination: Sharpe-ratio difference against buy and
+  hold and its Bonferroni-adjusted lower bound; drawdown reduction (\%); CAGR shortfall (percentage
+  points); proportion of matched random-timing rules with a smaller drawdown reduction (\%); and
+  whether criteria 1--4 hold (\checkmark). A combination is approved only if all four hold.}
+  \label{tab:hold}
+  \centering
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \holdTable
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/holdout_growth.pdf}
+  \caption{Growth of \$1 over the holdout for buy and hold (dashed), the fixed SMA 50/200 rule
+  (blue) and the ensemble (orange), after costs and with cash earning the Treasury-bill rate. Flat
+  segments of the fixed rule correspond to periods in cash.}
+  \label{fig:holdout}
+\end{figure}
+
+The remaining criteria were seldom met: stability in \holdCTwo{} combinations, the regime limit in
+\holdCThree{} and the loss limit in \holdCFour. The loss limit was largely determined in advance,
+because it also covers the development period. Once the development results were available, only
+\cFourFeasible{} combinations, the SPY and TLT ensembles, could still satisfy it.
+
+Expectation (e) could be assessed only on the holdout, where cash yielded \cashHoldMean\% a year on
+average. Re-running the candidates after the decision with cash earning nothing supports it.
+Removing interest reduced the Sharpe-ratio differences by \cashDropMin{} to \cashDropMax{}, and the
+number of positive differences fell from \cashPos{} to \cashPosNo. The fixed rule on TLT, which
+spent much of the 2022 bond decline in cash, moved from \cashTltFixed{} to \cashTltFixedNo, so
+interest earned in cash accounted for all of its advantage. During the holdout, part of what a
+crossover rule appeared to earn was therefore the Treasury-bill rate.
+
+\subsection{Checks of the evaluation}\label{sec:checks}
+
+Three checks carried out after the decision leave it unchanged. First, an independent re-implementation of part of the evaluation revealed that the holdout
+window included one additional interval, beginning at the open on the last trading day of 2020.
+Using the intended window changed \boundaryChanged{} of the \boundaryCriteria{} criterion outcomes
+(four criteria for each of \nCombos{} combinations) and none of the \nCombos{} decisions. Second,
+the registration required a choice between fixed-fraction and volatility-targeted position sizing on
+development data, and that choice was omitted before the holdout. Applying the registered rule
+afterwards selects volatility targeting (average Sharpe-ratio difference \sizeVol{} against
+\sizeFixed), and re-evaluating the holdout with it approves \sizingApprovedReg{} of \nCombos{}
+combinations under both windows. The strongest case, the GLD ensemble with a Sharpe-ratio difference
+of \gldVtSharpe{}, violates the loss limit at \gldVtDd\%. Third, walk-forward selection continued
+through the holdout underperformed buy and hold on \wfHoldTrailing{} of the five funds. The decision
+is therefore unchanged under every variant of the evaluation.
+
+\section{Supporting analyses}\label{sec:support}
+
+Section~\ref{sec:robust} reports the robustness checks registered in advance. The analyses of
+Sections~\ref{sec:mt}--\ref{sec:rotation} were added after the decision and cannot change it. They
+check whether the conclusion depends on the particular tests, rules and period.
+
+\subsection{Registered robustness checks}\label{sec:robust}
+
+The registered robustness checks on development data also leave the conclusion unchanged
+(Table~\ref{tab:rob}). Costs of 10 basis points reduce Sharpe-ratio differences by at most
+\tenBpsMaxDrop, and costs of 20 basis points by somewhat more. Removing interest on cash has little
+effect at development-period rates. Weekly decisions, with windows converted from days to weeks,
+keep the pre-selected rules within \weekMaxGap{} of their daily Sharpe-ratio differences, and
+\weekWeekly{} of \nVariantsAll{} weekly rules outperform buy and hold, compared with \weekDaily{}
+daily. The fixed rule turns over \turnFixedMin--\turnFixedMax{} times its allocation a year and the
+ensemble \turnEnsMin--\turnEnsMax{} times. Only the start date affects the results materially,
+through the artefact described in Section~\ref{sec:dev}.
+
+\begin{table}[htbp]
+  \caption{Development-period robustness of the pre-selected rules: Sharpe-ratio difference against
+  buy and hold in the base case (5 bps, cash earns Treasury bills), at 20 bps, without interest on
+  cash, with the start shifted one year later, and with weekly decisions; and the drawdown reduction
+  (\%) with the later start.}
+  \label{tab:rob}
+  \centering
+  \small
+  \robTable
+\end{table}
+
+\subsection{Multiple-testing corrections}\label{sec:mt}
+
+No multiple-testing correction identifies a rule that outperforms buy and hold. These analyses
+cover the \nVariants{} crossover rules of the grid and two further rules: a
+\emph{monthly} rule, which at each month's last close holds the fund if its price exceeds its 200-day
+simple average and trades at the next open, and a \emph{daily 250-day} rule, which holds the fund
+while its price exceeds its 250-day simple average. This gives 28 rules per fund. Unlike the
+registered rules, each takes its current position from the first scored day, so none waits for a
+fresh crossover.
+
+The formal tests agree with the best-of-grid null: no
+rule outperformed buy and hold once the number of rules tried is taken into account
+(Table~\ref{tab:mt}). The \emph{deflated Sharpe ratio} \citep{bailey2014} gives the probability
+that a rule's true advantage is positive after allowing for the number of rules tried, the length of
+the sample and the skewness and kurtosis of returns. The stepdown procedure of
+\citet{romano2005} adjusts each rule's $p$-value for the whole family. The reality check
+\citep{white2000} and the test of superior predictive ability (SPA) of \citet{hansen2005} test
+whether any rule in the family outperforms buy and hold. We applied these tests to the 140
+rule--fund combinations of the development period and to the 28 rules on the S\&P 500 index from
+1960 to 2005. Across these two families the reality-check and SPA
+$p$-values ranged from \mtPMin{} to \mtPMax, and no rule passed either the stepdown test at the 5\%
+level or a deflated Sharpe ratio of 0.95. The best of the 140 combinations had a deflated Sharpe
+ratio of \mtBestDsr, and none of the five rules examined individually in Section~\ref{sec:context}
+(the monthly and daily 250-day rules and the SMA 50/200, 20/200 and 50/100 crossovers) exceeded \mtNamedDsrMax{} on any fund.
+Purging and embargoing the PBO splits, which remove days adjacent to the evaluation blocks from the
+selection blocks, left PBO between \mtPboDevMin{} and \mtPboDevMax{} for the 140 combinations in the development
+period. Over
+1960--2005, PBO was lower, at \mtPboSpxMin--\mtPboSpxMax, which indicates that rankings were more
+stable over those decades; even so, the most consistent rules did not outperform buy and hold. The
+conclusion therefore does not depend on the choice of multiple-testing method.
+
+\begin{table}[htbp]
+  \caption{Multiple-testing corrections. RC and SPA: $p$-values of the reality check
+  and the SPA test for the hypothesis that no rule outperforms buy and hold. Rules passing: number
+  with a Romano--Wolf adjusted $p$-value below 0.05 (RW) and with a deflated Sharpe ratio above 0.95
+  (DSR). Best rule: the rule with the largest Sharpe-ratio difference. PBO with embargoes of 0, 20 and
+  63 days.}
+  \label{tab:mt}
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \mtTable
+\end{table}
+
+\subsection{Plateaus}\label{sec:plateau}
+
+No region of good rules recurs across funds. A rule with genuine timing ability should perform well
+across a broad region
+of neighbouring window lengths, and that region should recur across funds. Figure~\ref{fig:grid}
+shows the development-period Sharpe-ratio difference for every pair of windows. The number of
+positive rules ranged from \gridPosMin{} to \gridPosMax{} of \nVariants{} by fund, the best pair
+differed for each of the five funds, and the average correlation of the grid between two funds was
+\gridCorrMean. DBC is the one broad plateau, and it reflects a single prolonged decline in commodity
+prices during the period: the DBC ensemble, which averages that plateau, had a Sharpe-ratio
+difference of \dbcEnsDev{} in development and \dbcEnsHold{} in the holdout. Averaging across a
+plateau therefore removes the selection of a single pair, yet it offers no protection when the
+plateau itself is specific to one period.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/grid_heatmap.pdf}
+  \caption{Development-period Sharpe-ratio difference against buy and hold for each pair of short
+  and long windows, by fund, for simple (top) and exponential (bottom) averages. Blue cells
+  outperform buy and hold and red cells underperform it.}
+  \label{fig:grid}
+\end{figure}
+
+\subsection{Representativeness of the holdout}\label{sec:context}
+
+For US equities, the holdout was an ordinary period for these rules. The holdout is one period of
+\holdYears{} years, so
+its result contains sampling noise, and an unfavourable period could conceal a genuine advantage. To
+assess this, we computed each rule's Sharpe-ratio difference in all \ctxWindows{} windows of
+\ctxWindowDays{} trading days, the length of the holdout, in the S\&P 500 index from 1960 to 2005,
+and located the holdout result on SPY within that distribution (Figure~\ref{fig:context}a). The
+same index informed the choice of the pre-selected rules (Section~\ref{sec:criteria}), so it is not
+wholly independent of the study design. The
+holdout results lay between the \ctxPctMin{} and \ctxPctMax{} percentiles, and the fixed SMA 50/200
+rule lay at the \ctxFixedPct{}; the drawdown reductions lay between the \ctxDdPctMin{} and
+\ctxDdPctMax{} percentiles. Only the monthly rule, at the \ctxMonthlyPct{} percentile, experienced
+a notably unfavourable period. The estimates for each period also overlap
+(Figure~\ref{fig:context}b). Over the full 46 years of the index, the five rules' Sharpe-ratio
+differences ranged from \ctxLongMin{} to \ctxLongMax, and the upper ends of their 90\% intervals
+from \ctxUpperMin{} to \ctxUpperMax. Because the index excludes dividends, which buy and hold would
+have earned, these bounds favour the rules. For US equities, the holdout was thus a typical period
+for these rules, and the long history limits any advantage they may have to roughly 0.3 or less.
+The comparison is confined to SPY: the study data contain no comparably long history for EEM, TLT,
+GLD or DBC, so the representativeness of the holdout for those funds remains unassessed.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/holdout_context.pdf}
+  \caption{Representativeness of the holdout. (a) Sharpe-ratio difference against buy
+  and hold in each window of the holdout's length in the S\&P 500 index, 1960--2005 (grey dots; bar:
+  10th to 90th percentile; tick: median), and on SPY in the holdout (orange); the label gives the
+  holdout's percentile. (b) Sharpe-ratio difference with 90\% block-bootstrap interval for the full
+  1960--2005 index, SPY in the development period and SPY in the holdout. The index excludes
+  dividends.}
+  \label{fig:context}
+\end{figure}
+
+\subsection{A correlation-preserving random-timing benchmark}\label{sec:rotation}
+
+A benchmark that preserves the correlation between rules leaves the decision unchanged. The
+registered random-timing benchmark has two weaknesses that bear on the holdout verdict. The fixed
+rule on SPY admitted only \spyFixedShuffles{} distinct arrangements, so the threshold of
+\randThreshold\% was out of reach. Shuffling the ensemble's \nVariants{} member rules independently
+produces a random counterpart that is smoother than the real ensemble, whose members tend to enter and
+exit together, and a smoother path suffers smaller drawdowns. We therefore rotated each candidate's
+own weight series over the holdout circularly by every offset from 63 days to the length of the
+holdout less 63 days, \rotN{} rotations in all. This benchmark keeps the correlation between members,
+the distribution of the weight and the number of trades, and moves only the timing. The weakness of
+the registered benchmark is confirmed: the GLD ensemble's percentile rose from \rotGldEnsReg\% to
+\rotGldEns\%, and the fixed rule on SPY reached \rotSpyFixed\%. \rotAboveNinetyFive{} candidates
+exceeded 95\% of rotations and \rotAbove{} exceeded the registered threshold: the SPY ensemble, at
+\rotSpyEns\%. It would nonetheless fail criterion 1(b), because it gave up \rotSpyEnsShort{}
+percentage points of growth a year against a limit of \cagrMax, and it also failed criteria 2 and 3.
+The DBC ensemble remained near the bottom, at \rotDbcEns\%, because it enlarged the drawdown. The
+decision is therefore unchanged under a benchmark that preserves the correlation between rules,
+although the SPY ensemble's protection appears stronger than the registered benchmark indicated.
+
+\section{Limitations}\label{sec:limits}
+
+\paragraph{Limited statistical power.} Over \holdYears{} years, criterion 1(a) would detect a
+true Sharpe-ratio advantage of 0.4 in only \powSingleFour--\powEnsFour\% of cases. Over windows of
+the same length in 1960--2005, the fixed rule's Sharpe-ratio difference ranged from \ctxFixedLo{}
+to \ctxFixedHi{} between the 10th and 90th percentiles. A small genuine advantage could therefore
+remain undetected in the holdout, and the bound on any advantage rests on the longer history of
+Section~\ref{sec:context}.
+
+\paragraph{Uneven random-timing benchmark.} The fixed rule on SPY admitted only
+\spyFixedShuffles{} distinct random arrangements, so its percentile could not exceed
+\spyFixedRandMax{} and route 1(b) was unattainable. The ensemble's members are shuffled
+separately, which makes its random counterpart smoother than the actual ensemble; the random
+counterpart outperformed it on \ensBeatenByRandom. Section~\ref{sec:rotation} reports a
+correlation-preserving alternative, under which the decision is unchanged.
+
+\paragraph{Limited breadth.} Five funds in four asset classes are far fewer than the 58 futures
+markets on which time-series momentum was established \citep{moskowitz2012}, and two of them are
+equity funds. The conclusions concern single-fund rules on these markets and do not address
+diversified trend-following programmes.
+
+\paragraph{Few independent crashes.} The 2008, 2020 and 2022 episodes account for most of the
+protection measured, and SPY and EEM are strongly correlated. Estimates of protection are
+therefore imprecise; the conclusion about risk-adjusted return does not depend on them.
+
+\paragraph{Limited prior exposure to the holdout.} Before the evaluation, the data-quality
+checks displayed the holdout's final date, two large daily moves and the peak cash rate; interest-rate
+series extending to 2026 were stored for an exploratory analysis; and the author was aware of the
+broad market history of the period. No strategy result was computed on holdout data before the
+evaluation, and no rule was changed.
+
+\paragraph{Partly local evidence of ordering.} A third-party record shows that the rules were
+published before the holdout results. That the registration preceded the download of the study
+data rests on local file times and records.
+
+\paragraph{Simplified costs and data.} Costs are a flat \costBps{} basis points, without
+minimum commissions, currency conversion or taxes. Prices come from a free provider whose adjusted series
+may be revised. The Treasury-bill yield approximates the return on cash: a Treasury-bill fund
+returned \bilAnn\% a year over the development period, against \irxAnn\% for the yield. Higher
+costs would widen the gap with buy and hold, so the simplification favours the rules.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Moving-average crossover rules did not outperform buy and hold on these five funds once the search
+over rules was taken into account and the rules were evaluated on data not used in their selection.
+Their signals did not predict returns, the best of \nVariantsAll{} rules performed no better than
+chance, and none of the pre-selected rules satisfied the holdout criteria. The one persistent effect
+is mechanical: a slow rule moves to cash during prolonged declines and reduces losses at a cost in
+growth, and for individual funds this protection was no greater than that of random timing with the
+same time out of the market. Formal multiple-testing corrections, the grid of window lengths and the
+1960--2005 index support this conclusion, and for US equities the holdout was a typical period.
+
+The broader lesson concerns method. A backtest that selects its rule after the results are known
+will usually show an advantage, and specifying the rule, the test and the decision in advance is
+what makes the result credible. Whether slow rules held across many asset classes protect better
+than random timing in broad declines is a question for a pre-registered test on independent data.
+A backtest chooses its rule after the fact; a credible test chooses it before.
+
+\begin{thebibliography}{11}
+
+\bibitem[{Bailey et~al.(2017)}]{bailey2017}
+D.~H. Bailey, J.~M. Borwein, M.~L\'opez de~Prado, and Q.~J. Zhu.
+\newblock The probability of backtest overfitting.
+\newblock \emph{Journal of Computational Finance}, 20(4):39--69, 2017.
+
+\bibitem[{Bailey and L\'opez de~Prado(2014)}]{bailey2014}
+D.~H. Bailey and M.~L\'opez de~Prado.
+\newblock The deflated {S}harpe ratio: correcting for selection bias, backtest overfitting, and
+  non-normality.
+\newblock \emph{The Journal of Portfolio Management}, 40(5):94--107, 2014.
+
+\bibitem[{Benjamini and Hochberg(1995)}]{benjamini1995}
+Y.~Benjamini and Y.~Hochberg.
+\newblock Controlling the false discovery rate: a practical and powerful approach to multiple
+  testing.
+\newblock \emph{Journal of the Royal Statistical Society: Series B}, 57(1):289--300, 1995.
+
+\bibitem[{Brock et~al.(1992)}]{brock1992}
+W.~Brock, J.~Lakonishok, and B.~LeBaron.
+\newblock Simple technical trading rules and the stochastic properties of stock returns.
+\newblock \emph{The Journal of Finance}, 47(5):1731--1764, 1992.
+
+\bibitem[{Hansen(2005)}]{hansen2005}
+P.~R. Hansen.
+\newblock A test for superior predictive ability.
+\newblock \emph{Journal of Business \& Economic Statistics}, 23(4):365--380, 2005.
+
+\bibitem[{Lo(2002)}]{lo2002}
+A.~W. Lo.
+\newblock The statistics of {S}harpe ratios.
+\newblock \emph{Financial Analysts Journal}, 58(4):36--52, 2002.
+
+\bibitem[{Moskowitz et~al.(2012)}]{moskowitz2012}
+T.~J. Moskowitz, Y.~H. Ooi, and L.~H. Pedersen.
+\newblock Time series momentum.
+\newblock \emph{Journal of Financial Economics}, 104(2):228--250, 2012.
+
+\bibitem[{Politis and Romano(1994)}]{politis1994}
+D.~N. Politis and J.~P. Romano.
+\newblock The stationary bootstrap.
+\newblock \emph{Journal of the American Statistical Association}, 89(428):1303--1313, 1994.
+
+\bibitem[{Romano and Wolf(2005)}]{romano2005}
+J.~P. Romano and M.~Wolf.
+\newblock Stepwise multiple testing as formalized data snooping.
+\newblock \emph{Econometrica}, 73(4):1237--1282, 2005.
+
+\bibitem[{Sullivan et~al.(1999)}]{sullivan1999}
+R.~Sullivan, A.~Timmermann, and H.~White.
+\newblock Data-snooping, technical trading rule performance, and the bootstrap.
+\newblock \emph{The Journal of Finance}, 54(5):1647--1691, 1999.
+
+\bibitem[{White(2000)}]{white2000}
+H.~White.
+\newblock A reality check for data snooping.
+\newblock \emph{Econometrica}, 68(5):1097--1126, 2000.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Proof of Proposition~\ref{prop:max}}\label{app:proof}
+Let $M=\max_{i\le k}D_i$ and $\lambda>0$. Because $x\mapsto e^{\lambda x}$ is convex and increasing,
+Jensen's inequality and $e^{\lambda M}\le\sum_i e^{\lambda D_i}$ give
+\[
+e^{\lambda\E[M]}\le\E\bigl[e^{\lambda M}\bigr]\le\sum_{i=1}^{k}\E\bigl[e^{\lambda D_i}\bigr]
+=k\,e^{\lambda^2\varsigma^2/2},
+\]
+using the normal moment-generating function of each $D_i$. Only the marginal distributions enter,
+so the inequality holds for any dependence between the $D_i$. Taking logarithms,
+$\E[M]\le\ln k/\lambda+\lambda\varsigma^2/2$, which is minimised at
+$\lambda=\sqrt{2\ln k}/\varsigma$, where it equals $\varsigma\sqrt{2\ln k}$. For independent normal
+variables the ratio of $\E[M]$ to this bound tends to one as $k$ grows, a standard result in extreme
+value theory.
+
+For the approximation to $\varsigma$, the Sharpe ratio estimated from $Y$ years of returns has a
+standard error of approximately $1/\sqrt{Y}$ when the true ratio is small. The difference of two
+such estimates with correlation $\rho$ has variance approximately $(1+1-2\rho)/Y=2(1-\rho)/Y$.
+
+\end{document}
