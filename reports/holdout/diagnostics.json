@@ -1,0 +1,142 @@
+{
+ "SPY": {
+  "Fixed SMA 50/200": {
+   "dd_reduction": 0.24802547350955806,
+   "sharpe_diff": 0.008878722020504326,
+   "cagr_shortfall": 0.014628178854257046,
+   "registered_random_pct": 0.7565,
+   "rotation_pct": 0.946980854197349,
+   "rotation_p": 0.05371596762325239,
+   "rotation_median": 0.0,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.028138225520436322,
+   "nocash_cagr_shortfall": 0.020374315474209537,
+   "invested": 0.8206338503034389
+  },
+  "Ensemble": {
+   "dd_reduction": 0.330540469100421,
+   "sharpe_diff": -0.0027163670898794345,
+   "cagr_shortfall": 0.035921754341974976,
+   "registered_random_pct": 0.9945,
+   "rotation_pct": 0.9977908689248896,
+   "rotation_p": 0.0029433406916850625,
+   "rotation_median": 0.12621299893295507,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.06733009497651787,
+   "nocash_cagr_shortfall": 0.04338089809758561,
+   "invested": 0.7726282483531304
+  }
+ },
+ "EEM": {
+  "Fixed SMA 50/200": {
+   "dd_reduction": 0.4548223350968694,
+   "sharpe_diff": 0.08437635571790511,
+   "cagr_shortfall": -0.016572674199475834,
+   "registered_random_pct": 0.805,
+   "rotation_pct": 0.975699558173785,
+   "rotation_p": 0.025018395879323033,
+   "rotation_median": 0.1079491545059692,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": 0.0458097116923514,
+   "nocash_cagr_shortfall": -0.009841431598934136,
+   "invested": 0.708024275118004
+  },
+  "Ensemble": {
+   "dd_reduction": 0.43871376093544256,
+   "sharpe_diff": -0.05320722480859966,
+   "cagr_shortfall": 0.004900974215962028,
+   "registered_random_pct": 0.994,
+   "rotation_pct": 0.792341678939617,
+   "rotation_p": 0.20824135393671817,
+   "rotation_median": 0.256021582205693,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.12836031439110815,
+   "nocash_cagr_shortfall": 0.015170708869180372,
+   "invested": 0.6133616888842782
+  }
+ },
+ "TLT": {
+  "Fixed SMA 50/200": {
+   "dd_reduction": 0.64242271591664,
+   "sharpe_diff": 0.17512745046291478,
+   "cagr_shortfall": -0.06604992233335627,
+   "registered_random_pct": 0.874,
+   "rotation_pct": 0.8321060382916053,
+   "rotation_p": 0.16850625459896984,
+   "rotation_median": 0.4113856974309288,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.08707236385710326,
+   "nocash_cagr_shortfall": -0.046536634495979334,
+   "invested": 0.3668240053944707
+  },
+  "Ensemble": {
+   "dd_reduction": 0.6046806673425561,
+   "sharpe_diff": -0.08921125958062825,
+   "cagr_shortfall": -0.0521421062911408,
+   "registered_random_pct": 0.3795,
+   "rotation_pct": 0.7967599410898379,
+   "rotation_p": 0.20382634289919058,
+   "rotation_median": 0.47785748030380565,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.378162008656461,
+   "nocash_cagr_shortfall": -0.03293169646181271,
+   "invested": 0.3696249805487837
+  }
+ },
+ "GLD": {
+  "Fixed SMA 50/200": {
+   "dd_reduction": 0.24438642297650082,
+   "sharpe_diff": -0.0461461428441266,
+   "cagr_shortfall": 0.01748336538630202,
+   "registered_random_pct": 0.1745,
+   "rotation_pct": 0.5780559646539027,
+   "rotation_p": 0.42236938925680645,
+   "rotation_median": 0.22841224542777894,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.09368225689675419,
+   "nocash_cagr_shortfall": 0.025509978854787008,
+   "invested": 0.6776803776129467
+  },
+  "Ensemble": {
+   "dd_reduction": 0.41432747100513734,
+   "sharpe_diff": 0.18298805217402636,
+   "cagr_shortfall": -0.013498151787956658,
+   "registered_random_pct": 0.0035,
+   "rotation_pct": 0.7312223858615611,
+   "rotation_p": 0.2693156732891832,
+   "rotation_median": 0.27343281301585487,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": 0.11967615242596574,
+   "nocash_cagr_shortfall": -0.0035242989952775083,
+   "invested": 0.6449504642356969
+  }
+ },
+ "DBC": {
+  "Fixed SMA 50/200": {
+   "dd_reduction": -0.11431974683366808,
+   "sharpe_diff": -0.005247886212227937,
+   "cagr_shortfall": 0.014328123261375891,
+   "registered_random_pct": 0.161,
+   "rotation_pct": 0.05743740795287187,
+   "rotation_p": 0.9426048565121413,
+   "rotation_median": 0.03880972866396354,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.08908169031811064,
+   "nocash_cagr_shortfall": 0.030331886515462703,
+   "invested": 0.6904922454484154
+  },
+  "Ensemble": {
+   "dd_reduction": -0.13227230799284273,
+   "sharpe_diff": -0.11430895723477497,
+   "cagr_shortfall": 0.042314082787452856,
+   "registered_random_pct": 0.0,
+   "rotation_pct": 0.003681885125184094,
+   "rotation_p": 0.9963208241353937,
+   "rotation_median": 0.17340699220893308,
+   "n_rotations": 1358,
+   "nocash_sharpe_diff": -0.2069188140183939,
+   "nocash_cagr_shortfall": 0.05791878226883562,
+   "invested": 0.664764769956948
+  }
+ }
+}
