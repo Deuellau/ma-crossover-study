@@ -13,21 +13,29 @@ fixed in advance. The rules did reduce losses during gradual market declines, bu
 this protection was no greater than that of spending the same length of time out of the market on
 randomly chosen days.
 
-**Decision: 0 of 10 rule–fund combinations approved. Do not trade.**
 
 ---
 
 ## Contents
 
-1. [The question](#1-the-question)
-2. [Design at a glance](#2-design-at-a-glance)
-3. [Data](#3-data)
-4. [Methodology](#4-methodology)
-5. [Development-period results](#5-development-period-results)
-6. [Holdout results](#6-holdout-results)
-7. [Supporting analyses](#7-supporting-analyses)
-8. [Limitations](#8-limitations)
-9. [Conclusion](#9-conclusion)
+- [On the Merit of Moving-Average Crossover Rules Relative to Buy and Hold](#on-the-merit-of-moving-average-crossover-rules-relative-to-buy-and-hold)
+  - [Abstract](#abstract)
+  - [Contents](#contents)
+  - [1. The question](#1-the-question)
+  - [2. Design at a glance](#2-design-at-a-glance)
+  - [3. Data](#3-data)
+  - [4. Methodology](#4-methodology)
+    - [4.1 Rules and returns](#41-rules-and-returns)
+    - [4.2 Measures](#42-measures)
+    - [4.3 Selection bias in the best rule](#43-selection-bias-in-the-best-rule)
+    - [4.4 Null models, event study and selection](#44-null-models-event-study-and-selection)
+    - [4.5 Pre-selected rules and decision criteria](#45-pre-selected-rules-and-decision-criteria)
+  - [5. Development-period results](#5-development-period-results)
+  - [6. Holdout results](#6-holdout-results)
+  - [7. Supporting analyses](#7-supporting-analyses)
+  - [8. Limitations](#8-limitations)
+  - [9. Conclusion](#9-conclusion)
+  - [References](#references)
 
 ---
 
