@@ -11,3 +11,8 @@ paper/*
 !paper/tables/
 paper/tables/*
 !paper/tables/*.tex
+!paper/Makefile
+!paper/neurips_2026.sty
+!paper/figures/
+paper/figures/*
+!paper/figures/*.pdf
